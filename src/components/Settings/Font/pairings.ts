@@ -1,4 +1,4 @@
-export type FontSourceFamily = {
+type FontSourceFamily = {
   cssVariable: string
   fallbacks: string[]
   name: string
@@ -16,7 +16,7 @@ type HeadingFace = FontSourceFamily & {
   weight?: string
 }
 
-export type FontPairingConfig = {
+type FontPairingConfig = {
   body: FontSourceFamily
   contentLineHeight?: string
   heading: HeadingFace

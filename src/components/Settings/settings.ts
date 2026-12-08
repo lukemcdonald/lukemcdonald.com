@@ -5,9 +5,9 @@ import { bindSound, syncSound } from './Sound/sound'
 import { bindThemeColor, snapshotThemeLandscapes, syncThemeColor } from './ThemeColor/theme-color'
 import { bindThemeMode, syncThemeMode } from './ThemeMode/theme-mode'
 
-export type BindSettingsOptions = SettingChange
+type BindSettingsOptions = SettingChange
 
-export type SettingsHighlights = {
+type SettingsHighlights = {
   color?: string
   mode?: boolean
   sound?: boolean

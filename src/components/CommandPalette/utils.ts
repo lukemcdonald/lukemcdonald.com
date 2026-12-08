@@ -12,7 +12,7 @@ const SOUND_LABELS = ['sound', 'sounds off', 'sounds on']
 export const SECRETS_PAGE = 'secrets'
 export const SECRETS_SHORTCUT_LABEL = '⌘.'
 
-export type ApplyHighlightedCommandActions = {
+type ApplyHighlightedCommandActions = {
   close: () => void
   navigate: (href: string) => void
   onPreferenceApplied: () => void
