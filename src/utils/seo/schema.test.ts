@@ -73,8 +73,8 @@ function collectIdRefs(value: unknown, refs: string[] = []) {
   return refs
 }
 
-function graph(meta: SeoMeta, person?: Parameters<typeof buildGraphJsonLd>[1]) {
-  return buildGraphJsonLd(meta, person)
+function graph(seoMeta: SeoMeta, person?: Parameters<typeof buildGraphJsonLd>[1]) {
+  return buildGraphJsonLd(seoMeta, person)
 }
 
 function meta(overrides: Partial<SeoMeta> = {}): SeoMeta {
@@ -89,16 +89,16 @@ function origin() {
   return GLOBAL_CONFIG.site.origin
 }
 
-function pageNode(meta: SeoMeta) {
-  return graph(meta)['@graph'][1] as PageJsonLd
+function pageNode(seoMeta: SeoMeta) {
+  return graph(seoMeta)['@graph'][1] as PageJsonLd
 }
 
 function personId() {
   return `${origin()}/#person`
 }
 
-function personNode(meta: SeoMeta, person?: Parameters<typeof buildGraphJsonLd>[1]) {
-  return graph(meta, person)['@graph'][2] as PersonJsonLd
+function personNode(seoMeta: SeoMeta, person?: Parameters<typeof buildGraphJsonLd>[1]) {
+  return graph(seoMeta, person)['@graph'][2] as PersonJsonLd
 }
 
 function personRef() {
@@ -109,8 +109,8 @@ function websiteId() {
   return `${origin()}/#website`
 }
 
-function websiteNode(meta: SeoMeta) {
-  return graph(meta)['@graph'][0]
+function websiteNode(seoMeta: SeoMeta) {
+  return graph(seoMeta)['@graph'][0]
 }
 
 describe('buildGraphJsonLd', () => {

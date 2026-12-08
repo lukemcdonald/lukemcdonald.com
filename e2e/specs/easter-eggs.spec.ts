@@ -53,7 +53,7 @@ test.describe('fca easter egg', () => {
     await egg.trigger()
     await expect(egg.dialog).toBeVisible()
     await expect(egg.iframe).toBeVisible()
-    await expect(egg.iframe).toHaveAttribute('src', /wM0if-w6PEs/)
+    await expect(egg.iframe).toHaveAttribute('src', /wM0if-w6PEs/u)
 
     await egg.closeWithKeyboard()
     await expect(egg.iframe).toHaveCount(0)

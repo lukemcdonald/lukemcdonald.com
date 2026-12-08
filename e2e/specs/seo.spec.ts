@@ -7,15 +7,15 @@ test.describe('seo', { tag: '@smoke' }, () => {
   test('sitemap includes lastmod for every url', async ({ sitePage }) => {
     const response = await sitePage.page.request.get('/sitemap-0.xml')
     const xml = await response.text()
-    const urls = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => {
-      return match[1]
+    const urls = [...xml.matchAll(/<url>(?<url>[\s\S]*?)<\/url>/gu)].map((match) => {
+      return match.groups?.url
     })
 
     expect(response.status()).toBe(200)
     expect(urls.length).toBeGreaterThan(0)
 
     for (const url of urls) {
-      expect(url, url).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}(?:T[\d:.Z+-]+)?<\/lastmod>/)
+      expect(url, url).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}(?:T[\d:.Z+-]+)?<\/lastmod>/u)
     }
   })
 

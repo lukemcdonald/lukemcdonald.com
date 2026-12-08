@@ -53,7 +53,13 @@ export function getEffectiveThemeMode(): EffectiveMode {
   return getEffectiveMode()
 }
 
-export function watchSystemPreference(callback?: (mode: EffectiveMode) => void): () => void {
+function handleSystemPreferenceChange(event: MediaQueryListEvent) {
+  if (getStoredMode() === 'system') {
+    applyThemeMode(event.matches ? 'dark' : 'light')
+  }
+}
+
+export function watchSystemPreference(): () => void {
   if (typeof window === 'undefined') {
     return () => {
       /* empty */
@@ -62,17 +68,7 @@ export function watchSystemPreference(callback?: (mode: EffectiveMode) => void):
 
   const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
 
-  const handler = (e: MediaQueryListEvent | MediaQueryList) => {
-    const storedMode = getStoredMode()
+  mediaQuery.addEventListener('change', handleSystemPreferenceChange)
 
-    if (storedMode === 'system') {
-      const systemMode = e.matches ? 'dark' : 'light'
-      applyThemeMode(systemMode)
-      callback?.(systemMode)
-    }
-  }
-
-  mediaQuery.addEventListener('change', handler)
-
-  return () => mediaQuery.removeEventListener('change', handler)
+  return () => mediaQuery.removeEventListener('change', handleSystemPreferenceChange)
 }

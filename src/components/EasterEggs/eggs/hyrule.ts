@@ -143,7 +143,7 @@ function unbindSlash() {
 
 function unmountHyrule() {
   unbindSlash()
-  document.querySelectorAll('[data-hyrule-hud], [data-hyrule-slash]').forEach((node) => {
+  for (const node of document.querySelectorAll('[data-hyrule-hud], [data-hyrule-slash]')) {
     node.remove()
-  })
+  }
 }

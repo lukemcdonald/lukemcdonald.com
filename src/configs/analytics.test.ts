@@ -21,14 +21,14 @@ describe('CLOUDFLARE_WEB_ANALYTICS', () => {
       REDIRECTS,
       new RegExp(
         `^${CLOUDFLARE_WEB_ANALYTICS.scriptPath}\\s+${CLOUDFLARE_WEB_ANALYTICS.scriptProxy}\\s+200$`,
-        'm'
+        'mu'
       )
     )
     assert.match(
       REDIRECTS,
       new RegExp(
         `^${CLOUDFLARE_WEB_ANALYTICS.rumPath}\\s+${CLOUDFLARE_WEB_ANALYTICS.rumProxy}\\s+200$`,
-        'm'
+        'mu'
       )
     )
   })

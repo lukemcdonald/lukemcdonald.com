@@ -112,15 +112,15 @@ export function syncPreferencePicker(picker: Element, value: string, labelPrefix
   const selectedLabel = selected?.querySelector('span')?.textContent?.trim()
   const label = selectedLabel ? `${labelPrefix}: ${selectedLabel}` : labelPrefix
 
-  picker.querySelectorAll<HTMLElement>('[data-picker-icon]').forEach((icon) => {
+  for (const icon of picker.querySelectorAll<HTMLElement>('[data-picker-icon]')) {
     icon.classList.toggle('hidden', icon.dataset.pickerIcon !== value)
-  })
-  picker.querySelectorAll<HTMLElement>('[data-preference-option]').forEach((option) => {
+  }
+  for (const option of picker.querySelectorAll<HTMLElement>('[data-preference-option]')) {
     const selectedOption = option.dataset.preferenceOption === value
 
     option.toggleAttribute('data-selected', selectedOption)
     option.setAttribute('aria-selected', selectedOption ? 'true' : 'false')
-  })
+  }
 
   if (!triggerButton) {
     return
@@ -161,7 +161,7 @@ export function bindPreferencePicker(
   picker.addEventListener('keydown', (event) => handlePickerKeydown(event, picker, panel), {
     signal,
   })
-  picker.querySelectorAll<HTMLButtonElement>('[data-preference-option]').forEach((option) => {
+  for (const option of picker.querySelectorAll<HTMLButtonElement>('[data-preference-option]')) {
     option.addEventListener(
       'click',
       () => {
@@ -176,15 +176,15 @@ export function bindPreferencePicker(
       },
       { signal }
     )
-  })
+  }
 }
 
 export function closeSettingsPickers(root: Element) {
-  root.querySelectorAll<HTMLElement>('[data-preference-options]').forEach((panel) => {
+  for (const panel of root.querySelectorAll<HTMLElement>('[data-preference-options]')) {
     if (panel.matches(':popover-open')) {
       panel.hidePopover()
     }
-  })
+  }
 }
 
 export function isSettingsPickerOpen(root: Element) {

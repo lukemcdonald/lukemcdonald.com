@@ -147,7 +147,7 @@ describe('createSiteMcpHandler', () => {
         name: 'get_profile',
       },
     })
-    const content = (called.payload.result as { content: { text: string }[] }).content[0]
+    const [content] = (called.payload.result as { content: { text: string }[] }).content
     const profile = JSON.parse(content?.text ?? '{}') as {
       email: string
       name: string
@@ -172,6 +172,6 @@ describe('createSiteMcpHandler', () => {
     const result = called.payload.result as { content: { text: string }[]; isError?: boolean }
 
     assert.equal(result.isError, true)
-    assert.match(result.content[0]?.text ?? '', /200/)
+    assert.match(result.content[0]?.text ?? '', /200/u)
   })
 })

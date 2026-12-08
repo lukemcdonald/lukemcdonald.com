@@ -6,11 +6,11 @@ function isPanelOpen(panel: HTMLElement): boolean {
 }
 
 function closeOpenMenus() {
-  document.querySelectorAll<HTMLElement>('[data-nav-menu-panel]').forEach((panel) => {
+  for (const panel of document.querySelectorAll<HTMLElement>('[data-nav-menu-panel]')) {
     if (isPanelOpen(panel)) {
       panel.hidePopover()
     }
-  })
+  }
 }
 
 function bindMenu(root: Element) {
@@ -61,7 +61,9 @@ function bindMenu(root: Element) {
 }
 
 function bindNavMenus() {
-  document.querySelectorAll('[data-nav-menu]').forEach(bindMenu)
+  for (const menu of document.querySelectorAll('[data-nav-menu]')) {
+    bindMenu(menu)
+  }
 }
 
 document.addEventListener('astro:before-preparation', closeOpenMenus)

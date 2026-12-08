@@ -5,7 +5,7 @@ import { authorSchema } from '@/configs/global'
 /**
  * Date string validator that accepts ISO date strings (YYYY-MM or YYYY-MM-DD)
  */
-const dateStringSchema = z.string().regex(/^\d{4}-\d{2}(-\d{2})?$/, {
+const dateStringSchema = z.string().regex(/^\d{4}-\d{2}(?:-\d{2})?$/u, {
   message: 'Date must be in YYYY-MM or YYYY-MM-DD format',
 })
 

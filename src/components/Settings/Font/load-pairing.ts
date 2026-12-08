@@ -19,7 +19,7 @@ export function loadFontPairing(pairing: string) {
 function injectFontPairingCss(pairing: string, css: string) {
   const id = buildFontPairingStyleId(pairing)
 
-  if (!css || document.getElementById(id)) {
+  if (!css || document.querySelector(`#${id}`)) {
     return
   }
 
@@ -31,7 +31,7 @@ function injectFontPairingCss(pairing: string, css: string) {
 }
 
 function readPairingFontCss(): Record<string, string> {
-  const node = document.getElementById(FONT_PAIRING_CSS_SCRIPT_ID)
+  const node = document.querySelector(`#${FONT_PAIRING_CSS_SCRIPT_ID}`)
 
   if (!node?.textContent) {
     return {}

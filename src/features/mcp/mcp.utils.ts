@@ -26,7 +26,7 @@ export function normalizePageId(value: string) {
     // Keep relative slugs and paths as written.
   }
 
-  const id = path.replaceAll(/^\/+|\/+$/g, '')
+  const id = path.replaceAll(/^\/+|\/+$/gu, '')
 
   if (id === '' || id === 'index') {
     return 'index'

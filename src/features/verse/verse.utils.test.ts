@@ -161,8 +161,7 @@ describe('fetchTodayVerse', () => {
     )
 
     const { calls } = fetchMock.mock
-    const votdCall = calls[0]
-    const passageCall = calls[1]
+    const [votdCall, passageCall] = calls
 
     assert.equal(calls.length, 2)
     assert.ok(votdCall)

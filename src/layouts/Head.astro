@@ -98,83 +98,75 @@ const themeColors = THEME_COLORS
     }}
     is:inline
   >
-    ;(function () {
-      try {
-        const getSystemPreference = () => {
-          if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            return 'dark'
-          }
-
-          return 'light'
-        }
-
-        const storedColorRaw = localStorage.getItem(STORAGE_KEYS.themeColor)
-        const storedColor =
-          themeColors.includes(storedColorRaw) ? storedColorRaw : defaultThemeColor
-        const storedMode = localStorage.getItem(STORAGE_KEYS.themeMode) || defaultThemeMode
-        const effectiveMode = storedMode === 'system' ? getSystemPreference() : storedMode
-
-        const html = document.documentElement
-        const storedGlass = localStorage.getItem(STORAGE_KEYS.glass)
-        html.dataset.glass = glassLevels.includes(storedGlass) ? storedGlass : defaultGlassLevel
-
-        const storedFont = localStorage.getItem(STORAGE_KEYS.font)
-        if (fontPairings.includes(storedFont)) {
-          html.dataset.font = storedFont
-          try {
-            const cssNode = document.getElementById(fontPairingCssScriptId)
-            const pairingFontCss = JSON.parse((cssNode && cssNode.textContent) || '{}')
-            const css = pairingFontCss[storedFont]
-            const styleId = `font-pairing-${  storedFont}`
-            if (css && !document.getElementById(styleId)) {
-              const style = document.createElement('style')
-              style.id = styleId
-              style.textContent = css
-              document.head.append(style)
-            }
-          } catch {}
-        } else {
-          delete html.dataset.font
-        }
-
-        if (storedColor === 'default') {
-          delete html.dataset.theme
-        } else {
-          html.dataset.theme = storedColor
-        }
-
-        html.classList.toggle('dark', effectiveMode === 'dark');
-      } catch (error) {
-        // eslint-disable-next-line no-console
-        console.error('Failed to initialize theme:', error)
+    const getSystemPreference = () => {
+      if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        return 'dark'
       }
-    })()
+
+      return 'light'
+    }
+
+    try {
+      const storedColorRaw = localStorage.getItem(STORAGE_KEYS.themeColor)
+      const storedColor = themeColors.includes(storedColorRaw) ? storedColorRaw : defaultThemeColor
+      const storedMode = localStorage.getItem(STORAGE_KEYS.themeMode) || defaultThemeMode
+      const effectiveMode = storedMode === 'system' ? getSystemPreference() : storedMode
+
+      const html = document.documentElement
+      const storedGlass = localStorage.getItem(STORAGE_KEYS.glass)
+      html.dataset.glass = glassLevels.includes(storedGlass) ? storedGlass : defaultGlassLevel
+
+      const storedFont = localStorage.getItem(STORAGE_KEYS.font)
+      if (fontPairings.includes(storedFont)) {
+        html.dataset.font = storedFont
+        try {
+          const cssNode = document.querySelector(`#${fontPairingCssScriptId}`)
+          const pairingFontCss = JSON.parse(cssNode?.textContent || '{}')
+          const css = pairingFontCss[storedFont]
+          const styleId = `font-pairing-${storedFont}`
+          if (css && !document.querySelector(`#${styleId}`)) {
+            const style = document.createElement('style')
+            style.id = styleId
+            style.textContent = css
+            document.head.append(style)
+          }
+        } catch {
+          // Font pairing CSS is optional; fall back to default fonts
+        }
+      } else {
+        delete html.dataset.font
+      }
+
+      if (storedColor === 'default') {
+        delete html.dataset.theme
+      } else {
+        html.dataset.theme = storedColor
+      }
+
+      html.classList.toggle('dark', effectiveMode === 'dark')
+    } catch (error) {
+      // eslint-disable-next-line no-console
+      console.error('Failed to initialize theme:', error)
+    }
   </script>
   <script
     define:vars={{ STORAGE_KEYS }}
     is:inline
   >
-    ;(function () {
-      try {
-        const html = document.documentElement
-        const on = 'on'
+    try {
+      for (let index = 0; index < localStorage.length; index += 1) {
+        const key = localStorage.key(index)
 
-        for (let index = 0; index < localStorage.length; index += 1) {
-          const key = localStorage.key(index)
-
-          if (!key || key.indexOf(STORAGE_KEYS.easterEggPrefix) !== 0) {
-            continue
-          }
-
-          if (localStorage.getItem(key) !== on) {
-            continue
-          }
-
-          html.dataset.easterEgg = key.slice(STORAGE_KEYS.easterEggPrefix.length)
-          break
+        if (!key?.startsWith(STORAGE_KEYS.easterEggPrefix) || localStorage.getItem(key) !== 'on') {
+          continue
         }
-      } catch {}
-    })()
+
+        document.documentElement.dataset.easterEgg = key.slice(STORAGE_KEYS.easterEggPrefix.length)
+        break
+      }
+    } catch {
+      // Storage is unavailable or blocked
+    }
   </script>
   <meta charset="UTF-8" />
   <meta

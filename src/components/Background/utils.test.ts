@@ -5,7 +5,7 @@ import { GRASS_IDS, pickGrassId } from './utils.ts'
 
 describe('pickGrassId', () => {
   test('returns a defined id from the grass set', () => {
-    for (let i = 0; i < 50; i++) {
+    for (let i = 0; i < 50; i += 1) {
       const id = pickGrassId()
 
       assert.equal(typeof id, 'string')
@@ -15,7 +15,7 @@ describe('pickGrassId', () => {
 
   test('never returns undefined or the excluded id', () => {
     for (const excludeId of GRASS_IDS) {
-      for (let i = 0; i < 50; i++) {
+      for (let i = 0; i < 50; i += 1) {
         const id = pickGrassId({ excludeId })
 
         assert.notEqual(id, undefined)

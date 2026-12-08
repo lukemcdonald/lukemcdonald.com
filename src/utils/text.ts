@@ -4,8 +4,8 @@ export function stripHtmlAndTruncate(content?: string, maxLength = 160, ellipsis
   }
 
   const cleanText = content
-    .replaceAll(/<[^>]*>/g, '')
-    .replaceAll(/\s+/g, ' ')
+    .replaceAll(/<[^>]*>/gu, '')
+    .replaceAll(/\s+/gu, ' ')
     .trim()
 
   if (cleanText.length <= maxLength) {

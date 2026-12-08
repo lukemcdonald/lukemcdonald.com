@@ -51,7 +51,7 @@ function installBrowserStubs() {
       },
       body: {
         append() {
-          return
+          // No-op
         },
       },
       createElement() {
@@ -63,19 +63,19 @@ function installBrowserStubs() {
           },
           dataset: {},
           setAttribute() {
-            return
+            // No-op
           },
           style: {
             setProperty() {
-              return
+              // No-op
             },
           },
         }
       },
       dispatchEvent(event: Event) {
-        listeners.get(event.type)?.forEach((listener) => {
+        for (const listener of listeners.get(event.type) ?? []) {
           listener(event)
-        })
+        }
 
         return true
       },
@@ -93,7 +93,7 @@ function installBrowserStubs() {
       },
       head: {
         append() {
-          return
+          // No-op
         },
       },
       querySelector() {

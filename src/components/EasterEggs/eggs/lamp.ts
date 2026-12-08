@@ -124,7 +124,7 @@ function unbindPointer() {
 
 function unmountLamp() {
   unbindPointer()
-  document.querySelectorAll(`[${LAMP_ATTR}]`).forEach((node) => {
+  for (const node of document.querySelectorAll(`[${LAMP_ATTR}]`)) {
     node.remove()
-  })
+  }
 }

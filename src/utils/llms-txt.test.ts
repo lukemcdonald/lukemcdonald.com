@@ -94,10 +94,10 @@ describe('createLlmsTxt', () => {
       },
     })
 
-    assert.match(markdown, /^# Luke McDonald\n\n> Hands-on engineer building products\.\n/)
+    assert.match(markdown, /^# Luke McDonald\n\n> Hands-on engineer building products\.\n/u)
     assert.match(
       markdown,
-      /## Resume\n\n- \[Full resume\]\(https:\/\/lukemcdonald\.com\/api\/resume\.json\)/
+      /## Resume\n\n- \[Full resume\]\(https:\/\/lukemcdonald\.com\/api\/resume\.json\)/u
     )
   })
 })

@@ -40,7 +40,8 @@ export default defineConfig({
   }),
   image: {
     layout: 'constrained',
-    responsiveStyles: false, // breaks with Tailwind if enabled
+    // Breaks with Tailwind if enabled
+    responsiveStyles: false,
   },
   integrations: [
     ogKit(og),

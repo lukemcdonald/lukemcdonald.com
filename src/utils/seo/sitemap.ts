@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import path from 'node:path'
 
 const PAGES_DIR = 'src/content/pages'
 const RESUME_BASICS = 'src/content/resume/basics.yaml'
@@ -24,24 +24,24 @@ export function applySitemapLastmod<T extends SitemapItem>(item: T): T & { lastm
 
 export function getFrontmatterLastmod(source: string) {
   const block = source.startsWith('---')
-    ? (source.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '')
+    ? (source.match(/^---\n(?<frontmatter>[\s\S]*?)\n---/u)?.groups?.frontmatter ?? '')
     : source
-  const updated = block.match(/^updated:\s*['"]?(\d{4}-\d{2}-\d{2})['"]?/m)?.[1]
+  const updated = block.match(/^updated:\s*['"]?(?<date>\d{4}-\d{2}-\d{2})['"]?/mu)?.groups?.date
 
   if (updated) {
     return updated
   }
 
-  return block.match(/^date:\s*['"]?(\d{4}-\d{2}-\d{2})['"]?/m)?.[1]
+  return block.match(/^date:\s*['"]?(?<date>\d{4}-\d{2}-\d{2})['"]?/mu)?.groups?.date
 }
 
 export function getSitemapLastmod(pathname: string) {
-  const dates = resolveSitemapSourcePaths(pathname).flatMap((path) => {
-    if (!existsSync(path)) {
+  const dates = resolveSitemapSourcePaths(pathname).flatMap((filePath) => {
+    if (!existsSync(filePath)) {
       return []
     }
 
-    const lastmod = getFrontmatterLastmod(readFileSync(path, 'utf-8'))
+    const lastmod = getFrontmatterLastmod(readFileSync(filePath, 'utf-8'))
 
     return lastmod ? [lastmod] : []
   })
@@ -59,14 +59,14 @@ export function resolveSitemapSourcePaths(pathname: string) {
   }
 
   if (pathname === '/') {
-    return [join(PAGES_DIR, 'index.md')]
+    return [path.join(PAGES_DIR, 'index.md')]
   }
 
   if (!pathname.startsWith('/')) {
     return []
   }
 
-  return [join(PAGES_DIR, `${pathname.slice(1)}.md`)]
+  return [path.join(PAGES_DIR, `${pathname.slice(1)}.md`)]
 }
 
 export function toSitemapPathname(url: string) {
@@ -76,5 +76,5 @@ export function toSitemapPathname(url: string) {
     return '/'
   }
 
-  return pathname.replace(/\/$/, '')
+  return pathname.replace(/\/$/u, '')
 }

@@ -78,13 +78,13 @@ function isSecretsPage(palette: Palette) {
 }
 
 function closeOpenPalettes() {
-  document
-    .querySelectorAll<HTMLDialogElement>('[data-command-palette-dialog]')
-    .forEach((dialog) => {
-      if (dialog.open) {
-        dialog.close()
-      }
-    })
+  for (const dialog of document.querySelectorAll<HTMLDialogElement>(
+    '[data-command-palette-dialog]'
+  )) {
+    if (dialog.open) {
+      dialog.close()
+    }
+  }
 }
 
 function getVisibleItems(palette: Palette) {
@@ -120,9 +120,9 @@ function syncEggs(palette: Palette, query: string) {
   const needle = query.trim().toLowerCase()
   const activeId = getActiveEasterEggId()
 
-  palette.root.querySelectorAll<HTMLButtonElement>('[data-palette-egg]').forEach((button) => {
+  for (const button of palette.root.querySelectorAll<HTMLButtonElement>('[data-palette-egg]')) {
     syncEggButton(button, foundIds, needle, activeId)
-  })
+  }
 
   if (palette.secretsTitle) {
     palette.secretsTitle.textContent = formatSecretsProgressLabel(
@@ -147,15 +147,15 @@ function syncFooterHint(palette: Palette, foundCount: number, totalCount: number
 }
 
 function filterNavItems(root: Element, needle: string) {
-  root.querySelectorAll<HTMLAnchorElement>('[data-palette-nav]').forEach((item) => {
+  for (const item of root.querySelectorAll<HTMLAnchorElement>('[data-palette-nav]')) {
     const name = item.dataset.name ?? ''
 
     item.hidden = needle !== '' && !name.includes(needle)
-  })
+  }
 }
 
 function hideEmptyNavGroups(root: Element) {
-  root.querySelectorAll<HTMLElement>('[data-palette-nav-group]').forEach((group) => {
+  for (const group of root.querySelectorAll<HTMLElement>('[data-palette-nav-group]')) {
     const hasVisible = [...group.querySelectorAll<HTMLElement>('[data-palette-nav]')].some(
       (item) => {
         return !item.hidden
@@ -163,7 +163,7 @@ function hideEmptyNavGroups(root: Element) {
     )
 
     group.hidden = !hasVisible
-  })
+  }
 }
 
 function resolveActiveIndex(palette: Palette, items: HTMLElement[], highlightedHref?: string) {
@@ -184,12 +184,12 @@ function setItemHighlight(item: HTMLElement, highlighted: boolean) {
 }
 
 function syncActiveStyles(items: HTMLElement[], activeIndex: number) {
-  items.forEach((item, index) => {
+  for (const [index, item] of items.entries()) {
     const isActive = index === activeIndex
 
     item.setAttribute('aria-selected', isActive ? 'true' : 'false')
     setItemHighlight(item, isActive)
-  })
+  }
 }
 
 function getResultsList(palette: Palette) {
@@ -558,7 +558,7 @@ function handleDocumentKeydown(event: KeyboardEvent, palette: Palette) {
 }
 
 function bindNavAndEggs(palette: Palette, signal: AbortSignal) {
-  palette.root.querySelectorAll<HTMLAnchorElement>('[data-palette-nav]').forEach((item) => {
+  for (const item of palette.root.querySelectorAll<HTMLAnchorElement>('[data-palette-nav]')) {
     item.addEventListener(
       'click',
       (event) => {
@@ -570,11 +570,11 @@ function bindNavAndEggs(palette: Palette, signal: AbortSignal) {
       },
       { signal }
     )
-  })
+  }
 
-  palette.root.querySelectorAll<HTMLButtonElement>('[data-palette-egg]').forEach((button) => {
+  for (const button of palette.root.querySelectorAll<HTMLButtonElement>('[data-palette-egg]')) {
     bindEggButton(palette, button, signal)
-  })
+  }
 }
 
 function bindEggButton(palette: Palette, button: HTMLButtonElement, signal: AbortSignal) {
@@ -711,7 +711,9 @@ function bindPalette(root: Element) {
 }
 
 function bindPalettes() {
-  document.querySelectorAll('[data-command-palette]').forEach(bindPalette)
+  for (const palette of document.querySelectorAll('[data-command-palette]')) {
+    bindPalette(palette)
+  }
 }
 
 document.addEventListener('astro:before-preparation', closeOpenPalettes)
