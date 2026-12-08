@@ -87,7 +87,7 @@ const secondaryColors = {
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     const activeClasses = ['bg-primary-900/10', 'dark:bg-white/15']
-    const buttons = document.querySelectorAll('.theme-button')
+    const buttons = document.querySelectorAll<HTMLElement>('.theme-button')
 
     function setActiveButton(active: Element) {
       buttons.forEach((button) => {
@@ -100,13 +100,13 @@ const secondaryColors = {
 
     buttons.forEach((button) => {
       button.addEventListener('click', () => {
-        const theme = button.getAttribute('data-theme') || ''
-        document.documentElement.setAttribute('data-theme', theme)
+        const theme = button.dataset.theme || ''
+        document.documentElement.dataset.theme = theme
         setActiveButton(button)
       })
     })
 
-    const currentTheme = document.documentElement.getAttribute('data-theme') || ''
+    const currentTheme = document.documentElement.dataset.theme || ''
     const activeButton = document.querySelector(`.theme-button[data-theme="${currentTheme}"]`)
     if (activeButton) {
       setActiveButton(activeButton)

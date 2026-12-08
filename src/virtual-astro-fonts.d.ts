@@ -3,7 +3,7 @@ declare module 'virtual:astro:assets/fonts/internal' {
     string,
     {
       css: string
-      preloads: Array<{ type: string; url: string }>
+      preloads: { type: string; url: string }[]
     }
   >
 }

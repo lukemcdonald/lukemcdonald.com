@@ -1,4 +1,5 @@
 import type { CommandPaletteNavItem } from './types'
+import type { HighlightedCommand } from './utils'
 
 import { navigate } from 'astro:transitions/client'
 
@@ -31,7 +32,6 @@ import {
   formatSecretsProgressLabel,
   getFoundEggs,
   getHighlightedCommand,
-  type HighlightedCommand,
   isPaletteBackKey,
   isSecretsShortcut,
   SECRETS_PAGE,
@@ -105,7 +105,7 @@ function syncEggButton(
   button: HTMLButtonElement,
   foundIds: readonly string[],
   needle: string,
-  activeId: string | undefined,
+  activeId: string | undefined
 ) {
   const id = button.dataset.paletteEgg ?? ''
   const isActive = id === activeId
@@ -127,7 +127,7 @@ function syncEggs(palette: Palette, query: string) {
   if (palette.secretsTitle) {
     palette.secretsTitle.textContent = formatSecretsProgressLabel(
       foundEggs.length,
-      palette.eggs.length,
+      palette.eggs.length
     )
   }
 
@@ -159,7 +159,7 @@ function hideEmptyNavGroups(root: Element) {
     const hasVisible = [...group.querySelectorAll<HTMLElement>('[data-palette-nav]')].some(
       (item) => {
         return !item.hidden
-      },
+      }
     )
 
     group.hidden = !hasVisible
@@ -168,9 +168,8 @@ function hideEmptyNavGroups(root: Element) {
 
 function resolveActiveIndex(palette: Palette, items: HTMLElement[], highlightedHref?: string) {
   if (!palette.state.arrowOverride) {
-    palette.state.activeIndex =
-      highlightedHref ?
-        items.findIndex((item) => item.getAttribute('href') === highlightedHref)
+    palette.state.activeIndex = highlightedHref
+      ? items.findIndex((item) => item.getAttribute('href') === highlightedHref)
       : -1
   }
 
@@ -235,7 +234,7 @@ function getEmptyMessage(command: HighlightedCommand | undefined) {
 function writeEmptyState(
   empty: HTMLElement | null,
   hidden: boolean,
-  command: HighlightedCommand | undefined,
+  command: HighlightedCommand | undefined
 ) {
   setHidden(empty, hidden)
 
@@ -248,7 +247,7 @@ function syncPageVisibility(
   palette: Palette,
   onSecrets: boolean,
   hasItems: boolean,
-  command: HighlightedCommand | undefined,
+  command: HighlightedCommand | undefined
 ) {
   writeEmptyState(palette.empty, onSecrets || hasItems, command)
   setHidden(palette.navList, onSecrets || !hasItems)
@@ -258,7 +257,7 @@ function syncPageVisibility(
 
 function getCurrentCommand(palette: Palette) {
   if (isSecretsPage(palette)) {
-    return undefined
+    return
   }
 
   return getHighlightedCommand(palette.navItems, palette.input.value)
@@ -395,7 +394,7 @@ function selectActive(palette: Palette) {
       setThemeMode,
       toggleSound: toggleSoundPreference,
     },
-    command,
+    command
   )
 }
 
@@ -403,7 +402,7 @@ function activateItem(palette: Palette, item: HTMLElement) {
   const items = getVisibleItems(palette)
   const index = items.indexOf(item)
 
-  if (index < 0 || index === palette.state.activeIndex) {
+  if (index === -1 || index === palette.state.activeIndex) {
     return
   }
 
@@ -569,7 +568,7 @@ function bindNavAndEggs(palette: Palette, signal: AbortSignal) {
 
         closePalette(palette, { silent: true })
       },
-      { signal },
+      { signal }
     )
   })
 
@@ -592,14 +591,14 @@ function bindEggButton(palette: Palette, button: HTMLButtonElement, signal: Abor
       syncList(palette)
       palette.input.focus()
     },
-    { signal },
+    { signal }
   )
   button.addEventListener(
     'pointerenter',
     () => {
       activateItem(palette, button)
     },
-    { signal },
+    { signal }
   )
 }
 
@@ -609,7 +608,7 @@ function bindBackdropClose(palette: Palette, signal: AbortSignal) {
     () => {
       closePalette(palette)
     },
-    signal,
+    signal
   )
 }
 
@@ -639,7 +638,7 @@ function bindPaletteEvents(palette: Palette, signal: AbortSignal) {
       palette.state.arrowOverride = false
       syncList(palette)
     },
-    { signal },
+    { signal }
   )
   palette.input.addEventListener('keydown', (event) => handleSearchKeydown(event, palette), {
     signal,

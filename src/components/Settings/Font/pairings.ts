@@ -2,9 +2,9 @@ type FontSourceFamily = {
   cssVariable: string
   fallbacks: string[]
   name: string
-  styles: Array<'italic' | 'normal'>
+  styles: ('italic' | 'normal')[]
   subsets: string[]
-  weights: Array<number | string>
+  weights: (number | string)[]
 }
 
 type HeadingFace = FontSourceFamily & {
@@ -189,13 +189,13 @@ export function fontPairingCss() {
 
     if (headingCss.length > 0) {
       rules.push(
-        `[data-font='${pairing.id}'] :is(h1, h2, h3, h4, h5, h6) { ${headingCss.join('; ')}; }`,
+        `[data-font='${pairing.id}'] :is(h1, h2, h3, h4, h5, h6) { ${headingCss.join('; ')}; }`
       )
     }
 
     if (pairing.contentLineHeight) {
       rules.push(
-        `[data-font='${pairing.id}'] .entry__content { line-height: ${pairing.contentLineHeight}; }`,
+        `[data-font='${pairing.id}'] .entry__content { line-height: ${pairing.contentLineHeight}; }`
       )
     }
 

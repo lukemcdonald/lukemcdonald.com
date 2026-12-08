@@ -20,7 +20,7 @@ function content(tags: OgMetaTag[], key: string) {
 }
 
 describe('og.meta image override', () => {
-  const origin = GLOBAL_CONFIG.site.origin
+  const { origin } = GLOBAL_CONFIG.site
 
   test('resolves a root-relative seo.ogImage against the site origin', () => {
     const tags = og.meta({

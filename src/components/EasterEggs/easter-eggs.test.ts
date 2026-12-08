@@ -51,7 +51,7 @@ function installBrowserStubs() {
       },
       body: {
         append() {
-          return undefined
+          return
         },
       },
       createElement() {
@@ -63,11 +63,11 @@ function installBrowserStubs() {
           },
           dataset: {},
           setAttribute() {
-            return undefined
+            return
           },
           style: {
             setProperty() {
-              return undefined
+              return
             },
           },
         }
@@ -93,7 +93,7 @@ function installBrowserStubs() {
       },
       head: {
         append() {
-          return undefined
+          return
         },
       },
       querySelector() {
@@ -143,15 +143,15 @@ describe('getEasterEggCatalog', () => {
 
     assert.deepEqual(
       catalog.map((secret) => secret.id),
-      [...EASTER_EGG_IDS],
+      [...EASTER_EGG_IDS]
     )
     assert.equal(
       catalog.every((secret) => !('sequence' in secret)),
-      true,
+      true
     )
     assert.equal(
       catalog.some((secret) => secret.hint.length === 0),
-      false,
+      false
     )
     assert.equal(catalog.find((secret) => secret.id === 'fca')?.name, 'FCA All Abilities')
   })

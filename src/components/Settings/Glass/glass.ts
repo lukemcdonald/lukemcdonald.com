@@ -1,4 +1,6 @@
-import { bindPreferencePicker, type SettingChange, syncPreferencePicker } from '../picker'
+import type { SettingChange } from '../picker'
+
+import { bindPreferencePicker, syncPreferencePicker } from '../picker'
 import { getGlassLevel, isGlassLevel, setGlassLevel } from './utils'
 
 export function applyGlassSelection(value: string): boolean {

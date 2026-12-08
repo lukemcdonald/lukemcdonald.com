@@ -9,8 +9,8 @@ function closeOpenMenus() {
     }
   })
 
-  document.querySelectorAll('header[data-mobile-menu-open]').forEach((header) => {
-    header.removeAttribute('data-mobile-menu-open')
+  document.querySelectorAll<HTMLElement>('header[data-mobile-menu-open]').forEach((header) => {
+    delete header.dataset.mobileMenuOpen
   })
 }
 
@@ -53,7 +53,7 @@ function bindMenu(root: Element) {
       dialog.focus({ preventScroll: true })
       syncChrome(true)
     },
-    { signal },
+    { signal }
   )
 
   dialog.addEventListener(
@@ -61,7 +61,7 @@ function bindMenu(root: Element) {
     () => {
       syncChrome(false)
     },
-    { signal },
+    { signal }
   )
 
   dialog.addEventListener(
@@ -71,7 +71,7 @@ function bindMenu(root: Element) {
         closeDialog()
       }
     },
-    { signal },
+    { signal }
   )
 
   dialog.querySelectorAll<HTMLAnchorElement>('[data-mobile-menu-link]').forEach((link) => {
@@ -84,7 +84,7 @@ function bindMenu(root: Element) {
 
         closeDialog()
       },
-      { signal },
+      { signal }
     )
   })
 

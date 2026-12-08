@@ -76,7 +76,7 @@ describe('loadLampVerse', () => {
     const fetchMock = mock.fn(async (input: RequestInfo | URL) => {
       assert.equal(String(input), VERSE_ENDPOINT)
 
-      return new Response(JSON.stringify(verse), {
+      return Response.json(verse, {
         headers: { 'Content-Type': 'application/json' },
       })
     })

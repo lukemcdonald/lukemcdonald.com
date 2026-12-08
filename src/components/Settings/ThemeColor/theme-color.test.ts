@@ -6,21 +6,16 @@ import { getThemeColor } from './utils.ts'
 
 function installBrowserStubs({
   mockGetItem,
-  mockRemoveAttribute,
-  mockSetAttribute,
   mockSetItem,
 }: {
   mockGetItem: (key: string) => string | null
-  mockRemoveAttribute: () => void
-  mockSetAttribute: () => void
   mockSetItem: (key: string, value: string) => void
 }) {
   Object.defineProperty(globalThis, 'document', {
     configurable: true,
     value: {
       documentElement: {
-        removeAttribute: mockRemoveAttribute,
-        setAttribute: mockSetAttribute,
+        dataset: {},
       },
     },
   })
@@ -42,8 +37,6 @@ describe('applyThemeColorSelection', () => {
   const mockGetItem = mock.fn((key: string) => {
     return store.get(key) ?? null
   })
-  const mockRemoveAttribute = mock.fn()
-  const mockSetAttribute = mock.fn()
   const mockSetItem = mock.fn((key: string, value: string) => {
     store.set(key, value)
   })
@@ -51,8 +44,6 @@ describe('applyThemeColorSelection', () => {
   before(() => {
     installBrowserStubs({
       mockGetItem,
-      mockRemoveAttribute,
-      mockSetAttribute,
       mockSetItem,
     })
   })

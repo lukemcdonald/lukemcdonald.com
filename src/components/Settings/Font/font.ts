@@ -1,13 +1,11 @@
+import type { SettingChange } from '../picker'
+import type { SelectableFontPairing } from './pairings'
+
 import { getStorageItem, removeStorageItem, setStorageItem, STORAGE_KEYS } from '@/utils/storage'
 
-import {
-  afterSettingChange,
-  bindPreferencePicker,
-  type SettingChange,
-  syncPreferencePicker,
-} from '../picker'
+import { afterSettingChange, bindPreferencePicker, syncPreferencePicker } from '../picker'
 import { loadAllFontPairings, loadFontPairing } from './load-pairing'
-import { FONT_PAIRINGS, type SelectableFontPairing } from './pairings'
+import { FONT_PAIRINGS } from './pairings'
 
 export const DEFAULT_FONT_PAIRING = 'default'
 
@@ -110,7 +108,7 @@ export function bindFont(root: Element, { onChange, signal }: SettingChange) {
 
         loadAllFontPairings()
       },
-      { signal },
+      { signal }
     )
     bindPreferencePicker(picker, {
       apply: selectFontOption,
@@ -130,6 +128,6 @@ export function bindFont(root: Element, { onChange, signal }: SettingChange) {
       applyFontSelection(event.currentTarget.value)
       afterSettingChange(onChange, sync)
     },
-    { signal },
+    { signal }
   )
 }

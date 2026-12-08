@@ -3,7 +3,6 @@ import netlify from '@astrojs/netlify'
 import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
 import ogKit from 'astro-og-kit/integration'
-
 import { defineConfig, fontProviders } from 'astro/config'
 
 import { FONT_SOURCE_FAMILIES } from './src/components/Settings/Font/pairings.js'

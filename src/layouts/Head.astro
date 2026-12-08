@@ -125,7 +125,7 @@ const themeColors = THEME_COLORS
             const cssNode = document.getElementById(fontPairingCssScriptId)
             const pairingFontCss = JSON.parse((cssNode && cssNode.textContent) || '{}')
             const css = pairingFontCss[storedFont]
-            const styleId = 'font-pairing-' + storedFont
+            const styleId = `font-pairing-${  storedFont}`
             if (css && !document.getElementById(styleId)) {
               const style = document.createElement('style')
               style.id = styleId
@@ -137,20 +137,16 @@ const themeColors = THEME_COLORS
           delete html.dataset.font
         }
 
-        if (storedColor !== 'default') {
-          html.setAttribute('data-theme', storedColor)
+        if (storedColor === 'default') {
+          delete html.dataset.theme
         } else {
-          html.removeAttribute('data-theme')
+          html.dataset.theme = storedColor
         }
 
-        if (effectiveMode === 'dark') {
-          html.classList.add('dark')
-        } else {
-          html.classList.remove('dark')
-        }
-      } catch (e) {
+        html.classList.toggle('dark', effectiveMode === 'dark');
+      } catch (error) {
         // eslint-disable-next-line no-console
-        console.error('Failed to initialize theme:', e)
+        console.error('Failed to initialize theme:', error)
       }
     })()
   </script>
@@ -174,7 +170,7 @@ const themeColors = THEME_COLORS
             continue
           }
 
-          html.setAttribute('data-easter-egg', key.slice(STORAGE_KEYS.easterEggPrefix.length))
+          html.dataset.easterEgg = key.slice(STORAGE_KEYS.easterEggPrefix.length)
           break
         }
       } catch {}

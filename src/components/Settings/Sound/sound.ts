@@ -1,7 +1,9 @@
+import type { SettingChange } from '../picker'
+
 import { PALETTE_CHROME } from '@/components/CommandPalette/chrome'
 import { toggleClasses } from '@/utils/toggle-classes'
 
-import { afterSettingChange, type SettingChange } from '../picker'
+import { afterSettingChange } from '../picker'
 import { getSoundPreference, toggleSoundPreference } from './utils'
 
 export function formatSoundToggleLabel(isOn: boolean) {
@@ -39,6 +41,6 @@ export function bindSound(root: Element, { onChange, signal }: SettingChange) {
       toggleSoundPreference()
       afterSettingChange(onChange, () => syncSound(root))
     },
-    { signal },
+    { signal }
   )
 }

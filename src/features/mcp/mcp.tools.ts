@@ -22,7 +22,7 @@ type McpToolDefinition = {
   description: string
   handler: (
     args: Record<string, unknown>,
-    deps: McpToolDeps,
+    deps: McpToolDeps
   ) => JsonToolResult | Promise<JsonToolResult>
   inputSchema: z.ZodObject<z.ZodRawShape>
   name: string
@@ -93,7 +93,7 @@ export const MCP_TOOLS: McpToolDefinition[] = [
             title: page.data.title,
             url: toPageHref(page.id, GLOBAL_CONFIG.site.origin),
           }
-        }),
+        })
       )
     },
     inputSchema: z.object({}),

@@ -18,7 +18,7 @@ export async function getStaticPaths() {
     }
   }
 
-  return Array.from(sections).map((section) => ({
+  return [...sections].map((section) => ({
     params: { section },
   }))
 }
@@ -36,7 +36,7 @@ export const GET: APIRoute = async ({ params }) => {
     return new Response(null, { status: 404 })
   }
 
-  return new Response(JSON.stringify(payload), {
+  return Response.json(payload, {
     headers: {
       'Content-Type': 'application/json',
     },

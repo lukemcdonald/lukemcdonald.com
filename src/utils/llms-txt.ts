@@ -98,7 +98,7 @@ function resumeLinks(resume: LlmsResume, origin: string | URL): LlmsLink[] {
       title: 'Full resume',
     },
     ...Object.keys(resume)
-      .sort((left, right) => {
+      .toSorted((left, right) => {
         return left.localeCompare(right)
       })
       .map((section) => {
@@ -155,7 +155,7 @@ export function createLlmsTxt<T extends LlmsResume>({
         notes: 'Read-only tools for profile, resume, and pages',
         title: 'Site MCP server',
       },
-    ]),
+    ])
   )
 
   return `${parts.join('\n\n')}\n`

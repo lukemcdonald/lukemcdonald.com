@@ -1,3 +1,4 @@
+import type { WebMcpToolDeps } from './webmcp.tools'
 import type { MenuLinkItem } from '@/features/navigation/navigation.types'
 import type { WebMCP } from 'webmcp-types'
 
@@ -11,12 +12,12 @@ import { getSoundPreference, setSoundPreference } from '@/components/Settings/So
 import { getThemeColor, setThemeColor } from '@/components/Settings/ThemeColor/utils'
 import { getThemeMode, setThemeMode } from '@/components/Settings/ThemeMode/utils'
 
-import { createWebMcpTools, type WebMcpToolDeps } from './webmcp.tools'
+import { createWebMcpTools } from './webmcp.tools'
 
 let registration: AbortController | undefined
 
 export function createWebMcpDeps(
-  overrides: Partial<WebMcpToolDeps> & Pick<WebMcpToolDeps, 'navigate' | 'pages'>,
+  overrides: Partial<WebMcpToolDeps> & Pick<WebMcpToolDeps, 'navigate' | 'pages'>
 ): WebMcpToolDeps {
   return {
     findEasterEgg,

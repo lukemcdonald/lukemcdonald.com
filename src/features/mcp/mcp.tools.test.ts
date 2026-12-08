@@ -44,7 +44,7 @@ const deps: McpToolDeps = {
   loadResumeData: async () => resume,
 }
 
-function parseToolJson(result: { content: Array<{ text: string }> }) {
+function parseToolJson(result: { content: { text: string }[] }) {
   return JSON.parse(result.content[0]?.text ?? 'null') as unknown
 }
 
@@ -80,7 +80,7 @@ describe('get_resume', () => {
   test('returns a named section', async () => {
     assert.deepEqual(
       parseToolJson(await callTool('get_resume', { section: 'basics' })),
-      resume.basics,
+      resume.basics
     )
   })
 
@@ -101,8 +101,8 @@ describe('get_resume', () => {
 
 describe('list_pages', () => {
   test('returns id, title, description, and url without body', async () => {
-    const listed = parseToolJson(await callTool('list_pages')) as Array<Record<string, unknown>>
-    const origin = GLOBAL_CONFIG.site.origin
+    const listed = parseToolJson(await callTool('list_pages')) as Record<string, unknown>[]
+    const { origin } = GLOBAL_CONFIG.site
 
     assert.deepEqual(listed, [
       {
@@ -122,7 +122,7 @@ describe('list_pages', () => {
       listed.every((entry) => {
         return !Object.hasOwn(entry, 'body')
       }),
-      true,
+      true
     )
   })
 })

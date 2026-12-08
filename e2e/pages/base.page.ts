@@ -41,7 +41,7 @@ export class BasePage {
           localStorage.setItem(key, theme)
           sessionStorage.setItem(lockKey, '1')
         },
-        { key: STORAGE_KEYS.themeMode, lockKey: THEME_SEED_LOCK_KEY, theme: options.theme },
+        { key: STORAGE_KEYS.themeMode, lockKey: THEME_SEED_LOCK_KEY, theme: options.theme }
       )
     }
 
@@ -77,13 +77,13 @@ export class BasePage {
     await this.page.waitForURL(path)
     await this.main.waitFor({ state: 'visible' })
     await this.page.waitForFunction(() => {
-      return !document.documentElement.hasAttribute('data-astro-transition')
+      return !Object.hasOwn(document.documentElement.dataset, 'astroTransition')
     })
   }
 
   async wasClientRouterPreserved() {
     return this.page.evaluate(() => {
-      return Object.prototype.hasOwnProperty.call(window, '__e2eClientRouter')
+      return Object.hasOwn(window, '__e2eClientRouter')
     })
   }
 }

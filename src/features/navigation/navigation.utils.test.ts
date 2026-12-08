@@ -25,7 +25,7 @@ describe('buildNavigationGroups', () => {
   test('returns Work, Play, then Live in that order', () => {
     assert.deepEqual(
       buildNavigationGroups(pages).map((group) => group.name),
-      ['Work', 'Play', 'Live'],
+      ['Work', 'Play', 'Live']
     )
   })
 
@@ -54,7 +54,7 @@ describe('buildNavigationGroups', () => {
       {
         links: [RESUME_LINK, { href: '/consulting', name: 'Consulting' }],
         name: 'Work',
-      },
+      }
     )
   })
 
@@ -70,7 +70,7 @@ describe('buildNavigationGroups', () => {
       {
         links: [RESUME_LINK, { href: '/work/cedaro', name: 'Cedaro' }],
         name: 'Work',
-      },
+      }
     )
   })
 
@@ -85,12 +85,12 @@ describe('buildNavigationGroups', () => {
           },
           { data: { navGroup: 'work' as const, title: 'Consulting' }, id: 'consulting' },
         ],
-        { forMenu: true },
+        { forMenu: true }
       )[0],
       {
         links: [RESUME_LINK, { href: '/consulting', name: 'Consulting' }],
         name: 'Work',
-      },
+      }
     )
   })
 })
@@ -125,7 +125,7 @@ describe('toHrefTestId', () => {
     assert.equal(toHrefTestId('nav-link', '/resume'), 'nav-link-resume')
     assert.equal(
       toHrefTestId('greeting-link', '/i-am-a/christian'),
-      'greeting-link-i-am-a--christian',
+      'greeting-link-i-am-a--christian'
     )
   })
 

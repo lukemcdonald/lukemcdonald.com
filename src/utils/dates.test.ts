@@ -74,7 +74,7 @@ describe('sortByAccessorDateDesc', () => {
 
     assert.deepEqual(
       sorted.map((item) => item.id),
-      ['new', 'old', 'none'],
+      ['new', 'old', 'none']
     )
   })
 })
@@ -90,7 +90,7 @@ describe('sortByDateDesc', () => {
 
     assert.deepEqual(
       sorted.map((item) => item.id),
-      ['dated', 'start-only'],
+      ['dated', 'start-only']
     )
   })
 })
@@ -107,7 +107,7 @@ describe('sortExperienceByEndDate', () => {
 
     assert.deepEqual(
       sorted.map((item) => item.id),
-      ['current', 'recent', 'old'],
+      ['current', 'recent', 'old']
     )
   })
 })

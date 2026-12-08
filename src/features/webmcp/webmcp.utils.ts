@@ -4,7 +4,7 @@ import { toPagePath } from '@/utils/content'
 
 export function toWebMcpPages(
   palettePages: readonly MenuLinkItem[],
-  home?: { id: string },
+  home?: { id: string }
 ): MenuLinkItem[] {
   if (!home) {
     return [...palettePages]

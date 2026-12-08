@@ -55,7 +55,9 @@ export function getEffectiveThemeMode(): EffectiveMode {
 
 export function watchSystemPreference(callback?: (mode: EffectiveMode) => void): () => void {
   if (typeof window === 'undefined') {
-    return () => {}
+    return () => {
+      /* empty */
+    }
   }
 
   const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')

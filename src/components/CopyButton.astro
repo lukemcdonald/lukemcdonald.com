@@ -52,7 +52,7 @@ const statusTestId = testId ? `${testId}-status` : undefined
 
     registered = true
     document.addEventListener('click', (event) => {
-      const target = event.target
+      const {target} = event
       if (!(target instanceof Element)) {
         return
       }

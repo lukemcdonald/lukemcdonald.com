@@ -1,6 +1,8 @@
+import type { SettingChange } from './picker'
+
 import { bindFont, syncFont } from './Font/font'
 import { bindGlass, syncGlass } from './Glass/glass'
-import { closeSettingsPickers, isSettingsPickerOpen, type SettingChange } from './picker'
+import { closeSettingsPickers, isSettingsPickerOpen } from './picker'
 import { bindSound, syncSound } from './Sound/sound'
 import { bindThemeColor, snapshotThemeLandscapes, syncThemeColor } from './ThemeColor/theme-color'
 import { bindThemeMode, syncThemeMode } from './ThemeMode/theme-mode'

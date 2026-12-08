@@ -156,9 +156,9 @@ export function createWebMcpTools(deps: WebMcpToolDeps) {
 
 async function handleFindSecret(
   deps: WebMcpToolDeps,
-  input: { name?: string },
+  input: { name?: string }
 ): Promise<WebMcpToolResult> {
-  const name = input.name
+  const { name } = input
   const secretIds = deps.getEasterEggCatalog().map((secret) => {
     return secret.id
   })
@@ -167,7 +167,7 @@ async function handleFindSecret(
     return toToolError(
       'UNKNOWN_SECRET',
       name ? `Unknown secret "${name}".` : 'Provide a secret name.',
-      `Use one of: ${secretIds.join(', ')}.`,
+      `Use one of: ${secretIds.join(', ')}.`
     )
   }
 
@@ -200,9 +200,9 @@ function handleListSecrets(deps: WebMcpToolDeps): WebMcpToolResult {
 
 async function handleNavigateToPage(
   deps: WebMcpToolDeps,
-  input: { page?: string },
+  input: { page?: string }
 ): Promise<WebMcpToolResult> {
-  const page = input.page
+  const { page } = input
   const hrefs = deps.pages.map((item) => {
     return item.href
   })
@@ -211,7 +211,7 @@ async function handleNavigateToPage(
     return toToolError(
       'UNKNOWN_PAGE',
       page ? `Unknown page "${page}".` : 'Provide a page path.',
-      `Use one of: ${hrefs.join(', ')}.`,
+      `Use one of: ${hrefs.join(', ')}.`
     )
   }
 
@@ -226,13 +226,13 @@ async function handleNavigateToPage(
 }
 
 function handleSetFontPairing(deps: WebMcpToolDeps, input: { pairing?: string }): WebMcpToolResult {
-  const pairing = input.pairing
+  const { pairing } = input
 
   if (!isOneOf(FONT_PAIRINGS, pairing)) {
     return toToolError(
       'INVALID_INPUT',
       pairing ? `Unknown font pairing "${pairing}".` : 'Provide a font pairing.',
-      `Use one of: ${FONT_PAIRINGS.join(', ')}.`,
+      `Use one of: ${FONT_PAIRINGS.join(', ')}.`
     )
   }
 
@@ -246,15 +246,15 @@ function handleSetFontPairing(deps: WebMcpToolDeps, input: { pairing?: string })
 }
 
 function handleSetSound(deps: WebMcpToolDeps, input: { enabled?: unknown }): WebMcpToolResult {
-  const enabled = input.enabled
+  const { enabled } = input
 
   if (typeof enabled !== 'boolean') {
     return toToolError(
       'INVALID_INPUT',
-      enabled === undefined ?
-        'Provide enabled as true or false.'
-      : 'enabled must be true or false.',
-      'Pass enabled: true to turn sounds on, or enabled: false to turn them off.',
+      enabled === undefined
+        ? 'Provide enabled as true or false.'
+        : 'enabled must be true or false.',
+      'Pass enabled: true to turn sounds on, or enabled: false to turn them off.'
     )
   }
 
@@ -265,16 +265,16 @@ function handleSetSound(deps: WebMcpToolDeps, input: { enabled?: unknown }): Web
 
 function handleSetTheme(
   deps: WebMcpToolDeps,
-  input: { color?: string; mode?: string },
+  input: { color?: string; mode?: string }
 ): WebMcpToolResult {
-  const color = input.color
-  const mode = input.mode
+  const { color } = input
+  const { mode } = input
 
   if (color === undefined && mode === undefined) {
     return toToolError(
       'INVALID_INPUT',
       'Provide a mode, a color, or both.',
-      `Modes: ${THEME_MODES.join(', ')}. Colors: ${THEME_COLORS.join(', ')}.`,
+      `Modes: ${THEME_MODES.join(', ')}. Colors: ${THEME_COLORS.join(', ')}.`
     )
   }
 
@@ -282,7 +282,7 @@ function handleSetTheme(
     return toToolError(
       'INVALID_INPUT',
       `Unknown mode "${mode}".`,
-      `Use one of: ${THEME_MODES.join(', ')}.`,
+      `Use one of: ${THEME_MODES.join(', ')}.`
     )
   }
 
@@ -290,7 +290,7 @@ function handleSetTheme(
     return toToolError(
       'INVALID_INPUT',
       `Unknown color "${color}".`,
-      `Use one of: ${THEME_COLORS.join(', ')}.`,
+      `Use one of: ${THEME_COLORS.join(', ')}.`
     )
   }
 
@@ -318,9 +318,9 @@ function toFontPairingProperty() {
     description: 'Font pairing to apply.',
     oneOf: FONT_PAIRING_CONFIGS.map((config) => {
       const bodyNav =
-        config.body.name === config.nav.name ?
-          `Body and nav: ${config.body.name}`
-        : `Body: ${config.body.name}. Nav: ${config.nav.name}`
+        config.body.name === config.nav.name
+          ? `Body and nav: ${config.body.name}`
+          : `Body: ${config.body.name}. Nav: ${config.nav.name}`
 
       return {
         const: config.id,

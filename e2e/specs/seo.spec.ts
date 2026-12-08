@@ -25,7 +25,7 @@ test.describe('seo', { tag: '@smoke' }, () => {
 
       const script = sitePage.page.getByTestId(TEST_ID.jsonLd)
       const text = await script.textContent()
-      const data = JSON.parse(text ?? '') as { '@graph'?: Array<Record<string, unknown>> }
+      const data = JSON.parse(text ?? '') as { '@graph'?: Record<string, unknown>[] }
       const person = data['@graph']?.find((node) => {
         return node['@type'] === 'Person'
       })

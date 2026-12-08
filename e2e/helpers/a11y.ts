@@ -2,7 +2,7 @@ type AxeViolation = {
   help: string
   id: string
   impact?: string | null
-  nodes: Array<{ target: unknown }>
+  nodes: { target: unknown }[]
 }
 
 export function summarizeViolations(violations: AxeViolation[]) {

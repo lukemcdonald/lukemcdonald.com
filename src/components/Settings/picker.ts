@@ -140,7 +140,7 @@ export function bindPreferencePicker(
   }: SettingChange & {
     apply: (value: string) => boolean
     sync: () => void
-  },
+  }
 ) {
   const panel = picker.querySelector<HTMLElement>('[data-preference-options]')
   const triggerButton = picker.querySelector<HTMLButtonElement>('[data-preference-trigger]')
@@ -156,7 +156,7 @@ export function bindPreferencePicker(
         selectedPickerOption(picker)?.focus()
       }
     },
-    { signal },
+    { signal }
   )
   picker.addEventListener('keydown', (event) => handlePickerKeydown(event, picker, panel), {
     signal,
@@ -174,7 +174,7 @@ export function bindPreferencePicker(
         panel?.hidePopover()
         afterSettingChange(onChange, sync)
       },
-      { signal },
+      { signal }
     )
   })
 }
@@ -189,6 +189,6 @@ export function closeSettingsPickers(root: Element) {
 
 export function isSettingsPickerOpen(root: Element) {
   return [...root.querySelectorAll('[data-preference-options]')].some((panel) =>
-    panel.matches(':popover-open'),
+    panel.matches(':popover-open')
   )
 }

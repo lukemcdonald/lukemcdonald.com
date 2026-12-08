@@ -45,7 +45,7 @@ describe('buildResumeData', () => {
 
     assert.deepEqual(
       data.experience.map((item) => item.company),
-      ['Now Co', 'Old Co'],
+      ['Now Co', 'Old Co']
     )
     assert.equal(data.experience[0].id, 'now')
   })
@@ -58,7 +58,7 @@ describe('buildResumeData', () => {
 
     assert.deepEqual(
       data.awards.map((item) => item.title),
-      ['Late', 'Early'],
+      ['Late', 'Early']
     )
   })
 })

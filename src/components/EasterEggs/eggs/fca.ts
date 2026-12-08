@@ -72,7 +72,7 @@ function injectIframe() {
     () => {
       fcaDialog()?.focus({ preventScroll: true })
     },
-    { once: true },
+    { once: true }
   )
   host.append(iframe)
 }

@@ -2,9 +2,6 @@
   "name": "lukemcdonald-astro",
   "version": "0.0.1",
   "type": "module",
-  "engines": {
-    "node": ">=24.0.0"
-  },
   "scripts": {
     "astro": "astro",
     "audit:code": "fallow audit && fallow health --score --hotspots --summary",
@@ -14,12 +11,11 @@
     "deploy:prod": "netlify deploy --build --prod",
     "dev": "astro dev",
     "dev:netlify": "netlify dev",
-    "fix": "pnpm run lint:fix && pnpm run format:fix",
-    "format": "prettier .",
-    "format:check": "prettier . --check --ignore-unknown",
-    "format:fix": "prettier . --write --ignore-unknown",
-    "lint": "eslint ./src ./e2e playwright.config.ts --report-unused-disable-directives",
-    "lint:fix": "eslint ./src ./e2e playwright.config.ts --fix --report-unused-disable-directives",
+    "fix": "ultracite fix",
+    "format:check": "oxfmt --check",
+    "format:fix": "oxfmt",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
     "preinstall": "npx only-allow pnpm",
     "prepare": "skills-npm --agents cursor,claude-code --yes",
     "preview": "netlify deploy --build --message \"preview $(git rev-parse --short HEAD)\"",
@@ -31,15 +27,6 @@
     "typecheck": "astro sync && tsc --noEmit",
     "validate": "pnpm run -s lint && pnpm run -s format:check && pnpm run -s check && pnpm run -s test"
   },
-  "skills": [
-    {
-      "ref": "9229b1b8e5b59b9028e7a88327c6ad160fbbc265",
-      "skills": [
-        "build-webmcp-tools"
-      ],
-      "source": "GoogleChromeLabs/webmcp-tools/webmcp-skills"
-    }
-  ],
   "dependencies": {
     "@lucide/astro": "^1.79.0",
     "@modelcontextprotocol/server": "^2.4.0",
@@ -49,6 +36,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@astrojs/compiler-rs": "^0.5.3",
     "@astrojs/netlify": "^8.2.14",
     "@astrojs/sitemap": "^3.7.5",
     "@axe-core/playwright": "^4.14.0",
@@ -57,20 +45,27 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.6",
     "astro": "^7.4.12",
-    "eslint": "^10.15.0",
-    "eslint-plugin-astro": "^3.2.1",
-    "eslint-plugin-perfectionist": "^5.14.0",
     "fallow": "^3.43.2",
-    "globals": "^17.14.0",
-    "prettier": "^3.10.1",
-    "prettier-plugin-astro": "^1.1.2",
-    "prettier-plugin-tailwindcss": "^0.8.1",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
     "skills-npm": "^4.1.0",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.73.0",
+    "ultracite": "^8.3.2",
     "webmcp-types": "^0.1.11"
   },
-  "packageManager": "pnpm@12.4.2"
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "packageManager": "pnpm@12.4.2",
+  "skills": [
+    {
+      "ref": "9229b1b8e5b59b9028e7a88327c6ad160fbbc265",
+      "skills": [
+        "build-webmcp-tools"
+      ],
+      "source": "GoogleChromeLabs/webmcp-tools/webmcp-skills"
+    }
+  ]
 }

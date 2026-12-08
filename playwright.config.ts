@@ -35,12 +35,11 @@ export default defineConfig({
   globalTimeout: 60 * 60 * 1000,
   outputDir: 'test-results',
   projects:
-    e2eBrowsers === 'full' ?
-      [chromiumProject, firefoxProject, webkitProject, mobileProject]
-    : [chromiumProject, mobileProject],
-  reporter:
-    isCI ?
-      [
+    e2eBrowsers === 'full'
+      ? [chromiumProject, firefoxProject, webkitProject, mobileProject]
+      : [chromiumProject, mobileProject],
+  reporter: isCI
+    ? [
         ['github'],
         ['html', { open: 'never' }],
         ['json', { outputFile: 'test-results/results.json' }],
@@ -55,9 +54,8 @@ export default defineConfig({
     testIdAttribute: 'data-testid',
     trace: 'on-first-retry',
   },
-  webServer:
-    process.env.PLAYWRIGHT_BASE_URL ?
-      undefined
+  webServer: process.env.PLAYWRIGHT_BASE_URL
+    ? undefined
     : {
         command: 'pnpm build && pnpm preview:static',
         reuseExistingServer: !isCI,

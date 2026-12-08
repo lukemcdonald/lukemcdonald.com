@@ -50,7 +50,7 @@ export class CommandPalette {
       ({ eggIds, key }) => {
         localStorage.setItem(key, JSON.stringify(eggIds))
       },
-      { eggIds: ids, key: STORAGE_KEYS.easterEggFound },
+      { eggIds: ids, key: STORAGE_KEYS.easterEggFound }
     )
   }
 

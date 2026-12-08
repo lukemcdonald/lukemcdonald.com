@@ -1,26 +1,22 @@
-export function stripHtmlAndTruncate(
-  content?: string,
-  maxLength: number = 160,
-  ellipsis: string = '...',
-): string {
+export function stripHtmlAndTruncate(content?: string, maxLength = 160, ellipsis = '...'): string {
   if (!content) {
     return ''
   }
 
   const cleanText = content
-    .replace(/<[^>]*>/g, '')
-    .replace(/\s+/g, ' ')
+    .replaceAll(/<[^>]*>/g, '')
+    .replaceAll(/\s+/g, ' ')
     .trim()
 
   if (cleanText.length <= maxLength) {
     return cleanText
   }
 
-  const truncated = cleanText.substring(0, maxLength)
+  const truncated = cleanText.slice(0, maxLength)
   const lastSpace = truncated.lastIndexOf(' ')
 
   if (lastSpace > 0) {
-    return truncated.substring(0, lastSpace) + ellipsis
+    return truncated.slice(0, lastSpace) + ellipsis
   }
 
   return truncated + ellipsis
