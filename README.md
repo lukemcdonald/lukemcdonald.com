@@ -8,7 +8,7 @@ Read-only MCP at `/mcp`. LLM summary at `/llms.txt`.
 
 - **App:** [Astro](https://docs.astro.build/), [Tailwind CSS](https://tailwindcss.com/docs) v4, [TypeScript](https://www.typescriptlang.org/docs/)
 - **Analytics:** [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/)
-- **Lint/format:** [ESLint](https://eslint.org/docs/latest/) + [Prettier](https://prettier.io/docs/en/)
+- **Lint/format:** [Ultracite](https://www.ultracite.ai/) ([Oxlint](https://oxc.rs/docs/guide/usage/linter) + [Oxfmt](https://oxc.rs/docs/guide/usage/formatter))
 - **Testing:** node:test + [Playwright](https://playwright.dev/docs/intro)
 - **Deploy:** [Netlify](https://docs.netlify.com/)
 

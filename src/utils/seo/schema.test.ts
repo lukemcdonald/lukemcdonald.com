@@ -40,7 +40,7 @@ function collectDefinedIds(nodes: GraphNode[]) {
   return new Set(
     nodes.flatMap((node) => {
       return typeof node['@id'] === 'string' ? [node['@id']] : []
-    }),
+    })
   )
 }
 
@@ -206,7 +206,7 @@ describe('page JSON-LD', () => {
       meta({
         author: { name: GLOBAL_CONFIG.author.name, url: GLOBAL_CONFIG.author.url },
         contentType: 'page',
-      }),
+      })
     )
 
     assert.equal(page['@type'], 'WebPage')
@@ -337,7 +337,7 @@ describe('page JSON-LD', () => {
         contentType: 'page',
         description,
         title: 'Resume',
-      }),
+      })
     )
     const url = new URL('/resume', origin()).toString()
 

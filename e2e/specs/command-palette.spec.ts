@@ -50,7 +50,7 @@ test.describe('command palette', { tag: ['@desktop', '@smoke'] }, () => {
   })
 
   test('font options move with arrow keys and apply the selection', async ({ homePage }) => {
-    const fontToggle = homePage.header.commandPalette.fontToggle
+    const { fontToggle } = homePage.header.commandPalette
 
     await homePage.goto()
     await homePage.header.commandPalette.openWithKeyboard()

@@ -1,6 +1,5 @@
+import type * as tokens from '@/components/Typography/Typography.tokens'
 import type { HTMLAttributes } from 'astro/types'
-
-import * as tokens from '@/components/Typography/Typography.tokens'
 
 type ColorKey = keyof typeof tokens.colors
 type SizeKey = keyof typeof tokens.sizes

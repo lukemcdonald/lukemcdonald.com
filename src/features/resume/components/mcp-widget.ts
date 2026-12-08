@@ -33,18 +33,18 @@ function bindWidget(root: HTMLElement) {
     () => {
       dismissWidget(root)
     },
-    { signal },
+    { signal }
   )
 
   toggle?.addEventListener(
     'click',
     () => {
-      const open = root.hasAttribute('data-open')
+      const open = Object.hasOwn(root.dataset, 'open')
 
       root.toggleAttribute('data-open', !open)
       toggle.setAttribute('aria-expanded', String(!open))
     },
-    { signal },
+    { signal }
   )
 }
 

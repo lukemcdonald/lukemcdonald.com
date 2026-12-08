@@ -17,9 +17,9 @@ export function applyThemeColor(color: ThemeColor): void {
   }
 
   if (color === 'default') {
-    html.removeAttribute('data-theme')
+    delete html.dataset.theme
   } else {
-    html.setAttribute('data-theme', color)
+    html.dataset.theme = color
   }
 }
 

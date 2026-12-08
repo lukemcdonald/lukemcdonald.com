@@ -1,3 +1,5 @@
+import type { McpToolDeps } from './mcp.tools'
+
 import { createMcpHandler, McpServer } from '@modelcontextprotocol/server'
 
 import { GLOBAL_CONFIG } from '@/configs/global'
@@ -10,7 +12,7 @@ import {
   SERVER_INSTRUCTIONS,
   SERVER_VERSION,
 } from './mcp.constants'
-import { MCP_TOOLS, type McpToolDeps } from './mcp.tools'
+import { MCP_TOOLS } from './mcp.tools'
 
 type McpFetchHandler = {
   fetch: (request: Request) => Promise<Response>
@@ -25,7 +27,7 @@ export function createSiteMcpHandler(deps: McpToolDeps) {
       },
       {
         instructions: SERVER_INSTRUCTIONS,
-      },
+      }
     )
 
     for (const { description, handler, inputSchema, name, title } of MCP_TOOLS) {
@@ -39,7 +41,7 @@ export function createSiteMcpHandler(deps: McpToolDeps) {
         },
         (args) => {
           return handler(args as Record<string, unknown>, deps)
-        },
+        }
       )
     }
 

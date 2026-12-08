@@ -40,14 +40,14 @@ function isMatchingPageFilter(entry: PageEntry, included: Set<string> | null) {
 }
 
 function sortByOrder(pages: PageEntry[]) {
-  return [...pages].sort(compareByOrder)
+  return [...pages].toSorted(compareByOrder)
 }
 
 function sortByTitle(pages: PageEntry[]) {
-  return [...pages].sort(compareByTitle)
+  return [...pages].toSorted(compareByTitle)
 }
 
-function firstPresent(...values: Array<string | undefined>) {
+function firstPresent(...values: (string | undefined)[]) {
   for (const value of values) {
     if (value) {
       return value

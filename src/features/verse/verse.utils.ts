@@ -8,7 +8,7 @@ import {
 } from './verse.constants'
 
 const DAY_MS = 86_400_000
-const REQUEST_TIMEOUT_MS = 8_000
+const REQUEST_TIMEOUT_MS = 8000
 const S_MAXAGE_SECONDS = 4 * 60 * 60
 
 export function buildYouVersionVerseUrl(usfm: string, version = 'BSB') {
@@ -41,7 +41,7 @@ export function isVerse(value: unknown): value is Verse {
 export function secondsUntilUtcMidnight(now = new Date()) {
   const next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1)
 
-  return Math.max(1, Math.floor((next - now.getTime()) / 1_000))
+  return Math.max(1, Math.floor((next - now.getTime()) / 1000))
 }
 
 export function formatVerseCacheControl(now = new Date()) {
@@ -75,7 +75,7 @@ export async function fetchTodayVerse(
     appKey?: string
     fetch?: VerseFetch
     now?: Date
-  } = {},
+  } = {}
 ): Promise<Verse> {
   const { appKey, fetch: fetchFn = globalThis.fetch, now = new Date() } = options
 
@@ -148,8 +148,8 @@ async function loadYouVersionVerse(appKey: string, fetchFn: VerseFetch, now: Dat
     await requestJson(
       fetchFn,
       `${YOUVERSION_API_ORIGIN}/verse-of-the-days/${getDayOfYear(now)}`,
-      appKey,
-    ),
+      appKey
+    )
   )
 
   if (!passageId) {
@@ -160,8 +160,8 @@ async function loadYouVersionVerse(appKey: string, fetchFn: VerseFetch, now: Dat
     await requestJson(
       fetchFn,
       `${YOUVERSION_API_ORIGIN}/bibles/${YOUVERSION_BSB_ID}/passages/${passageId}`,
-      appKey,
-    ),
+      appKey
+    )
   )
 
   if (!passage) {

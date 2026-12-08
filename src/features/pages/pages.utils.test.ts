@@ -11,7 +11,7 @@ function page(
     draft?: boolean
     order?: number
     title: string
-  },
+  }
 ): PageStub {
   return {
     collection: 'pages',
@@ -40,7 +40,7 @@ describe('buildPagesFilter', () => {
     assert.equal(filter(page('about.md', { title: 'About' })), false)
     assert.equal(
       buildPagesFilter({ include: ['about.md'] })(page('about.md', { title: 'About' })),
-      true,
+      true
     )
   })
 })
@@ -131,14 +131,14 @@ describe('sortPages', () => {
   test('sorts by title by default', () => {
     assert.deepEqual(
       sortPages([zeta, alpha, beta]).map((entry) => entry.data.title),
-      ['Alpha', 'Beta', 'Zeta'],
+      ['Alpha', 'Beta', 'Zeta']
     )
   })
 
   test('sorts by order then title', () => {
     assert.deepEqual(
       sortPages([alpha, beta, zeta], { sortBy: 'order' }).map((entry) => entry.id),
-      ['z.md', 'b.md', 'a.md'],
+      ['z.md', 'b.md', 'a.md']
     )
   })
 })

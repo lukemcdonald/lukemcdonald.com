@@ -1,5 +1,5 @@
 export type JsonToolResult = {
-  content: Array<{ text: string; type: 'text' }>
+  content: { text: string; type: 'text' }[]
   isError?: boolean
 }
 
@@ -26,7 +26,7 @@ export function normalizePageId(value: string) {
     // Keep relative slugs and paths as written.
   }
 
-  const id = path.replace(/^\/+|\/+$/g, '')
+  const id = path.replaceAll(/^\/+|\/+$/g, '')
 
   if (id === '' || id === 'index') {
     return 'index'

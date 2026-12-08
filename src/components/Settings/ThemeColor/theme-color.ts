@@ -1,7 +1,9 @@
+import type { SettingChange } from '../picker'
+
 import { PALETTE_CHROME } from '@/components/CommandPalette/chrome'
 import { toggleClasses } from '@/utils/toggle-classes'
 
-import { afterSettingChange, type SettingChange } from '../picker'
+import { afterSettingChange } from '../picker'
 import { getThemeColor, isThemeColor, setThemeColor } from './utils'
 
 const LANDSCAPE_VARS = [
@@ -69,14 +71,14 @@ export function bindThemeColor(root: Element, { onChange, signal }: SettingChang
 
         afterSettingChange(onChange, sync)
       },
-      { signal },
+      { signal }
     )
     button.addEventListener(
       'focus',
       () => {
         button.scrollIntoView({ block: 'nearest', inline: 'nearest' })
       },
-      { signal },
+      { signal }
     )
   })
 
@@ -90,6 +92,6 @@ export function bindThemeColor(root: Element, { onChange, signal }: SettingChang
       applyThemeColorSelection(event.currentTarget.value)
       afterSettingChange(onChange, sync)
     },
-    { signal },
+    { signal }
   )
 }

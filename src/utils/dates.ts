@@ -86,7 +86,7 @@ function sortByDateKeysDesc<T>(items: T[], dateKeys: string[]): T[] {
       return value
     }
 
-    return undefined
+    return
   })
 }
 
@@ -104,7 +104,7 @@ export function formatMonthYear(input: unknown): string | null {
 }
 
 export function sortByAccessorDateDesc<T>(items: T[], accessor: (item: T) => DateLike): T[] {
-  return [...items].sort((a, b) => {
+  return [...items].toSorted((a, b) => {
     return compareNullableDateDesc(toDate(accessor(a)), toDate(accessor(b)))
   })
 }
@@ -118,7 +118,7 @@ export function sortByDateDesc<T>(items: T[], getValue?: (item: T) => DateLike):
 }
 
 export function sortExperienceByEndDate<T extends HasEndDate>(items: T[]): T[] {
-  return [...items].sort((a, b) => {
+  return [...items].toSorted((a, b) => {
     const aIsPresent = isPresent(a.endDate)
     const bIsPresent = isPresent(b.endDate)
 

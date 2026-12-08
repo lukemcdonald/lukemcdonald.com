@@ -11,7 +11,7 @@ const ORIGIN = 'https://lukemcdonald.com'
 function page(
   id: string,
   title: string,
-  extra: { description?: string; seoDescription?: string } = {},
+  extra: { description?: string; seoDescription?: string } = {}
 ) {
   return {
     data: {
@@ -78,7 +78,7 @@ describe('createLlmsTxt', () => {
         '',
         `- [Site MCP server](${ORIGIN}${MCP_PATH}): Read-only tools for profile, resume, and pages`,
         '',
-      ].join('\n'),
+      ].join('\n')
     )
   })
 
@@ -97,7 +97,7 @@ describe('createLlmsTxt', () => {
     assert.match(markdown, /^# Luke McDonald\n\n> Hands-on engineer building products\.\n/)
     assert.match(
       markdown,
-      /## Resume\n\n- \[Full resume\]\(https:\/\/lukemcdonald\.com\/api\/resume\.json\)/,
+      /## Resume\n\n- \[Full resume\]\(https:\/\/lukemcdonald\.com\/api\/resume\.json\)/
     )
   })
 })

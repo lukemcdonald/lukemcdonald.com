@@ -37,7 +37,7 @@ function toContentRoute(relativePath: string) {
 function loadContentRoutes(): SiteRoute[] {
   return globSync('**/[^_]*.{md,mdx}', { cwd: PAGES_DIR })
     .filter((relativePath) => {
-      return !isDraftPage(readFileSync(join(PAGES_DIR, relativePath), 'utf8'))
+      return !isDraftPage(readFileSync(join(PAGES_DIR, relativePath), 'utf-8'))
     })
     .map(toContentRoute)
 }
@@ -46,6 +46,6 @@ function compareRoutes(a: SiteRoute, b: SiteRoute) {
   return a.path.localeCompare(b.path)
 }
 
-export const ROUTES: SiteRoute[] = [...loadContentRoutes(), ...STANDALONE_ROUTES].sort(
-  compareRoutes,
+export const ROUTES: SiteRoute[] = [...loadContentRoutes(), ...STANDALONE_ROUTES].toSorted(
+  compareRoutes
 )

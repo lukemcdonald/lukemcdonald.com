@@ -8,7 +8,7 @@ export const prerender = false
 export const GET: APIRoute = async () => {
   const verse = await loadTodayVerse()
 
-  return new Response(JSON.stringify(verse), {
+  return Response.json(verse, {
     headers: {
       ...buildVerseCacheHeaders(),
       'Content-Type': 'application/json',

@@ -20,7 +20,7 @@ import {
 } from './verse.utils.ts'
 
 function jsonResponse(body: unknown, status = 200) {
-  return new Response(JSON.stringify(body), {
+  return Response.json(body, {
     headers: { 'Content-Type': 'application/json' },
     status,
   })
@@ -40,7 +40,7 @@ describe('buildYouVersionVerseUrl', () => {
   test('builds a BSB bible.com link from USFM', () => {
     assert.equal(
       buildYouVersionVerseUrl('PSA.119.105'),
-      `https://www.bible.com/bible/${YOUVERSION_BSB_ID}/PSA.119.105.BSB`,
+      `https://www.bible.com/bible/${YOUVERSION_BSB_ID}/PSA.119.105.BSB`
     )
   })
 })
@@ -83,7 +83,7 @@ describe('isVerse', () => {
 describe('secondsUntilUtcMidnight', () => {
   test('counts seconds remaining in the UTC day', () => {
     assert.equal(secondsUntilUtcMidnight(new Date('2026-01-15T00:00:00Z')), 86_400)
-    assert.equal(secondsUntilUtcMidnight(new Date('2026-01-15T23:00:00Z')), 3_600)
+    assert.equal(secondsUntilUtcMidnight(new Date('2026-01-15T23:00:00Z')), 3600)
   })
 })
 
@@ -91,11 +91,11 @@ describe('formatVerseCacheControl', () => {
   test('caps s-maxage at four hours and stays fresh until midnight', () => {
     assert.equal(
       formatVerseCacheControl(new Date('2026-01-15T10:00:00Z')),
-      'public, s-maxage=14400, stale-while-revalidate=50400',
+      'public, s-maxage=14400, stale-while-revalidate=50400'
     )
     assert.equal(
       formatVerseCacheControl(new Date('2026-01-15T23:00:00Z')),
-      'public, s-maxage=3600, stale-while-revalidate=3600',
+      'public, s-maxage=3600, stale-while-revalidate=3600'
     )
   })
 })
@@ -157,10 +157,10 @@ describe('fetchTodayVerse', () => {
         source: 'api',
         text: 'For God so loved the world that He gave His one and only Son.',
         url: buildYouVersionVerseUrl('JHN.3.16'),
-      },
+      }
     )
 
-    const calls = fetchMock.mock.calls
+    const { calls } = fetchMock.mock
     const votdCall = calls[0]
     const passageCall = calls[1]
 
@@ -170,7 +170,7 @@ describe('fetchTodayVerse', () => {
     assert.equal(requestUrl(votdCall), `${YOUVERSION_API_ORIGIN}/verse-of-the-days/15`)
     assert.equal(
       requestUrl(passageCall),
-      `${YOUVERSION_API_ORIGIN}/bibles/${YOUVERSION_BSB_ID}/passages/JHN.3.16`,
+      `${YOUVERSION_API_ORIGIN}/bibles/${YOUVERSION_BSB_ID}/passages/JHN.3.16`
     )
     assert.equal(requestHeaders(votdCall)?.[YOUVERSION_APP_KEY_HEADER], 'test-key')
     assert.equal(requestHeaders(passageCall)?.[YOUVERSION_APP_KEY_HEADER], 'test-key')

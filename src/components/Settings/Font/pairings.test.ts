@@ -21,7 +21,7 @@ describe('fontPairingFacesCss', () => {
         live: '--font-lora;--font-source-sans-3;',
         play: '--font-fredoka;--font-nunito;',
         work: '--font-ibm-plex-sans;--font-space-grotesk;',
-      },
+      }
     )
   })
 })

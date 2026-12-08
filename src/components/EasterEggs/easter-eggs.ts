@@ -155,7 +155,7 @@ export function toggleEasterEgg(id: string) {
 }
 
 function advanceProgress(progress: number, code: string, sequence: readonly string[]): number {
-  const attempted = sequence.slice(0, progress).concat(code)
+  const attempted = [...sequence.slice(0, progress), code]
   let length = Math.min(attempted.length, sequence.length)
 
   while (length > 0) {
@@ -238,7 +238,7 @@ function hasOpenDialog() {
 function hasSequencePrefix(
   attempted: string[],
   length: number,
-  sequence: readonly string[],
+  sequence: readonly string[]
 ): boolean {
   const suffix = attempted.slice(-length)
 

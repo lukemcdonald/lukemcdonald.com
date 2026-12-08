@@ -1,3 +1,4 @@
+import type { WebMcpToolDeps, WebMcpToolError, WebMcpToolResult } from './webmcp.tools.ts'
 import type { MenuLinkItem } from '@/features/navigation/navigation.types.ts'
 
 import assert from 'node:assert/strict'
@@ -8,12 +9,7 @@ import { FONT_PAIRING_CONFIGS } from '@/components/Settings/Font/pairings.ts'
 import { RESUME_LINK } from '@/features/navigation/navigation.utils.ts'
 import { toPagePath } from '@/utils/content.ts'
 
-import {
-  createWebMcpTools,
-  type WebMcpToolDeps,
-  type WebMcpToolError,
-  type WebMcpToolResult,
-} from './webmcp.tools.ts'
+import { createWebMcpTools } from './webmcp.tools.ts'
 import { createWebMcpDeps } from './webmcp.ts'
 import { toWebMcpPages } from './webmcp.utils.ts'
 
@@ -46,7 +42,7 @@ function createDeps(overrides: Partial<WebMcpToolDeps> = {}): WebMcpToolDeps {
       return mode
     },
     navigate: () => {
-      return undefined
+      return
     },
     pages: PAGES,
     setFontPairing: (pairing) => {
@@ -70,7 +66,7 @@ function createDeps(overrides: Partial<WebMcpToolDeps> = {}): WebMcpToolDeps {
 async function executeTool(
   deps: WebMcpToolDeps,
   name: string,
-  input: Record<string, unknown> = {},
+  input: Record<string, unknown> = {}
 ) {
   return getTool(deps, name).execute(input) as Promise<WebMcpToolResult> | WebMcpToolResult
 }
@@ -121,7 +117,7 @@ describe('webmcp tools', () => {
         page?.oneOf?.map((entry) => {
           return entry.const
         }),
-        ['/new-page'],
+        ['/new-page']
       )
       assert.equal(page?.oneOf?.[0]?.title, 'New Page')
       assert.deepEqual(secret?.enum, ['ember'])
@@ -152,19 +148,19 @@ describe('webmcp tools', () => {
         secret?.enum,
         catalog.map((item) => {
           return item.id
-        }),
+        })
       )
       assert.equal(
         catalog.some((item) => {
           return JSON.stringify(secret).includes(item.hint)
         }),
-        false,
+        false
       )
       assert.equal(
         page?.oneOf?.find((entry) => {
           return entry.const === toPagePath('index')
         })?.title,
-        'Home',
+        'Home'
       )
     })
   })
@@ -251,7 +247,7 @@ describe('webmcp tools', () => {
             return foundId ? [foundId] : []
           },
         }),
-        'list_secrets',
+        'list_secrets'
       )
 
       assert.equal(typeof result, 'string')
@@ -299,7 +295,7 @@ describe('webmcp tools', () => {
           },
         }),
         'find_secret',
-        { name: secret.id },
+        { name: secret.id }
       )
 
       assert.equal(result, `${secret.name} is already in play.`)

@@ -32,7 +32,7 @@ function isVisibleInNav(page: NavPage, forMenu?: boolean) {
 function linksForNavGroup(
   pages: NavPage[],
   navGroup: 'live' | 'play' | 'work',
-  forMenu?: boolean,
+  forMenu?: boolean
 ): MenuLinkItem[] {
   return pages
     .filter((page) => {
@@ -46,7 +46,7 @@ function linksForNavGroup(
 
 export function buildNavigationGroups(
   pages: NavPage[],
-  options: BuildNavigationOptions = {},
+  options: BuildNavigationOptions = {}
 ): NavigationGroup[] {
   const { forMenu } = options
 

@@ -23,7 +23,7 @@ test.describe('easter egg codes', () => {
 
       await expect(homePage.easterEgg).toHaveCount(0)
       await expect(palette.input).toHaveValue('iowa')
-    },
+    }
   )
 })
 
@@ -78,6 +78,6 @@ test.describe('fca easter egg', () => {
       await palette.openSecretsWithKeyboard()
 
       await expect(palette.egg('fca')).toBeVisible()
-    },
+    }
   )
 })

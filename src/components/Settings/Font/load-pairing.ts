@@ -47,7 +47,7 @@ function readPairingFontCss(): Record<string, string> {
     return Object.fromEntries(
       Object.entries(parsed).filter((entry): entry is [string, string] => {
         return typeof entry[1] === 'string'
-      }),
+      })
     )
   } catch {
     return {}

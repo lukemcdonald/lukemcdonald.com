@@ -29,7 +29,7 @@ export type HighlightedCommand =
 
 export function getHighlightedCommand(
   navItems: CommandPaletteNavItem[],
-  query: string,
+  query: string
 ): HighlightedCommand | undefined {
   const needle = query.trim().toLowerCase()
 
@@ -66,7 +66,7 @@ export function getHighlightedCommand(
 
 export function applyHighlightedCommand(
   actions: ApplyHighlightedCommandActions,
-  command: HighlightedCommand | undefined,
+  command: HighlightedCommand | undefined
 ): void {
   if (!command) {
     return
@@ -101,7 +101,7 @@ export function getFoundEggs(eggs: readonly CommandPaletteEggItem[], foundIds: r
 export function formatPaletteFooterLabel(
   onSecrets: boolean,
   foundCount: number,
-  totalCount: number,
+  totalCount: number
 ) {
   if (onSecrets) {
     return SECRETS_BACK_LABEL
@@ -139,7 +139,7 @@ export function isSecretsShortcut(event: KeyboardEvent) {
 }
 
 export function toPaletteNavigationGroups(
-  groups: CommandPaletteNavGroup[],
+  groups: CommandPaletteNavGroup[]
 ): CommandPaletteNavGroup[] {
   return groups.map((group) => ({
     links: [...group.links].toSorted((left, right) => left.name.localeCompare(right.name)),

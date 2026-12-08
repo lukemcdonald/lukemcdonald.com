@@ -52,7 +52,7 @@ function parseMcpJson(body: string) {
 
 async function mcpRpc(
   mcpHandler: ReturnType<typeof createSiteMcpHandler>,
-  message: Record<string, unknown>,
+  message: Record<string, unknown>
 ) {
   const response = await handleMcpRequest(
     new Request(MCP_URL, {
@@ -63,7 +63,7 @@ async function mcpRpc(
       },
       method: 'POST',
     }),
-    mcpHandler,
+    mcpHandler
   )
   const payload = parseMcpJson(await response.text())
 
@@ -74,7 +74,7 @@ describe('handleMcpRequest', () => {
   test('answers OPTIONS with CORS headers', async () => {
     const response = await handleMcpRequest(
       new Request(MCP_URL, { method: 'OPTIONS' }),
-      createSiteMcpHandler(deps),
+      createSiteMcpHandler(deps)
     )
 
     assert.equal(response.status, 204)
@@ -85,7 +85,7 @@ describe('handleMcpRequest', () => {
   test('returns 405 with Allow on GET', async () => {
     const response = await handleMcpRequest(
       new Request(MCP_URL, { method: 'GET' }),
-      createSiteMcpHandler(deps),
+      createSiteMcpHandler(deps)
     )
 
     assert.equal(response.status, 405)
@@ -132,13 +132,11 @@ describe('createSiteMcpHandler', () => {
       jsonrpc: '2.0',
       method: 'tools/list',
     })
-    const tools = (listed.payload.result as { tools: Array<{ name: string }> }).tools.map(
-      (tool) => {
-        return tool.name
-      },
-    )
+    const tools = (listed.payload.result as { tools: { name: string }[] }).tools.map((tool) => {
+      return tool.name
+    })
 
-    assert.deepEqual(tools.sort(), ['get_page', 'get_profile', 'get_resume', 'list_pages'])
+    assert.deepEqual(tools.toSorted(), ['get_page', 'get_profile', 'get_resume', 'list_pages'])
 
     const called = await mcpRpc(mcpHandler, {
       id: 3,
@@ -149,7 +147,7 @@ describe('createSiteMcpHandler', () => {
         name: 'get_profile',
       },
     })
-    const content = (called.payload.result as { content: Array<{ text: string }> }).content[0]
+    const content = (called.payload.result as { content: { text: string }[] }).content[0]
     const profile = JSON.parse(content?.text ?? '{}') as {
       email: string
       name: string
@@ -171,7 +169,7 @@ describe('createSiteMcpHandler', () => {
         name: 'get_page',
       },
     })
-    const result = called.payload.result as { content: Array<{ text: string }>; isError?: boolean }
+    const result = called.payload.result as { content: { text: string }[]; isError?: boolean }
 
     assert.equal(result.isError, true)
     assert.match(result.content[0]?.text ?? '', /200/)

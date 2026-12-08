@@ -1,7 +1,7 @@
 export function bindDialogBackdropClose(
   dialog: HTMLDialogElement,
   onBackdrop: () => void,
-  signal?: AbortSignal,
+  signal?: AbortSignal
 ) {
   let pointerStartedOnDialog = false
   const options = signal ? { signal } : undefined
@@ -11,7 +11,7 @@ export function bindDialogBackdropClose(
     (event) => {
       pointerStartedOnDialog = event.target === dialog
     },
-    options,
+    options
   )
   dialog.addEventListener(
     'click',
@@ -20,6 +20,6 @@ export function bindDialogBackdropClose(
         onBackdrop()
       }
     },
-    options,
+    options
   )
 }

@@ -4,7 +4,7 @@ import { describe, test } from 'node:test'
 
 import { CLOUDFLARE_WEB_ANALYTICS, createCloudflareBeaconConfig } from './analytics.ts'
 
-const REDIRECTS = readFileSync(new URL('../../public/_redirects', import.meta.url), 'utf8')
+const REDIRECTS = readFileSync(new URL('../../public/_redirects', import.meta.url), 'utf-8')
 
 describe('createCloudflareBeaconConfig', () => {
   test('sends RUM to the first-party proxy path', () => {
@@ -21,15 +21,15 @@ describe('CLOUDFLARE_WEB_ANALYTICS', () => {
       REDIRECTS,
       new RegExp(
         `^${CLOUDFLARE_WEB_ANALYTICS.scriptPath}\\s+${CLOUDFLARE_WEB_ANALYTICS.scriptProxy}\\s+200$`,
-        'm',
-      ),
+        'm'
+      )
     )
     assert.match(
       REDIRECTS,
       new RegExp(
         `^${CLOUDFLARE_WEB_ANALYTICS.rumPath}\\s+${CLOUDFLARE_WEB_ANALYTICS.rumProxy}\\s+200$`,
-        'm',
-      ),
+        'm'
+      )
     )
   })
 })

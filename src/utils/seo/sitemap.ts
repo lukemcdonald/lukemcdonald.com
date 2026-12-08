@@ -23,8 +23,9 @@ export function applySitemapLastmod<T extends SitemapItem>(item: T): T & { lastm
 }
 
 export function getFrontmatterLastmod(source: string) {
-  const block =
-    source.startsWith('---') ? (source.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '') : source
+  const block = source.startsWith('---')
+    ? (source.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '')
+    : source
   const updated = block.match(/^updated:\s*['"]?(\d{4}-\d{2}-\d{2})['"]?/m)?.[1]
 
   if (updated) {
@@ -40,7 +41,7 @@ export function getSitemapLastmod(pathname: string) {
       return []
     }
 
-    const lastmod = getFrontmatterLastmod(readFileSync(path, 'utf8'))
+    const lastmod = getFrontmatterLastmod(readFileSync(path, 'utf-8'))
 
     return lastmod ? [lastmod] : []
   })
@@ -49,7 +50,7 @@ export function getSitemapLastmod(pathname: string) {
     return
   }
 
-  return dates.sort()[dates.length - 1]
+  return dates.toSorted()[dates.length - 1]
 }
 
 export function resolveSitemapSourcePaths(pathname: string) {
@@ -69,7 +70,7 @@ export function resolveSitemapSourcePaths(pathname: string) {
 }
 
 export function toSitemapPathname(url: string) {
-  const pathname = new URL(url).pathname
+  const { pathname } = new URL(url)
 
   if (pathname === '/') {
     return '/'
