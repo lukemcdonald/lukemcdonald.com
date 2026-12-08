@@ -71,6 +71,7 @@ export async function registerWebMcpTools(deps: WebMcpToolDeps) {
   const tools: WebMCP.ModelContextTool[] = createWebMcpTools(deps)
 
   for (const tool of tools) {
+    // oxlint-disable-next-line no-await-in-loop -- register in a stable order
     await modelContext.registerTool(tool, { signal })
   }
 }

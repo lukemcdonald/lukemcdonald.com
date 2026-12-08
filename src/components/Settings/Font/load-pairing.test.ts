@@ -17,7 +17,9 @@ function createFontDocument(cssByPairing: Record<string, string>) {
   const mockCreateElement = mock.fn(() => {
     return { id: '', textContent: '' }
   })
-  const mockGetElementById = mock.fn((id: string) => {
+  const mockQuerySelector = mock.fn((selector: string) => {
+    const id = selector.slice(1)
+
     if (id === FONT_PAIRING_CSS_SCRIPT_ID) {
       return { textContent: JSON.stringify(cssByPairing) }
     }
@@ -25,13 +27,13 @@ function createFontDocument(cssByPairing: Record<string, string>) {
     return styles.get(id) ?? null
   })
 
-  return { mockAppend, mockCreateElement, mockGetElementById, styles }
+  return { mockAppend, mockCreateElement, mockQuerySelector, styles }
 }
 
 function installFontDocument({
   mockAppend,
   mockCreateElement,
-  mockGetElementById,
+  mockQuerySelector,
 }: ReturnType<typeof createFontDocument>) {
   Object.defineProperty(globalThis, 'document', {
     configurable: true,
@@ -40,7 +42,7 @@ function installFontDocument({
       documentElement: {
         dataset: {},
       },
-      getElementById: mockGetElementById,
+      querySelector: mockQuerySelector,
       head: {
         append: mockAppend,
       },
@@ -62,7 +64,7 @@ describe('loadFontPairing', () => {
 
   beforeEach(() => {
     mock.method(globalThis.document, 'createElement', fontDocument.mockCreateElement)
-    mock.method(globalThis.document, 'getElementById', fontDocument.mockGetElementById)
+    mock.method(globalThis.document, 'querySelector', fontDocument.mockQuerySelector)
     mock.method(globalThis.document.head, 'append', fontDocument.mockAppend)
   })
 
@@ -100,7 +102,7 @@ describe('loadAllFontPairings', () => {
 
   beforeEach(() => {
     mock.method(globalThis.document, 'createElement', fontDocument.mockCreateElement)
-    mock.method(globalThis.document, 'getElementById', fontDocument.mockGetElementById)
+    mock.method(globalThis.document, 'querySelector', fontDocument.mockQuerySelector)
     mock.method(globalThis.document.head, 'append', fontDocument.mockAppend)
   })
 

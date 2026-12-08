@@ -42,7 +42,7 @@ function createDeps(overrides: Partial<WebMcpToolDeps> = {}): WebMcpToolDeps {
       return mode
     },
     navigate: () => {
-      return
+      // No-op
     },
     pages: PAGES,
     setFontPairing: (pairing) => {
@@ -193,15 +193,15 @@ describe('webmcp tools', () => {
       }
 
       assert.equal(result.code, 'INVALID_INPUT')
-      assert.match(result.error, /mode/i)
-      assert.match(result.error, /color/i)
+      assert.match(result.error, /mode/iu)
+      assert.match(result.error, /color/iu)
     })
   })
 
   describe('set_font_pairing', () => {
     test('applies a known pairing', async () => {
       const deps = createDeps()
-      const pairing = FONT_PAIRING_CONFIGS[0]
+      const [pairing] = FONT_PAIRING_CONFIGS
 
       assert.ok(pairing)
 
@@ -255,22 +255,22 @@ describe('webmcp tools', () => {
         return
       }
 
-      assert.match(result, new RegExp(`Secrets: 1 of ${catalog.length} found`))
+      assert.match(result, new RegExp(`Secrets: 1 of ${catalog.length} found`, 'u'))
 
       for (const secret of catalog) {
         const status = secret.id === foundId ? 'found' : 'unfound'
 
-        assert.match(result, new RegExp(`${secret.name} \\(${status}\\)`))
+        assert.match(result, new RegExp(`${secret.name} \\(${status}\\)`, 'u'))
         assert.equal(result.includes(secret.hint), true)
       }
 
-      assert.equal(/arrowup|keya|konami|sequence/i.test(result), false)
+      assert.equal(/arrowup|keya|konami|sequence/iu.test(result), false)
     })
   })
 
   describe('find_secret', () => {
     test('unlocks a named secret', async () => {
-      const secret = getEasterEggCatalog()[0]
+      const [secret] = getEasterEggCatalog()
 
       assert.ok(secret)
 
@@ -313,6 +313,7 @@ describe('webmcp tools', () => {
       ] as const
 
       for (const { code, input, name } of cases) {
+        // oxlint-disable-next-line no-await-in-loop -- cases share module state
         const result = await executeTool(createDeps(), name, { ...input })
 
         assert.equal(isToolError(result), true, name)

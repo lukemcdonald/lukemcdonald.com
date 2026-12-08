@@ -25,7 +25,7 @@ export class CommandPalette {
     this.secrets = page.getByTestId(TEST_ID.commandPaletteSecrets)
     this.selectedOptions = page
       .getByTestId(TEST_ID.commandPalette)
-      .getByTestId(/^command-palette-page-/)
+      .getByTestId(/^command-palette-page-/u)
       .and(page.locator('[aria-selected="true"]'))
     this.themeToggle = new ThemeToggle(page)
     this.trigger = page.getByTestId(TEST_ID.commandPaletteTrigger)
@@ -78,6 +78,7 @@ export class CommandPalette {
     ] as const
 
     for (const key of keys) {
+      // oxlint-disable-next-line no-await-in-loop -- key sequence must be ordered
       await this.page.keyboard.press(key)
     }
 

@@ -1,5 +1,5 @@
 function stripDataExtension(id: string): string {
-  return id.replace(/\.(ya?ml)$/i, '')
+  return id.replace(/\.(?:ya?ml)$/iu, '')
 }
 
 export function parseContentId(id: string): {

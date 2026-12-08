@@ -85,8 +85,6 @@ function sortByDateKeysDesc<T>(items: T[], dateKeys: string[]): T[] {
     if (value instanceof Date || typeof value === 'string' || typeof value === 'number') {
       return value
     }
-
-    return
   })
 }
 
@@ -97,7 +95,9 @@ export function formatMonthYear(input: unknown): string | null {
     return null
   }
 
-  const month = date.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' }).replace(/\.$/, '')
+  const month = date
+    .toLocaleString('en-US', { month: 'short', timeZone: 'UTC' })
+    .replace(/\.$/u, '')
   const year = date.getUTCFullYear()
 
   return `${month} ${year}`

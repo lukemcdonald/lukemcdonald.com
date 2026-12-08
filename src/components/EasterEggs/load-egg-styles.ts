@@ -19,14 +19,15 @@ export async function loadEggStyles(id: string) {
     return
   }
 
-  await new Promise<void>((resolve) => {
-    const link = document.createElement('link')
+  const { promise, resolve } = Promise.withResolvers<Event>()
+  const link = document.createElement('link')
 
-    link.dataset.eggStyle = id
-    link.href = href
-    link.rel = 'stylesheet'
-    link.addEventListener('error', () => resolve(), { once: true })
-    link.addEventListener('load', () => resolve(), { once: true })
-    document.head.append(link)
-  })
+  link.dataset.eggStyle = id
+  link.href = href
+  link.rel = 'stylesheet'
+  link.addEventListener('error', resolve, { once: true })
+  link.addEventListener('load', resolve, { once: true })
+  document.head.append(link)
+
+  await promise
 }

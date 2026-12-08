@@ -12,19 +12,19 @@ const chromiumProject = {
 }
 
 const firefoxProject = {
-  grepInvert: /@axe/,
+  grepInvert: /@axe/u,
   name: 'firefox',
   use: { ...devices['Desktop Firefox'] },
 }
 
 const webkitProject = {
-  grepInvert: /@axe/,
+  grepInvert: /@axe/u,
   name: 'webkit',
   use: { ...devices['Desktop Safari'] },
 }
 
 const mobileProject = {
-  grepInvert: /@axe|@desktop/,
+  grepInvert: /@axe|@desktop/u,
   name: 'mobile-chrome',
   use: { ...devices['Pixel 5'] },
 }

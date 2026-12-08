@@ -2,9 +2,8 @@ import type { SettingChange } from './picker'
 
 import { bindFont, syncFont } from './Font/font'
 import { bindGlass, syncGlass } from './Glass/glass'
-import { closeSettingsPickers, isSettingsPickerOpen } from './picker'
 import { bindSound, syncSound } from './Sound/sound'
-import { bindThemeColor, snapshotThemeLandscapes, syncThemeColor } from './ThemeColor/theme-color'
+import { bindThemeColor, syncThemeColor } from './ThemeColor/theme-color'
 import { bindThemeMode, syncThemeMode } from './ThemeMode/theme-mode'
 
 type BindSettingsOptions = SettingChange
@@ -15,7 +14,8 @@ type SettingsHighlights = {
   sound?: boolean
 }
 
-export { closeSettingsPickers, isSettingsPickerOpen, snapshotThemeLandscapes }
+export { closeSettingsPickers, isSettingsPickerOpen } from './picker'
+export { snapshotThemeLandscapes } from './ThemeColor/theme-color'
 
 export function syncSettings(root: Element, highlights: SettingsHighlights = {}) {
   syncFont(root)

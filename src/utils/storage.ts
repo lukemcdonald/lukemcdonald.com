@@ -41,7 +41,7 @@ export function removeStorageItem(key: string): void {
   try {
     localStorage.removeItem(key)
   } catch {
-    return
+    // Storage is unavailable or blocked
   }
 }
 
@@ -50,6 +50,6 @@ export function setStorageItem(key: string, value: string): void {
   try {
     localStorage.setItem(key, value)
   } catch {
-    return
+    // Storage is unavailable or blocked
   }
 }

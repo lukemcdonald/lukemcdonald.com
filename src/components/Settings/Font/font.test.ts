@@ -38,7 +38,9 @@ function installBrowserStubs({
       documentElement: {
         dataset: {},
       },
-      getElementById: mock.fn((id: string) => {
+      querySelector: mock.fn((selector: string) => {
+        const id = selector.slice(1)
+
         if (id === FONT_PAIRING_CSS_SCRIPT_ID) {
           return {
             textContent: JSON.stringify({
@@ -103,7 +105,10 @@ describe('selectFontOption', () => {
     assert.equal(getFontPairing(), 'live')
     assert.equal(document.documentElement.dataset.font, 'live')
     assert.equal(store.get(STORAGE_KEYS.font), 'live')
-    assert.equal(document.getElementById(buildFontPairingStyleId('live'))?.textContent, '.live{}')
+    assert.equal(
+      document.querySelector(`#${buildFontPairingStyleId('live')}`)?.textContent,
+      '.live{}'
+    )
   })
 
   test('toggles the active pairing back to default', () => {

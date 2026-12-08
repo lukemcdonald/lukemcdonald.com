@@ -49,7 +49,7 @@ export class BasePage {
     await this.main.waitFor({ state: 'visible' })
   }
 
-  async isDarkMode() {
+  isDarkMode() {
     return this.page.evaluate(() => {
       return document.documentElement.classList.contains('dark')
     })
@@ -61,13 +61,13 @@ export class BasePage {
     })
   }
 
-  async storedFontPairing() {
+  storedFontPairing() {
     return this.page.evaluate((key) => {
       return localStorage.getItem(key)
     }, STORAGE_KEYS.font)
   }
 
-  async storedThemeMode() {
+  storedThemeMode() {
     return this.page.evaluate((key) => {
       return localStorage.getItem(key)
     }, STORAGE_KEYS.themeMode)
@@ -81,7 +81,7 @@ export class BasePage {
     })
   }
 
-  async wasClientRouterPreserved() {
+  wasClientRouterPreserved() {
     return this.page.evaluate(() => {
       return Object.hasOwn(window, '__e2eClientRouter')
     })

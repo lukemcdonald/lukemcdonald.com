@@ -49,9 +49,9 @@ function rand(min: number, max: number) {
 }
 
 function unmountAuroraFireflies() {
-  document.querySelectorAll(`[${FIREFLY_ATTR}]`).forEach((node) => {
+  for (const node of document.querySelectorAll(`[${FIREFLY_ATTR}]`)) {
     node.remove()
-  })
+  }
 }
 
 function wanderPx() {

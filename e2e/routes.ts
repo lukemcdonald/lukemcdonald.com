@@ -1,9 +1,9 @@
 import { globSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import path from 'node:path'
 
 import { toPagePath } from '../src/utils/content'
 
-const PAGES_DIR = join(process.cwd(), 'src/content/pages')
+const PAGES_DIR = path.join(process.cwd(), 'src/content/pages')
 
 const STANDALONE_ROUTES = [
   { id: 'not-found', path: '/missing-page' },
@@ -20,13 +20,15 @@ export type SiteRoute = {
 }
 
 function isDraftPage(source: string) {
-  const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---/)
+  const match = source.match(/^---\r?\n(?<frontmatter>[\s\S]*?)\r?\n---/u)
 
-  return Boolean(match?.[1] && /^draft:\s*true\s*$/m.test(match[1]))
+  return Boolean(
+    match?.groups?.frontmatter && /^draft:\s*true\s*$/mu.test(match.groups.frontmatter)
+  )
 }
 
 function toContentRoute(relativePath: string) {
-  const id = relativePath.replace(/\.mdx?$/, '')
+  const id = relativePath.replace(/\.mdx?$/u, '')
 
   return {
     id: id === 'index' ? 'home' : id,
@@ -37,7 +39,7 @@ function toContentRoute(relativePath: string) {
 function loadContentRoutes(): SiteRoute[] {
   return globSync('**/[^_]*.{md,mdx}', { cwd: PAGES_DIR })
     .filter((relativePath) => {
-      return !isDraftPage(readFileSync(join(PAGES_DIR, relativePath), 'utf-8'))
+      return !isDraftPage(readFileSync(path.join(PAGES_DIR, relativePath), 'utf-8'))
     })
     .map(toContentRoute)
 }

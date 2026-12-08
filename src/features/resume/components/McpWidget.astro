@@ -22,7 +22,9 @@ const storageKey = STORAGE_KEYS.resumeMcpWidget
     if (localStorage.getItem(storageKey)) {
       document.documentElement.dataset.resumeMcpHidden = ''
     }
-  } catch {}
+  } catch {
+    // Storage is unavailable or blocked
+  }
 </script>
 
 <style is:global>

@@ -11,6 +11,6 @@ const mcpHandler = createSiteMcpHandler({
   loadResumeData,
 })
 
-export const ALL: APIRoute = async ({ request }) => {
+export const ALL: APIRoute = ({ request }) => {
   return handleMcpRequest(request, mcpHandler)
 }

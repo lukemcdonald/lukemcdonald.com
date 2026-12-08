@@ -90,21 +90,21 @@ const secondaryColors = {
     const buttons = document.querySelectorAll<HTMLElement>('.theme-button')
 
     function setActiveButton(active: Element) {
-      buttons.forEach((button) => {
+      for (const button of buttons) {
         button.classList.remove(...activeClasses)
         button.setAttribute('aria-pressed', 'false')
-      })
+      }
       active.classList.add(...activeClasses)
       active.setAttribute('aria-pressed', 'true')
     }
 
-    buttons.forEach((button) => {
+    for (const button of buttons) {
       button.addEventListener('click', () => {
         const theme = button.dataset.theme || ''
         document.documentElement.dataset.theme = theme
         setActiveButton(button)
       })
-    })
+    }
 
     const currentTheme = document.documentElement.dataset.theme || ''
     const activeButton = document.querySelector(`.theme-button[data-theme="${currentTheme}"]`)

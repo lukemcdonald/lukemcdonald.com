@@ -87,11 +87,11 @@ export function toPaletteNavGroupId(name: string): string {
 export function toTestIdSlug(value: string): string {
   return value
     .trim()
-    .replace(/^\//, '')
+    .replace(/^\//u, '')
     .toLowerCase()
     .split('/')
     .map((segment) => {
-      return segment.replaceAll(/[^a-z0-9]+/g, '-').replaceAll(/^-+|-+$/g, '')
+      return segment.replaceAll(/[^a-z0-9]+/gu, '-').replaceAll(/^-+|-+$/gu, '')
     })
     .filter((segment) => {
       return segment !== ''

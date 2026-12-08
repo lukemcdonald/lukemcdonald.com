@@ -28,9 +28,9 @@ export function syncSound(root: Element, highlighted = false) {
   soundToggle.setAttribute('aria-pressed', copy.pressed)
   soundToggle.title = copy.label
   soundToggle.querySelector('[data-sound-label]')?.replaceChildren(copy.label)
-  soundToggle.querySelectorAll<HTMLElement>('[data-sound-icon]').forEach((icon) => {
+  for (const icon of soundToggle.querySelectorAll<HTMLElement>('[data-sound-icon]')) {
     icon.classList.toggle('hidden', icon.dataset.soundIcon !== preference)
-  })
+  }
   toggleClasses(soundToggle, PALETTE_CHROME.activeFill, highlighted)
 }
 

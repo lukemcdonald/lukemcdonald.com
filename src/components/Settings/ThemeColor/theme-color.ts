@@ -26,13 +26,13 @@ export function applyThemeColorSelection(value: string): boolean {
 }
 
 export function snapshotThemeLandscapes(root: Element) {
-  root.querySelectorAll<HTMLElement>('[data-theme-swatch]').forEach((button) => {
+  for (const button of root.querySelectorAll<HTMLElement>('[data-theme-swatch]')) {
     const styles = getComputedStyle(button)
 
     for (const [target, source] of LANDSCAPE_VARS) {
       button.style.setProperty(target, styles.getPropertyValue(source).trim())
     }
-  })
+  }
 }
 
 export function syncThemeColor(root: Element, highlightedColor?: string) {
@@ -43,7 +43,7 @@ export function syncThemeColor(root: Element, highlightedColor?: string) {
     select.value = selected
   }
 
-  root.querySelectorAll<HTMLButtonElement>('[data-theme-swatch]').forEach((button) => {
+  for (const button of root.querySelectorAll<HTMLButtonElement>('[data-theme-swatch]')) {
     const color = button.dataset.theme
     const isSelected = color === selected
     const isHighlighted = color === highlightedColor
@@ -53,13 +53,13 @@ export function syncThemeColor(root: Element, highlightedColor?: string) {
     button.querySelector('[data-theme-check]')?.classList.toggle('flex', isSelected)
     toggleClasses(button, PALETTE_CHROME.swatchRing, isSelected || isHighlighted)
     toggleClasses(button, PALETTE_CHROME.hoverFill, !isSelected && !isHighlighted)
-  })
+  }
 }
 
 export function bindThemeColor(root: Element, { onChange, signal }: SettingChange) {
   const sync = () => syncThemeColor(root)
 
-  root.querySelectorAll<HTMLButtonElement>('[data-theme-swatch]').forEach((button) => {
+  for (const button of root.querySelectorAll<HTMLButtonElement>('[data-theme-swatch]')) {
     button.addEventListener(
       'click',
       () => {
@@ -80,7 +80,7 @@ export function bindThemeColor(root: Element, { onChange, signal }: SettingChang
       },
       { signal }
     )
-  })
+  }
 
   root.querySelector<HTMLSelectElement>('[data-settings-select="color"]')?.addEventListener(
     'change',

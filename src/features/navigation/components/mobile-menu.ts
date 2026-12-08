@@ -3,15 +3,15 @@ import { bindSettings } from '@/components/Settings/settings'
 const binders = new WeakMap<Element, AbortController>()
 
 function closeOpenMenus() {
-  document.querySelectorAll<HTMLDialogElement>('[data-mobile-menu-dialog]').forEach((dialog) => {
+  for (const dialog of document.querySelectorAll<HTMLDialogElement>('[data-mobile-menu-dialog]')) {
     if (dialog.open) {
       dialog.close()
     }
-  })
+  }
 
-  document.querySelectorAll<HTMLElement>('header[data-mobile-menu-open]').forEach((header) => {
+  for (const header of document.querySelectorAll<HTMLElement>('header[data-mobile-menu-open]')) {
     delete header.dataset.mobileMenuOpen
-  })
+  }
 }
 
 function bindMenu(root: Element) {
@@ -74,7 +74,7 @@ function bindMenu(root: Element) {
     { signal }
   )
 
-  dialog.querySelectorAll<HTMLAnchorElement>('[data-mobile-menu-link]').forEach((link) => {
+  for (const link of dialog.querySelectorAll<HTMLAnchorElement>('[data-mobile-menu-link]')) {
     link.addEventListener(
       'click',
       (event) => {
@@ -86,14 +86,16 @@ function bindMenu(root: Element) {
       },
       { signal }
     )
-  })
+  }
 
   bindSettings(root, { signal })
   syncChrome(dialog.open)
 }
 
 function bindMobileMenus() {
-  document.querySelectorAll('[data-mobile-menu]').forEach(bindMenu)
+  for (const menu of document.querySelectorAll('[data-mobile-menu]')) {
+    bindMenu(menu)
+  }
 }
 
 document.addEventListener('astro:before-preparation', closeOpenMenus)

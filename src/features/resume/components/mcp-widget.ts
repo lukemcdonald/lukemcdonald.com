@@ -49,7 +49,9 @@ function bindWidget(root: HTMLElement) {
 }
 
 function bindWidgets() {
-  document.querySelectorAll<HTMLElement>('[data-resume-mcp-widget]').forEach(bindWidget)
+  for (const widget of document.querySelectorAll<HTMLElement>('[data-resume-mcp-widget]')) {
+    bindWidget(widget)
+  }
 }
 
 document.addEventListener('astro:page-load', bindWidgets)
