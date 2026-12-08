@@ -1,4 +1,4 @@
-export type DateLike = Date | string | number | null | undefined
+type DateLike = Date | string | number | null | undefined
 
 type HasEndDate = {
   endDate?: string | null

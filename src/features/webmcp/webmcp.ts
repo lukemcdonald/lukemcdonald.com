@@ -34,6 +34,7 @@ export function createWebMcpDeps(
   }
 }
 
+// fallow-ignore-next-line unused-export -- called via dynamic import in Layout.astro
 export function readWebMcpPages(): MenuLinkItem[] {
   const node = document.querySelector('[data-webmcp-pages]')
   const raw = node?.textContent?.trim()

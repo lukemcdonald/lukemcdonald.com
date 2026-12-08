@@ -10,7 +10,7 @@ const CONTENT_TYPE_MAP: Record<SeoContentType, SchemaType> = {
   page: 'WebPage',
 } as const
 
-export type PersonSchemaFields = {
+type PersonSchemaFields = {
   description?: string
   image?: string
   jobTitle?: string

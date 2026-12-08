@@ -2,7 +2,7 @@ import type { ImageMetadata } from 'astro'
 
 import notFoundImage from '@/assets/images/not-found.jpg'
 
-export interface ErrorData {
+interface ErrorData {
   description?: string
   image?: ImageMetadata | string
   imageAlt?: string
