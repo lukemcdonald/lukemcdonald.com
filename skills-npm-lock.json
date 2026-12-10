@@ -3,12 +3,12 @@
   "skills": {
     "fallow": {
       "package": "fallow",
-      "version": "3.53.0",
+      "version": "3.55.0",
       "skillPath": "skills/fallow/SKILL.md"
     },
     "fallow-setup": {
       "package": "fallow",
-      "version": "3.53.0",
+      "version": "3.55.0",
       "skillPath": "skills/fallow-setup/SKILL.md"
     },
     "ultracite": {
