@@ -45,7 +45,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.11",
     "astro": "^7.4.14",
-    "fallow": "^3.55.0",
+    "fallow": "^3.58.0",
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
     "skills-npm": "^4.2.0",
