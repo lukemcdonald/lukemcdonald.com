@@ -16,7 +16,7 @@ const { variant } = Astro.props
 const iconClass = 'h-5 w-5'
 ---
 
-{variant === 'menu' ?
+{variant === 'menu' ? (
   <MenuSelect
     kind="mode"
     label="Appearance"
@@ -27,7 +27,8 @@ const iconClass = 'h-5 w-5'
       <option value={mode}>{MODE_LABELS[mode]}</option>
     ))}
   </MenuSelect>
-: <PreferencePicker
+) : (
+  <PreferencePicker
     kind="mode"
     label="Appearance: System"
     options={THEME_MODES.map((mode) => ({
@@ -71,4 +72,4 @@ const iconClass = 'h-5 w-5'
       class={iconClass}
     />
   </PreferencePicker>
-}
+)}

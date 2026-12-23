@@ -15,7 +15,7 @@ interface Props {
 const { variant } = Astro.props
 ---
 
-{variant === 'menu' ?
+{variant === 'menu' ? (
   <MenuSelect
     kind="color"
     label="Theme"
@@ -25,7 +25,8 @@ const { variant } = Astro.props
       <option value={color}>{THEME_LABELS[color]}</option>
     ))}
   </MenuSelect>
-: <div
+) : (
+  <div
     aria-label="Theme colors"
     class="flex min-w-0 grow gap-1 overflow-x-auto overscroll-x-contain p-1"
     data-theme-colors
@@ -57,4 +58,4 @@ const { variant } = Astro.props
       </button>
     ))}
   </div>
-}
+)}
