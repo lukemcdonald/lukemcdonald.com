@@ -14,7 +14,7 @@ const { variant } = Astro.props
 const iconClass = 'h-5 w-5'
 ---
 
-{variant === 'menu' ?
+{variant === 'menu' ? (
   <MenuSelect
     kind="font"
     label="Font"
@@ -26,7 +26,8 @@ const iconClass = 'h-5 w-5'
       <option value={pairing.id}>{pairing.label}</option>
     ))}
   </MenuSelect>
-: <PreferencePicker
+) : (
+  <PreferencePicker
     kind="font"
     label="Font"
     options={FONT_PAIRING_CONFIGS.map((pairing) => ({
@@ -44,4 +45,4 @@ const iconClass = 'h-5 w-5'
       class={iconClass}
     />
   </PreferencePicker>
-}
+)}

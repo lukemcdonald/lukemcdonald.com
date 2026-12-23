@@ -30,26 +30,32 @@ const { experience } = Astro.props
         <li class="p-0 first:mt-0 last:mb-0">
           <div>
             <h3 class="not-prose font-semibold text-primary-900 dark:text-primary-100">
-              {href ?
+              {href ? (
                 <Link
                   class="font-inherit"
                   href={href}
                 >
                   {item.company}
                 </Link>
-              : item.company}{' '}
+              ) : (
+                item.company
+              )}{' '}
               — {item.position}
             </h3>
 
             <p class="mt-1 text-sm uppercase">
               <span aria-label={`${startDateLabel} until ${endDateLabel}`}>
-                {startDateFormatted ?
+                {startDateFormatted ? (
                   <time datetime={item.startDate}>{startDateLabel}</time>
-                : <span>{startDateLabel}</span>}
+                ) : (
+                  <span>{startDateLabel}</span>
+                )}
                 –
-                {endDateFormatted ?
+                {endDateFormatted ? (
                   <time datetime={item.endDate}>{endDateLabel}</time>
-                : <span>Present</span>}
+                ) : (
+                  <span>Present</span>
+                )}
               </span>
               {item.location ? `, ${item.location}` : ''}
             </p>

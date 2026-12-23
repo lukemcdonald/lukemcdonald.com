@@ -2,7 +2,6 @@
 import type { SeoMeta } from '@/utils/seo'
 
 import '@/assets/styles/global.css'
-
 import EasterEggs from '@/components/EasterEggs/EasterEggs.astro'
 import { GLOBAL_CONFIG } from '@/configs/global'
 import { loadWebMcpPages } from '@/features/webmcp/webmcp.server'
@@ -182,7 +181,7 @@ const webmcpPages = await loadWebMcpPages()
           webmcp.createWebMcpDeps({
             navigate,
             pages: webmcp.readWebMcpPages(),
-          }),
+          })
         )
       }
 
