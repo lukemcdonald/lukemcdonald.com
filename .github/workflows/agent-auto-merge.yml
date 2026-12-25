@@ -69,4 +69,13 @@ jobs:
               exit 0
             fi
           fi
+          # pnpm-lock.yaml may auto-merge only when every package resolves from the registry (integrity hash only).
+          if grep -qx 'pnpm-lock.yaml' <<<"$files"; then
+            lockfile="$(gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/pnpm-lock.yaml?ref=$HEAD_SHA")"
+            resolutions="$(grep -E '^\s+resolution:' <<<"$lockfile")"
+            if [ -z "$resolutions" ] || grep -qvE '^\s+resolution: \{integrity: [^,}]+\}$' <<<"$resolutions"; then
+              echo "pnpm-lock.yaml has a non-registry resolution, leaving for a manual merge."
+              exit 0
+            fi
+          fi
           gh pr merge --auto --squash --match-head-commit "$HEAD_SHA" "$PR_URL"
