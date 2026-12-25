@@ -25,6 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
           CHANGED_FILES: ${{ github.event.pull_request.changed_files }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
@@ -47,12 +48,21 @@ jobs:
             exit 1
           fi
           # Agent instructions, CI, build, deploy, and package manager config always need a manual merge.
-          # package.json and pnpm-lock.yaml stay eligible on purpose, so dependency bumps can auto-merge.
           protected='^(\.github/|scripts/|astro\.config\.mjs$|netlify\.toml$|\.mcp\.json$|\.npmrc$|\.pnpmfile\.(cjs|mjs)$|pnpm-workspace\.yaml$|skills(-npm)?-lock\.json$)|(^|/)(\.agents|\.claude|\.cursor)/|(^|/)(AGENTS|CLAUDE)\.md$'
           sensitive="$(grep -E "$protected" <<<"$files" || true)"
           if [ -n "$sensitive" ]; then
             echo "Touches protected paths, leaving for a manual merge:"
             echo "$sensitive"
             exit 0
+          fi
+          # package.json may auto-merge only when nothing outside dependency versions changed (no new scripts).
+          if grep -qx 'package.json' <<<"$files"; then
+            read_manifest() {
+              gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/package.json?ref=$1" | jq -S 'del(.dependencies, .devDependencies)'
+            }
+            if [ "$(read_manifest "$BASE_SHA")" != "$(read_manifest "$HEAD_SHA")" ]; then
+              echo "package.json changes more than dependency versions, leaving for a manual merge."
+              exit 0
+            fi
           fi
           gh pr merge --auto --squash --match-head-commit "$HEAD_SHA" "$PR_URL"
