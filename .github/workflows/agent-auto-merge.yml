@@ -69,11 +69,12 @@ jobs:
               exit 0
             fi
           fi
-          # pnpm-lock.yaml may auto-merge only when every package resolves from the registry (integrity hash only).
+          # pnpm-lock.yaml may auto-merge only when every package in every YAML document resolves from the
+          # registry (integrity hash only). Parse errors, or a missing yq, leave it for a manual merge.
           if grep -qx 'pnpm-lock.yaml' <<<"$files"; then
             lockfile="$(gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/pnpm-lock.yaml?ref=$HEAD_SHA")"
-            resolutions="$(grep -E '^\s+resolution:' <<<"$lockfile")"
-            if [ -z "$resolutions" ] || grep -qvE '^\s+resolution: \{integrity: [^,}]+\}$' <<<"$resolutions"; then
+            registry_only='length > 0 and all(.[]; type == "object" and length > 0 and all(.[]; (.resolution | keys) == ["integrity"]))'
+            if ! yq -o=json -I=0 '.packages' <<<"$lockfile" | jq -se "$registry_only" >/dev/null; then
               echo "pnpm-lock.yaml has a non-registry resolution, leaving for a manual merge."
               exit 0
             fi
