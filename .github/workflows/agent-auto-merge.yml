@@ -10,6 +10,10 @@ on:
       - reopened
       - synchronize
 
+concurrency:
+  cancel-in-progress: true
+  group: agent-auto-merge-${{ github.event.pull_request.number }}
+
 jobs:
   auto-merge:
     # Claude Code cloud sessions push claude/* branches as the repo owner. Draft PRs wait for a manual review.
@@ -21,15 +25,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - env:
+          CHANGED_FILES: ${{ github.event.pull_request.changed_files }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_URL: ${{ github.event.pull_request.html_url }}
         run: |
           set -euo pipefail
-          sensitive="$(gh pr view "$PR_URL" --json files --jq '.files[].path' | grep -E '^(\.github/|\.claude/|AGENTS\.md$|CLAUDE\.md$|netlify\.toml$)' || true)"
+          # Fails the job, leaving auto-merge off, if the file list can't be read.
+          rows="$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files" --jq '.[] | "\(.filename)\t\(.previous_filename // "")"')"
+          listed="$(grep -c . <<<"$rows" || true)"
+          # Renames are checked under both the old and new name.
+          files="$(tr '\t' '\n' <<<"$rows" | sed '/^$/d')"
+          if [ -z "$files" ] || [ "$listed" != "$CHANGED_FILES" ]; then
+            echo "Could not read the full file list ($listed of $CHANGED_FILES), leaving for a manual merge."
+            exit 1
+          fi
+          # Agent instructions, CI, deploy, and package manager config always need a manual merge.
+          protected='^(\.github/|\.claude/|\.cursor/|\.agents/|scripts/|netlify\.toml$|\.mcp\.json$|\.npmrc$|pnpm-workspace\.yaml$)|(^|/)(AGENTS|CLAUDE)\.md$'
+          sensitive="$(grep -E "$protected" <<<"$files" || true)"
           if [ -n "$sensitive" ]; then
             echo "Touches protected paths, leaving for a manual merge:"
             echo "$sensitive"
             gh pr merge --disable-auto "$PR_URL" || true
             exit 0
           fi
-          gh pr merge --auto --squash "$PR_URL"
+          gh pr merge --auto --squash --match-head-commit "$HEAD_SHA" "$PR_URL"
