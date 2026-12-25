@@ -1,0 +1,23 @@
+name: Agent auto-merge
+
+on:
+  pull_request:
+    types:
+      - opened
+      - ready_for_review
+      - reopened
+
+jobs:
+  auto-merge:
+    # Claude Code cloud sessions push claude/* branches as the repo owner. Draft PRs wait for a manual review.
+    if: startsWith(github.head_ref, 'claude/') && github.event.pull_request.user.login == github.repository_owner && !github.event.pull_request.draft
+    name: Enable auto-merge
+    permissions:
+      contents: write
+      pull-requests: write
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: gh pr merge --auto --squash "$PR_URL"
