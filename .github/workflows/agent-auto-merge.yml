@@ -1,16 +1,19 @@
 name: Agent auto-merge
 
+# pull_request_target runs this file from main, so an agent PR cannot edit its own merge rules.
+# Never check out or run PR code in this workflow.
 on:
-  pull_request:
+  pull_request_target:
     types:
       - opened
       - ready_for_review
       - reopened
+      - synchronize
 
 jobs:
   auto-merge:
     # Claude Code cloud sessions push claude/* branches as the repo owner. Draft PRs wait for a manual review.
-    if: startsWith(github.head_ref, 'claude/') && github.event.pull_request.user.login == github.repository_owner && !github.event.pull_request.draft
+    if: startsWith(github.head_ref, 'claude/') && github.event.pull_request.user.login == github.repository_owner && github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft
     name: Enable auto-merge
     permissions:
       contents: write
@@ -20,4 +23,13 @@ jobs:
       - env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_URL: ${{ github.event.pull_request.html_url }}
-        run: gh pr merge --auto --squash "$PR_URL"
+        run: |
+          set -euo pipefail
+          sensitive="$(gh pr view "$PR_URL" --json files --jq '.files[].path' | grep -E '^(\.github/|\.claude/|AGENTS\.md$|CLAUDE\.md$|netlify\.toml$)' || true)"
+          if [ -n "$sensitive" ]; then
+            echo "Touches protected paths, leaving for a manual merge:"
+            echo "$sensitive"
+            gh pr merge --disable-auto "$PR_URL" || true
+            exit 0
+          fi
+          gh pr merge --auto --squash "$PR_URL"
