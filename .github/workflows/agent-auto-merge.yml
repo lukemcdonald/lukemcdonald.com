@@ -32,6 +32,11 @@ jobs:
           PR_URL: ${{ github.event.pull_request.html_url }}
         run: |
           set -euo pipefail
+          # Start from off, so any failure below leaves auto-merge disabled. Only the last line turns it on.
+          enabled="$(gh pr view "$PR_URL" --json autoMergeRequest --jq '.autoMergeRequest != null')"
+          if [ "$enabled" = "true" ]; then
+            gh pr merge --disable-auto "$PR_URL"
+          fi
           # Fails the job, leaving auto-merge off, if the file list can't be read.
           rows="$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files" --jq '.[] | "\(.filename)\t\(.previous_filename // "")"')"
           listed="$(grep -c . <<<"$rows" || true)"
@@ -47,7 +52,6 @@ jobs:
           if [ -n "$sensitive" ]; then
             echo "Touches protected paths, leaving for a manual merge:"
             echo "$sensitive"
-            gh pr merge --disable-auto "$PR_URL" || true
             exit 0
           fi
           gh pr merge --auto --squash --match-head-commit "$HEAD_SHA" "$PR_URL"
