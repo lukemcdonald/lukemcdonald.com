@@ -55,12 +55,16 @@ jobs:
             echo "$sensitive"
             exit 0
           fi
-          # package.json may auto-merge only when nothing outside dependency versions changed (no new scripts).
+          # package.json may auto-merge only for version bumps of existing packages to plain semver ranges.
           if grep -qx 'package.json' <<<"$files"; then
-            read_manifest() {
-              gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/package.json?ref=$1" | jq -S 'del(.dependencies, .devDependencies)'
+            base_manifest="$(gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/package.json?ref=$BASE_SHA")"
+            head_manifest="$(gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/package.json?ref=$HEAD_SHA")"
+            to_shape() {
+              jq -eS '(.dependencies //= {}) | (.devDependencies //= {}) | .dependencies |= keys | .devDependencies |= keys' <<<"$1"
             }
-            if [ "$(read_manifest "$BASE_SHA")" != "$(read_manifest "$HEAD_SHA")" ]; then
+            base_shape="$(to_shape "$base_manifest")"
+            head_shape="$(to_shape "$head_manifest")"
+            if [ "$base_shape" != "$head_shape" ] || ! jq -e '[(.dependencies // {}), (.devDependencies // {}) | .[]] | all(test("^[~^]?[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$"))' <<<"$head_manifest" >/dev/null; then
               echo "package.json changes more than dependency versions, leaving for a manual merge."
               exit 0
             fi
