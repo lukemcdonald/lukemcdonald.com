@@ -46,8 +46,9 @@ jobs:
             echo "Could not read the full file list ($listed of $CHANGED_FILES), leaving for a manual merge."
             exit 1
           fi
-          # Agent instructions, CI, deploy, and package manager config always need a manual merge.
-          protected='^(\.github/|\.claude/|\.cursor/|\.agents/|scripts/|netlify\.toml$|\.mcp\.json$|\.npmrc$|pnpm-workspace\.yaml$)|(^|/)(AGENTS|CLAUDE)\.md$'
+          # Agent instructions, CI, build, deploy, and package manager config always need a manual merge.
+          # package.json and pnpm-lock.yaml stay eligible on purpose, so dependency bumps can auto-merge.
+          protected='^(\.github/|scripts/|astro\.config\.mjs$|netlify\.toml$|\.mcp\.json$|\.npmrc$|\.pnpmfile\.(cjs|mjs)$|pnpm-workspace\.yaml$|skills(-npm)?-lock\.json$)|(^|/)(\.agents|\.claude|\.cursor)/|(^|/)(AGENTS|CLAUDE)\.md$'
           sensitive="$(grep -E "$protected" <<<"$files" || true)"
           if [ -n "$sensitive" ]; then
             echo "Touches protected paths, leaving for a manual merge:"
