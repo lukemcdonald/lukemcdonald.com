@@ -3,7 +3,8 @@ import { GLOBAL_CONFIG } from '@/configs/global'
 export const ALLOWED_METHODS = 'OPTIONS, POST'
 
 export const CORS_HEADERS = {
-  'Access-Control-Allow-Headers': 'Accept, Content-Type, MCP-Protocol-Version',
+  'Access-Control-Allow-Headers':
+    'Accept, Content-Type, MCP-Protocol-Version, Mcp-Method, Mcp-Name',
   'Access-Control-Allow-Methods': ALLOWED_METHODS,
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Max-Age': '86400',

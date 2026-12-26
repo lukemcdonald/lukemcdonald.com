@@ -5,9 +5,11 @@ import { authorSchema } from '@/configs/global'
 /**
  * Date string validator that accepts ISO date strings (YYYY-MM or YYYY-MM-DD)
  */
-const dateStringSchema = z.string().regex(/^\d{4}-\d{2}(?:-\d{2})?$/u, {
-  message: 'Date must be in YYYY-MM or YYYY-MM-DD format',
-})
+const dateStringSchema = z
+  .string()
+  .regex(/^\d{4}-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?$/u, {
+    message: 'Date must be in YYYY-MM or YYYY-MM-DD format',
+  })
 
 /**
  * End date validator that accepts date strings, 'present' (case-insensitive), or null
@@ -95,6 +97,12 @@ const skillCategorySchema = z.object({
   items: z.array(z.string()),
 })
 
+/** `updated` only feeds the sitemap, so it is dropped from the entry. */
+const basicsEntrySchema = basicsSchema
+  .extend({ updated: z.coerce.date().optional() })
+  .strict()
+  .transform(({ updated: _updated, ...basics }) => basics)
+
 /**
  * Resume collection schema.
  * Validates all possible resume entry shapes:
@@ -105,17 +113,18 @@ const skillCategorySchema = z.object({
  * - Skills (array of categories with skill lists)
  * - Community items (array)
  * - Personal (array of strings)
+ * Objects are strict so a malformed entry fails instead of matching another shape and losing fields.
  */
 export function createResumeSchema() {
   return z.union([
-    experienceSchema,
-    educationSchema,
-    awardSchema,
-    basicsSchema,
+    experienceSchema.strict(),
+    educationSchema.strict(),
+    awardSchema.strict(),
+    basicsEntrySchema,
     z.array(skillCategorySchema),
-    z.array(educationSchema),
+    z.array(educationSchema.strict()),
     z.array(communitySchema),
-    z.array(awardSchema),
+    z.array(awardSchema.strict()),
     z.array(z.string()),
   ])
 }

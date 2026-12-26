@@ -10,7 +10,7 @@ export const GET: APIRoute = async () => {
 
   return Response.json(verse, {
     headers: {
-      ...buildVerseCacheHeaders(),
+      ...buildVerseCacheHeaders(verse.source),
       'Content-Type': 'application/json',
     },
   })

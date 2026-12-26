@@ -88,14 +88,14 @@ describe('secondsUntilUtcMidnight', () => {
 })
 
 describe('formatVerseCacheControl', () => {
-  test('caps s-maxage at four hours and stays fresh until midnight', () => {
+  test('caps s-maxage at four hours and stops serving stale at midnight', () => {
     assert.equal(
       formatVerseCacheControl(new Date('2026-01-15T10:00:00Z')),
-      'public, s-maxage=14400, stale-while-revalidate=50400'
+      'public, s-maxage=14400, stale-while-revalidate=36000'
     )
     assert.equal(
       formatVerseCacheControl(new Date('2026-01-15T23:00:00Z')),
-      'public, s-maxage=3600, stale-while-revalidate=3600'
+      'public, s-maxage=3600, stale-while-revalidate=0'
     )
   })
 })
@@ -109,9 +109,16 @@ describe('formatVerseLead', () => {
 
 describe('buildVerseCacheHeaders', () => {
   test('sets Cache-Control and a durable CDN header', () => {
-    assert.deepEqual(buildVerseCacheHeaders(new Date('2026-01-15T23:00:00Z')), {
-      'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=3600',
-      'CDN-Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=3600, durable',
+    assert.deepEqual(buildVerseCacheHeaders('api', new Date('2026-01-15T23:00:00Z')), {
+      'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=0',
+      'CDN-Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=0, durable',
+    })
+  })
+
+  test('retries a fallback verse after a minute', () => {
+    assert.deepEqual(buildVerseCacheHeaders('fallback', new Date('2026-01-15T10:00:00Z')), {
+      'Cache-Control': 'public, s-maxage=60',
+      'CDN-Cache-Control': 'public, s-maxage=60',
     })
   })
 })

@@ -6,7 +6,7 @@ import { buildVerseCacheHeaders, formatVerseLead } from '../verse.utils'
 
 const verse = await loadTodayVerse()
 
-for (const [name, value] of Object.entries(buildVerseCacheHeaders())) {
+for (const [name, value] of Object.entries(buildVerseCacheHeaders(verse.source))) {
   Astro.response.headers.set(name, value)
 }
 ---

@@ -8,6 +8,7 @@ import {
 } from './verse.constants'
 
 const DAY_MS = 86_400_000
+const FALLBACK_CACHE_CONTROL = 'public, s-maxage=60'
 const REQUEST_TIMEOUT_MS = 8000
 const S_MAXAGE_SECONDS = 4 * 60 * 60
 
@@ -48,10 +49,17 @@ export function formatVerseCacheControl(now = new Date()) {
   const untilMidnight = secondsUntilUtcMidnight(now)
   const sMaxAge = Math.min(untilMidnight, S_MAXAGE_SECONDS)
 
-  return `public, s-maxage=${sMaxAge}, stale-while-revalidate=${untilMidnight}`
+  return `public, s-maxage=${sMaxAge}, stale-while-revalidate=${untilMidnight - sMaxAge}`
 }
 
-export function buildVerseCacheHeaders(now = new Date()) {
+export function buildVerseCacheHeaders(source: Verse['source'], now = new Date()) {
+  if (source === 'fallback') {
+    return {
+      'Cache-Control': FALLBACK_CACHE_CONTROL,
+      'CDN-Cache-Control': FALLBACK_CACHE_CONTROL,
+    }
+  }
+
   const cacheControl = formatVerseCacheControl(now)
 
   return {
