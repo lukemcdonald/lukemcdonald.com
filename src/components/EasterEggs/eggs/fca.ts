@@ -116,6 +116,8 @@ function fcaDialog() {
 function unmountFca() {
   const dialog = fcaDialog()
 
+  // The close event fires later and would dismiss whichever egg is active by then.
+  dismissFca = undefined
   removeIframe()
 
   if (dialog?.open) {

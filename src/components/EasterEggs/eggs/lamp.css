@@ -2,12 +2,22 @@
   --lamp-pos: 50vw 50vh;
 }
 
-html[data-easter-egg='lamp'],
-html[data-easter-egg='lamp'] * {
+/* :root outranks the shared html rules in aurora.css, whichever sheet loads first. */
+:root[data-easter-egg='lamp'],
+:root[data-easter-egg='lamp'] * {
   cursor: none;
 }
 
-html[data-easter-egg='lamp']::before {
+/* Dialogs sit above the lamp's own cursor. */
+:root[data-easter-egg='lamp'] dialog[open] {
+  cursor: auto;
+}
+
+:root[data-easter-egg='lamp'] dialog[open] * {
+  cursor: revert-layer;
+}
+
+:root[data-easter-egg='lamp']::before {
   filter: brightness(0.42) saturate(0.58);
   mix-blend-mode: screen;
 }
@@ -35,7 +45,7 @@ html[data-easter-egg='lamp']::before {
   z-index: 61;
 }
 
-html[data-easter-egg='lamp'] [data-lamp] [data-aurora-firefly] {
+:root[data-easter-egg='lamp'] [data-lamp] [data-aurora-firefly] {
   position: absolute;
   z-index: 61;
 }
@@ -293,18 +303,18 @@ html[data-easter-egg='lamp'] [data-lamp] [data-aurora-firefly] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html[data-easter-egg='lamp']::before,
-  html[data-easter-egg='lamp'] [data-aurora-firefly],
+  :root[data-easter-egg='lamp']::before,
+  :root[data-easter-egg='lamp'] [data-aurora-firefly],
   [data-lamp-glow],
   [data-lamp-skeleton-line] {
     animation: none;
   }
 
-  html[data-easter-egg='lamp']::before {
+  :root[data-easter-egg='lamp']::before {
     opacity: 0.55;
   }
 
-  html[data-easter-egg='lamp'] [data-aurora-firefly] {
+  :root[data-easter-egg='lamp'] [data-aurora-firefly] {
     opacity: 0.55;
   }
 
@@ -324,7 +334,7 @@ html[data-easter-egg='lamp'] [data-lamp] [data-aurora-firefly] {
 
 @media print {
   [data-lamp],
-  html[data-easter-egg='lamp']::before {
+  :root[data-easter-egg='lamp']::before {
     display: none;
   }
 }

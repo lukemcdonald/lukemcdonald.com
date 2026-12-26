@@ -209,7 +209,7 @@ function getCompletedEggs(code: string): Egg[] {
 }
 
 function getCurrentEggId() {
-  return getStoredEggId() ?? activeEgg?.id
+  return activeEgg?.id
 }
 
 function getEggById(id: string) {

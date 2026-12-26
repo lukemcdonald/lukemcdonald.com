@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import { afterEach, before, describe, test } from 'node:test'
 
+import { STORAGE_KEYS } from '@/utils/storage'
+
 import {
   applyEasterEggCode,
   EASTER_EGG_IDS,
@@ -81,6 +83,7 @@ function installBrowserStubs() {
       },
       documentElement: {
         attributes: new Map<string, string>(),
+        dataset: {},
         getAttribute(name: string) {
           return this.attributes.get(name) ?? null
         },
@@ -188,6 +191,14 @@ describe('applyEasterEggCode', () => {
     applyCodes(EGG_CODES.lamp)
 
     assert.equal(getActiveEasterEggId(), 'lamp')
+  })
+
+  test("keeps this tab's egg when another tab stores a different one", () => {
+    applyCodes(EGG_CODES.aurora)
+    localStorage.removeItem(`${STORAGE_KEYS.easterEggPrefix}aurora`)
+    localStorage.setItem(`${STORAGE_KEYS.easterEggPrefix}hyrule`, 'on')
+
+    assert.equal(getActiveEasterEggId(), 'aurora')
   })
 
   test('requests the Secrets screen from Konami', () => {
