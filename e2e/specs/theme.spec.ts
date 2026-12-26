@@ -38,18 +38,11 @@ test.describe('theme', { tag: '@smoke' }, () => {
     await homePage.page.emulateMedia({ colorScheme: 'dark' })
     await homePage.page.addInitScript((key) => {
       localStorage.setItem(key, 'auto')
-      document.addEventListener('DOMContentLoaded', () => {
-        Object.assign(window, {
-          __e2eFirstPaintDark: document.documentElement.classList.contains('dark'),
-        })
-      })
     }, STORAGE_KEYS.themeMode)
+    // Bundled scripts correct the mode later, so leave only the inline script to set it.
+    await homePage.page.route('**/_astro/*.js', (route) => route.abort())
     await homePage.goto()
 
-    expect(
-      await homePage.page.evaluate(() => {
-        return Reflect.get(window, '__e2eFirstPaintDark')
-      })
-    ).toBe(true)
+    expect(await homePage.isDarkMode()).toBe(true)
   })
 })
