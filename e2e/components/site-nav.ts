@@ -8,6 +8,7 @@ export class SiteNav {
   readonly mobileAppearance
   readonly mobileFont
   readonly mobileMenu
+  readonly mobileMenuClose
   readonly mobileMenuTrigger
   readonly page: Page
   readonly root
@@ -18,6 +19,7 @@ export class SiteNav {
     this.mobileMenu = page.getByTestId(TEST_ID.mobileMenu)
     this.mobileAppearance = this.mobileMenu.getByTestId(TEST_ID.mobileAppearance)
     this.mobileFont = this.mobileMenu.getByTestId(TEST_ID.mobileFont)
+    this.mobileMenuClose = this.mobileMenu.getByTestId(TEST_ID.mobileMenuClose)
     this.mobileMenuTrigger = this.mobileMenu.getByTestId(TEST_ID.mobileMenuTrigger)
     this.page = page
     this.root = page.getByTestId(TEST_ID.siteNav)

@@ -14,6 +14,50 @@ test.describe('command palette', { tag: ['@desktop', '@smoke'] }, () => {
     await expect(homePage.header.commandPalette.dialog).toBeHidden()
   })
 
+  test('toggles with Caps Lock on but leaves the Shift shortcut to the browser', async ({
+    homePage,
+  }) => {
+    const { dialog } = homePage.header.commandPalette
+
+    await homePage.goto()
+    await homePage.page.keyboard.press('ControlOrMeta+Shift+K')
+    await expect(dialog).toBeHidden()
+
+    await homePage.page.evaluate(() => {
+      document.dispatchEvent(new KeyboardEvent('keydown', { ctrlKey: true, key: 'K' }))
+    })
+    await expect(dialog).toBeVisible()
+  })
+
+  test('the shortcut is inert on a page without a palette', async ({ homePage }) => {
+    const errors: Error[] = []
+
+    homePage.page.on('pageerror', (error) => errors.push(error))
+    await homePage.goto()
+    await homePage.header.commandPalette.openWithKeyboard()
+    await homePage.page.getByTestId(commandPalettePageTestId('/resume')).click()
+    await homePage.waitForPath('/resume')
+    await homePage.page.keyboard.press('ControlOrMeta+k')
+    // A round trip lets any error from the key press arrive first.
+    await homePage.page.evaluate(() => document.title)
+
+    expect(errors).toEqual([])
+  })
+
+  test('Home and End on a closed picker focus its first and last option', async ({ homePage }) => {
+    const { fontToggle } = homePage.header.commandPalette
+    const options = homePage.page.getByTestId(/^font-option-/u)
+
+    await homePage.goto()
+    await homePage.header.commandPalette.openWithKeyboard()
+    await fontToggle.root.press('End')
+    await expect(options.last()).toBeFocused()
+
+    await homePage.page.keyboard.press('Escape')
+    await fontToggle.root.press('Home')
+    await expect(options.first()).toBeFocused()
+  })
+
   test('arrow keys highlight exactly one option at a time', async ({ homePage }) => {
     const palette = homePage.header.commandPalette
 

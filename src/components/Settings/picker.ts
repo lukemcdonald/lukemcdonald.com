@@ -152,7 +152,7 @@ export function bindPreferencePicker(
 
       triggerButton?.setAttribute('aria-expanded', isOpen ? 'true' : 'false')
 
-      if (isOpen) {
+      if (isOpen && !panel.contains(document.activeElement)) {
         selectedPickerOption(picker)?.focus()
       }
     },

@@ -8,6 +8,9 @@ import { DEFAULT_SOUND_PREFERENCE } from './constants'
 
 type Cuelume = typeof import('cuelume')
 
+/** Disabling cuts off whatever is playing, so let the short toggle cue finish first. */
+const TOGGLE_CUE_MS = 250
+
 let cuelume: Cuelume | undefined
 let cuelumePromise: Promise<Cuelume> | undefined
 let started = false
@@ -70,9 +73,12 @@ export function setSoundPreference(enabled: boolean): SoundPreference {
   }
 
   if (cuelume && started) {
-    cuelume.setEnabled(true)
-    cuelume.play('toggle')
-    cuelume.setEnabled(false)
+    const { play, setEnabled } = cuelume
+
+    play('toggle')
+    setTimeout(() => {
+      setEnabled(isSoundEnabled())
+    }, TOGGLE_CUE_MS)
   }
 
   return next

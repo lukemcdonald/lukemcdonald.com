@@ -61,6 +61,16 @@ const labelClass =
     id="mobile-menu-dialog"
     tabindex="-1"
   >
+    <!-- Transparent, and placed over the trigger's X when the menu opens. -->
+    <IconButton
+      class="absolute z-10"
+      cue={TOGGLE_CUE_PROPS}
+      data-mobile-menu-close
+      data-testid="mobile-menu-close"
+      label="Close menu"
+      size="lg"
+    />
+
     <div
       class="relative flex min-h-0 flex-1 flex-col overflow-visible rounded-t-3xl bg-white shadow-[0_-8px_24px_rgb(0_0_0_/_0.1)] dark:bg-primary-900 dark:shadow-[0_-10px_28px_rgb(0_0_0_/_0.45)]"
       data-mobile-menu-sheet

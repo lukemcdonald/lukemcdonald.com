@@ -21,6 +21,7 @@ export const TEST_ID = {
   mobileAppearance: 'mobile-appearance',
   mobileFont: 'mobile-font',
   mobileMenu: 'mobile-menu',
+  mobileMenuClose: 'mobile-menu-close',
   mobileMenuTrigger: 'mobile-menu-trigger',
   pageTitle: 'page-title',
   resumeMcpCopy: 'resume-mcp-copy',

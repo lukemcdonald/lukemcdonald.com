@@ -39,7 +39,7 @@ import {
 
 const DESKTOP_MEDIA = '(hover: hover) and (pointer: fine)'
 
-const binders = new WeakMap<Element, AbortController>()
+const binders = new Map<Element, AbortController>()
 
 type CloseOptions = {
   silent?: boolean
@@ -483,7 +483,7 @@ function handleSearchKeydown(event: KeyboardEvent, palette: Palette) {
 }
 
 function isPaletteToggle(event: KeyboardEvent) {
-  return (event.metaKey || event.ctrlKey) && event.key === 'k'
+  return (event.metaKey || event.ctrlKey) && !event.shiftKey && event.key.toLowerCase() === 'k'
 }
 
 function handlePaletteToggle(event: KeyboardEvent, palette: Palette) {
@@ -716,6 +716,17 @@ function bindPalettes() {
   }
 }
 
+/** Resume has no palette, so a swap can drop the root while its document listeners live on. */
+function releaseRemovedPalettes() {
+  for (const [root, controller] of binders) {
+    if (!root.isConnected) {
+      controller.abort()
+      binders.delete(root)
+    }
+  }
+}
+
+document.addEventListener('astro:after-swap', releaseRemovedPalettes)
 document.addEventListener('astro:before-preparation', closeOpenPalettes)
 document.addEventListener('astro:page-load', bindPalettes)
 bindPalettes()
