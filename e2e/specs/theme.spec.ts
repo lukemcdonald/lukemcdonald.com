@@ -1,3 +1,4 @@
+import { STORAGE_KEYS } from '../../src/utils/storage'
 import { expect, test } from '../fixtures'
 
 test.describe('theme', { tag: '@smoke' }, () => {
@@ -29,5 +30,26 @@ test.describe('theme', { tag: '@smoke' }, () => {
     await homePage.main.waitFor({ state: 'visible' })
     await expect.poll(() => homePage.isDarkMode()).toBe(true)
     await expect.poll(() => homePage.storedThemeMode()).toBe('dark')
+  })
+
+  test('an invalid stored mode falls back to the system preference before paint', async ({
+    homePage,
+  }) => {
+    await homePage.page.emulateMedia({ colorScheme: 'dark' })
+    await homePage.page.addInitScript((key) => {
+      localStorage.setItem(key, 'auto')
+      document.addEventListener('DOMContentLoaded', () => {
+        Object.assign(window, {
+          __e2eFirstPaintDark: document.documentElement.classList.contains('dark'),
+        })
+      })
+    }, STORAGE_KEYS.themeMode)
+    await homePage.goto()
+
+    expect(
+      await homePage.page.evaluate(() => {
+        return Reflect.get(window, '__e2eFirstPaintDark')
+      })
+    ).toBe(true)
   })
 })

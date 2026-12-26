@@ -16,7 +16,7 @@ import {
 } from '@/components/Settings/Font/pairings'
 import { DEFAULT_GLASS_LEVEL, GLASS_LEVELS } from '@/components/Settings/Glass/constants'
 import { DEFAULT_THEME_COLOR, THEME_COLORS } from '@/components/Settings/ThemeColor/constants'
-import { DEFAULT_THEME_MODE } from '@/components/Settings/ThemeMode/constants'
+import { DEFAULT_THEME_MODE, THEME_MODES } from '@/components/Settings/ThemeMode/constants'
 import { CLOUDFLARE_WEB_ANALYTICS, createCloudflareBeaconConfig } from '@/configs/analytics'
 import { GLOBAL_CONFIG } from '@/configs/global'
 import { toPageSeo } from '@/features/pages/pages.utils'
@@ -75,6 +75,7 @@ const structuredData = buildGraphJsonLd(metaForSeo, {
   jobTitle: resume.basics.label,
 })
 const themeColors = THEME_COLORS
+const themeModes = THEME_MODES
 ---
 
 <head>
@@ -95,6 +96,7 @@ const themeColors = THEME_COLORS
       glassLevels,
       STORAGE_KEYS,
       themeColors,
+      themeModes,
     }}
     is:inline
   >
@@ -109,7 +111,8 @@ const themeColors = THEME_COLORS
     try {
       const storedColorRaw = localStorage.getItem(STORAGE_KEYS.themeColor)
       const storedColor = themeColors.includes(storedColorRaw) ? storedColorRaw : defaultThemeColor
-      const storedMode = localStorage.getItem(STORAGE_KEYS.themeMode) || defaultThemeMode
+      const storedModeRaw = localStorage.getItem(STORAGE_KEYS.themeMode)
+      const storedMode = themeModes.includes(storedModeRaw) ? storedModeRaw : defaultThemeMode
       const effectiveMode = storedMode === 'system' ? getSystemPreference() : storedMode
 
       const html = document.documentElement

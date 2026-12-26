@@ -2,6 +2,7 @@
 import type { HTMLAttributes } from 'astro/types'
 
 const {
+  class: className,
   color = 'inherit',
   href,
   size = 'inherit',
@@ -81,7 +82,7 @@ interface Props extends HTMLAttributes<'a'> {
     variants[variant],
     weights[weight],
     wraps[wrap],
-    delegated.class,
+    className,
   ]}
   href={href}
   target={target}
