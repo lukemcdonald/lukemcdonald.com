@@ -1,14 +1,6 @@
-import type { SeoContentType, SeoMeta } from './types'
+import type { SeoMeta } from './types'
 
 import { GLOBAL_CONFIG } from '@/configs/global'
-
-type SchemaType = 'Article' | 'BlogPosting' | 'WebPage'
-
-const CONTENT_TYPE_MAP: Record<SeoContentType, SchemaType> = {
-  article: 'Article',
-  blog: 'BlogPosting',
-  page: 'WebPage',
-} as const
 
 type PersonSchemaFields = {
   description?: string
@@ -26,10 +18,6 @@ function personRef() {
 
 function websiteId() {
   return `${GLOBAL_CONFIG.site.origin}/#website`
-}
-
-function websiteRef() {
-  return { '@id': websiteId() }
 }
 
 function buildPersonJsonLd(person: PersonSchemaFields = {}) {
@@ -59,36 +47,20 @@ function buildWebsiteJsonLd() {
   }
 }
 
-function buildPageJsonLd(meta: SeoMeta) {
-  const { canonicalUrl, contentType = 'page', description, modDate, pubDate, title } = meta
-
-  const type = CONTENT_TYPE_MAP[contentType]
-  const isArticleOrBlog = type === 'Article' || type === 'BlogPosting'
-  const person = personRef()
-  const url = canonicalUrl ? new URL(canonicalUrl, GLOBAL_CONFIG.site.origin).toString() : undefined
-
-  const base = {
-    '@type': type,
-    ...(url && { '@id': url }),
+function buildPageJsonLd({ canonicalUrl, description, lang, modDate, pubDate, title }: SeoMeta) {
+  return {
+    '@id': canonicalUrl,
+    '@type': 'WebPage',
     description,
     headline: title,
-    inLanguage: meta.lang ?? GLOBAL_CONFIG.lang ?? 'en',
-    isPartOf: websiteRef(),
+    inLanguage: lang,
+    isPartOf: { '@id': websiteId() },
     name: title,
-    url,
+    url: canonicalUrl,
     ...(modDate && { dateModified: modDate.toISOString() }),
     ...(pubDate && { datePublished: pubDate.toISOString() }),
-  } as const
-
-  if (isArticleOrBlog) {
-    return {
-      ...base,
-      author: [person],
-      publisher: person,
-    }
+    publisher: personRef(),
   }
-
-  return { ...base, publisher: person }
 }
 
 export function buildGraphJsonLd(meta: SeoMeta, person: PersonSchemaFields = {}) {

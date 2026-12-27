@@ -1,14 +1,10 @@
 import type { ImageMetadata } from 'astro'
 
-export type SeoContentType = 'article' | 'blog' | 'page'
-
 export interface SeoMeta {
   author?: {
     name: string
-    url?: string
   }
-  canonicalUrl?: string | URL
-  contentType?: SeoContentType
+  canonicalUrl: string
   description?: string
   dir?: 'ltr' | 'rtl' | 'auto'
   heading?: string

@@ -1,5 +1,6 @@
 import { GLOBAL_CONFIG } from '@/configs/global'
 import { MCP_PATH } from '@/features/mcp/mcp.constants'
+import { omitIndexPage, toPageSeo } from '@/features/pages/pages.utils'
 import { toPageHref } from '@/utils/content'
 import { stripHtmlAndTruncate } from '@/utils/text'
 
@@ -20,25 +21,11 @@ type LlmsPage = {
   id: string
 }
 
-type LlmsBasics = {
-  intro?: string
-  label?: string
-}
-
 type LlmsResume = {
-  basics: LlmsBasics
-}
-
-function buildAbsoluteUrl(path: string, origin: string | URL) {
-  return new URL(path, origin).href
-}
-
-function formatTitleCase(value: string) {
-  return `${value.charAt(0).toUpperCase()}${value.slice(1)}`
-}
-
-function formatNotes(value?: string) {
-  return stripHtmlAndTruncate(value) || undefined
+  basics: {
+    intro?: string
+    label?: string
+  }
 }
 
 function formatLink({ href, notes, title }: LlmsLink) {
@@ -58,12 +45,7 @@ function formatSummary(pages: LlmsPage[], resume: LlmsResume) {
     return page.id === 'index'
   })
 
-  return (
-    formatNotes(home?.data.seo?.description) ||
-    formatNotes(home?.data.description) ||
-    formatNotes(resume.basics.intro) ||
-    ''
-  )
+  return stripHtmlAndTruncate((home && toPageSeo(home).description) || resume.basics.intro)
 }
 
 function pageLinks(pages: LlmsPage[], resume: LlmsResume, origin: string | URL): LlmsLink[] {
@@ -73,28 +55,24 @@ function pageLinks(pages: LlmsPage[], resume: LlmsResume, origin: string | URL):
       title: 'Home',
     },
     {
-      href: buildAbsoluteUrl('/resume', origin),
+      href: new URL('/resume', origin).href,
       notes: resume.basics.label,
       title: 'Resume',
     },
-    ...pages
-      .filter((page) => {
-        return page.id !== 'index'
-      })
-      .map((page) => {
-        return {
-          href: toPageHref(page.id, origin),
-          notes: formatNotes(page.data.description),
-          title: page.data.title,
-        }
-      }),
+    ...omitIndexPage(pages).map((page) => {
+      return {
+        href: toPageHref(page.id, origin),
+        notes: stripHtmlAndTruncate(page.data.description),
+        title: page.data.title,
+      }
+    }),
   ]
 }
 
 function resumeLinks(resume: LlmsResume, origin: string | URL): LlmsLink[] {
   return [
     {
-      href: buildAbsoluteUrl('/api/resume.json', origin),
+      href: new URL('/api/resume.json', origin).href,
       title: 'Full resume',
     },
     ...Object.keys(resume)
@@ -103,8 +81,8 @@ function resumeLinks(resume: LlmsResume, origin: string | URL): LlmsLink[] {
       })
       .map((section) => {
         return {
-          href: buildAbsoluteUrl(`/api/resume/${section}.json`, origin),
-          title: formatTitleCase(section),
+          href: new URL(`/api/resume/${section}.json`, origin).href,
+          title: `${section.charAt(0).toUpperCase()}${section.slice(1)}`,
         }
       }),
   ]
@@ -151,7 +129,7 @@ export function createLlmsTxt<T extends LlmsResume>({
     formatSection('Contact', contactLinks()),
     formatSection('MCP', [
       {
-        href: buildAbsoluteUrl(MCP_PATH, origin),
+        href: new URL(MCP_PATH, origin).href,
         notes: 'Read-only tools for profile, resume, and pages',
         title: 'Site MCP server',
       },
