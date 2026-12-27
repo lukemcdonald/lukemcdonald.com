@@ -27,17 +27,12 @@ export function syncGlass(root: Element) {
   syncPreferencePicker(picker, getGlassLevel(), 'Glass')
 }
 
-export function bindGlass(root: Element, { onChange, signal }: SettingChange) {
+export function bindGlass(root: Element, options: SettingChange) {
   const picker = glassPicker(root)
 
   if (!picker) {
     return
   }
 
-  bindPreferencePicker(picker, {
-    apply: applyGlassSelection,
-    onChange,
-    signal,
-    sync: () => syncGlass(root),
-  })
+  bindPreferencePicker(picker, { ...options, apply: applyGlassSelection })
 }

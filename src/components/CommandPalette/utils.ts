@@ -1,6 +1,6 @@
 import type { CommandPaletteEggItem, CommandPaletteNavGroup, CommandPaletteNavItem } from './types'
-import type { ThemeColor } from '@/components/Settings/ThemeColor/types'
-import type { ThemeMode } from '@/components/Settings/ThemeMode/types'
+import type { ThemeColor } from '@/components/Settings/ThemeColor/constants'
+import type { ThemeMode } from '@/components/Settings/ThemeMode/constants'
 
 import { THEME_COLORS, THEME_LABELS } from '@/components/Settings/ThemeColor/constants'
 import { MODE_LABELS, THEME_MODES } from '@/components/Settings/ThemeMode/constants'

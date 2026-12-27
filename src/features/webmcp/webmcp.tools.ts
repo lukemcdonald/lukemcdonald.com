@@ -1,7 +1,7 @@
 import type { FontPairing } from '@/components/Settings/Font/font'
 import type { SoundPreference } from '@/components/Settings/Sound/types'
-import type { ThemeColor } from '@/components/Settings/ThemeColor/types'
-import type { ThemeMode } from '@/components/Settings/ThemeMode/types'
+import type { ThemeColor } from '@/components/Settings/ThemeColor/constants'
+import type { ThemeMode } from '@/components/Settings/ThemeMode/constants'
 import type { MenuLinkItem } from '@/features/navigation/navigation.types'
 
 import { FONT_PAIRING_CONFIGS, FONT_PAIRINGS } from '@/components/Settings/Font/pairings'

@@ -3,17 +3,8 @@ import type { SettingChange } from '../picker'
 import { PALETTE_CHROME } from '@/components/CommandPalette/chrome'
 import { toggleClasses } from '@/utils/toggle-classes'
 
-import { afterSettingChange } from '../picker'
+import { bindSettingsSelect } from '../picker'
 import { getThemeColor, isThemeColor, setThemeColor } from './utils'
-
-const LANDSCAPE_VARS = [
-  ['--landscape-dark', '--color-primary-800'],
-  ['--landscape-front', '--color-primary-500'],
-  ['--landscape-middle', '--color-primary-600'],
-  ['--landscape-ridge', '--color-primary-700'],
-  ['--landscape-shadow', '--color-primary-900'],
-  ['--landscape-sky', '--color-primary-400'],
-] as const
 
 export function applyThemeColorSelection(value: string): boolean {
   if (!isThemeColor(value)) {
@@ -23,16 +14,6 @@ export function applyThemeColorSelection(value: string): boolean {
   setThemeColor(value)
 
   return true
-}
-
-export function snapshotThemeLandscapes(root: Element) {
-  for (const button of root.querySelectorAll<HTMLElement>('[data-theme-swatch]')) {
-    const styles = getComputedStyle(button)
-
-    for (const [target, source] of LANDSCAPE_VARS) {
-      button.style.setProperty(target, styles.getPropertyValue(source).trim())
-    }
-  }
 }
 
 export function syncThemeColor(root: Element, highlightedColor?: string) {
@@ -56,8 +37,8 @@ export function syncThemeColor(root: Element, highlightedColor?: string) {
   }
 }
 
-export function bindThemeColor(root: Element, { onChange, signal }: SettingChange) {
-  const sync = () => syncThemeColor(root)
+export function bindThemeColor(root: Element, options: SettingChange) {
+  const { onChange, signal } = options
 
   for (const button of root.querySelectorAll<HTMLButtonElement>('[data-theme-swatch]')) {
     button.addEventListener(
@@ -69,7 +50,7 @@ export function bindThemeColor(root: Element, { onChange, signal }: SettingChang
           return
         }
 
-        afterSettingChange(onChange, sync)
+        onChange()
       },
       { signal }
     )
@@ -82,16 +63,5 @@ export function bindThemeColor(root: Element, { onChange, signal }: SettingChang
     )
   }
 
-  root.querySelector<HTMLSelectElement>('[data-settings-select="color"]')?.addEventListener(
-    'change',
-    (event) => {
-      if (!(event.currentTarget instanceof HTMLSelectElement)) {
-        return
-      }
-
-      applyThemeColorSelection(event.currentTarget.value)
-      afterSettingChange(onChange, sync)
-    },
-    { signal }
-  )
+  bindSettingsSelect(root, 'color', { ...options, apply: applyThemeColorSelection })
 }

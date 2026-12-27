@@ -3,7 +3,7 @@ import type { SettingChange } from '../picker'
 import { PALETTE_CHROME } from '@/components/CommandPalette/chrome'
 import { toggleClasses } from '@/utils/toggle-classes'
 
-import { afterSettingChange, bindPreferencePicker, syncPreferencePicker } from '../picker'
+import { bindPreferencePicker, bindSettingsSelect, syncPreferencePicker } from '../picker'
 import { getThemeMode, isThemeMode, setThemeMode } from './utils'
 
 export function applyThemeModeSelection(value: string): boolean {
@@ -39,29 +39,12 @@ export function syncThemeMode(root: Element, highlighted = false) {
   }
 }
 
-export function bindThemeMode(root: Element, { onChange, signal }: SettingChange) {
+export function bindThemeMode(root: Element, options: SettingChange) {
   const picker = modePicker(root)
-  const sync = () => syncThemeMode(root)
 
   if (picker) {
-    bindPreferencePicker(picker, {
-      apply: applyThemeModeSelection,
-      onChange,
-      signal,
-      sync,
-    })
+    bindPreferencePicker(picker, { ...options, apply: applyThemeModeSelection })
   }
 
-  root.querySelector<HTMLSelectElement>('[data-settings-select="mode"]')?.addEventListener(
-    'change',
-    (event) => {
-      if (!(event.currentTarget instanceof HTMLSelectElement)) {
-        return
-      }
-
-      applyThemeModeSelection(event.currentTarget.value)
-      afterSettingChange(onChange, sync)
-    },
-    { signal }
-  )
+  bindSettingsSelect(root, 'mode', { ...options, apply: applyThemeModeSelection })
 }

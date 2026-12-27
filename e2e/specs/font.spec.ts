@@ -44,7 +44,7 @@ test.describe('font', { tag: '@smoke' }, () => {
 
     if (isMobile) {
       await homePage.header.nav.openMobileMenu()
-      await homePage.header.nav.mobileFont.selectOption('')
+      await homePage.header.nav.mobileFont.selectOption('default')
       await homePage.header.nav.closeMobileMenu()
     } else {
       await homePage.header.commandPalette.openWithKeyboard()

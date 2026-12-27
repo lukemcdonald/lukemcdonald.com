@@ -1,6 +1,6 @@
-import type { EffectiveMode, ThemeMode } from './types'
+import type { EffectiveMode, ThemeMode } from './constants'
 
-import { getStorageItem, setStorageItem, STORAGE_KEYS } from '@/utils/storage'
+import { getStoredChoice, setStorageItem, STORAGE_KEYS } from '@/utils/storage'
 import { applyThemeMode } from '@/utils/theme'
 
 import { DEFAULT_THEME_MODE, THEME_MODES } from './constants'
@@ -10,28 +10,14 @@ export function isThemeMode(value: string): value is ThemeMode {
 }
 
 function getSystemPreference(): EffectiveMode {
-  if (typeof window === 'undefined') {
-    return 'light'
-  }
-
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
 
-function getStoredMode(): ThemeMode {
-  const stored = getStorageItem(STORAGE_KEYS.themeMode)
-
-  if (stored && isThemeMode(stored)) {
-    return stored
-  }
-
-  return DEFAULT_THEME_MODE
+export function getThemeMode(): ThemeMode {
+  return getStoredChoice(STORAGE_KEYS.themeMode, THEME_MODES, DEFAULT_THEME_MODE)
 }
 
-function setStoredMode(mode: ThemeMode): void {
-  setStorageItem(STORAGE_KEYS.themeMode, mode)
-}
-
-function getEffectiveMode(mode: ThemeMode = getStoredMode()): EffectiveMode {
+export function getEffectiveThemeMode(mode: ThemeMode = getThemeMode()): EffectiveMode {
   if (mode === 'system') {
     return getSystemPreference()
   }
@@ -39,33 +25,18 @@ function getEffectiveMode(mode: ThemeMode = getStoredMode()): EffectiveMode {
   return mode
 }
 
-export function getThemeMode(): ThemeMode {
-  return getStoredMode()
-}
-
 export function setThemeMode(mode: ThemeMode): void {
-  setStoredMode(mode)
-  const effectiveMode = getEffectiveMode(mode)
-  applyThemeMode(effectiveMode)
-}
-
-export function getEffectiveThemeMode(): EffectiveMode {
-  return getEffectiveMode()
+  setStorageItem(STORAGE_KEYS.themeMode, mode)
+  applyThemeMode(getEffectiveThemeMode(mode))
 }
 
 function handleSystemPreferenceChange(event: MediaQueryListEvent) {
-  if (getStoredMode() === 'system') {
+  if (getThemeMode() === 'system') {
     applyThemeMode(event.matches ? 'dark' : 'light')
   }
 }
 
 export function watchSystemPreference(): () => void {
-  if (typeof window === 'undefined') {
-    return () => {
-      /* empty */
-    }
-  }
-
   const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
 
   mediaQuery.addEventListener('change', handleSystemPreferenceChange)

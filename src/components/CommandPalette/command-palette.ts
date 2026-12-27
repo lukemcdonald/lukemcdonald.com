@@ -14,7 +14,6 @@ import {
   bindSettings,
   closeSettingsPickers,
   isSettingsPickerOpen,
-  snapshotThemeLandscapes,
   syncSettings,
 } from '@/components/Settings/settings'
 import { playSound, toggleSoundPreference } from '@/components/Settings/Sound/utils'
@@ -343,7 +342,6 @@ function openPalette(palette: Palette) {
 
   palette.dialog.showModal()
   palette.trigger.setAttribute('aria-expanded', 'true')
-  snapshotThemeLandscapes(palette.root)
   syncList(palette)
   playSound('open')
   palette.input.focus()
@@ -705,7 +703,6 @@ function bindPalette(root: Element) {
 
   binders.set(root, controller)
   bindPaletteEvents(palette, controller.signal)
-  snapshotThemeLandscapes(root)
   palette.trigger.setAttribute('aria-expanded', palette.dialog.open ? 'true' : 'false')
   syncList(palette)
 }

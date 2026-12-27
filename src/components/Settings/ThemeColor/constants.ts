@@ -1,13 +1,6 @@
-import type { ThemeColor } from './types'
+export const THEME_COLORS = ['default', 'blue', 'emerald', 'orange', 'purple', 'yellow'] as const
 
-export const THEME_COLORS = [
-  'default',
-  'blue',
-  'emerald',
-  'orange',
-  'purple',
-  'yellow',
-] as const satisfies readonly ThemeColor[]
+export type ThemeColor = (typeof THEME_COLORS)[number]
 
 export const DEFAULT_THEME_COLOR: ThemeColor = 'default'
 

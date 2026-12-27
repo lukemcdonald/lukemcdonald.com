@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { afterEach, before, beforeEach, describe, mock, test } from 'node:test'
+import { afterEach, before, describe, mock, test } from 'node:test'
 
 import { buildFontPairingStyleId, loadAllFontPairings, loadFontPairing } from './load-pairing.ts'
 import { FONT_PAIRING_CSS_SCRIPT_ID } from './pairings.ts'
@@ -62,12 +62,6 @@ describe('loadFontPairing', () => {
     installFontDocument(fontDocument)
   })
 
-  beforeEach(() => {
-    mock.method(globalThis.document, 'createElement', fontDocument.mockCreateElement)
-    mock.method(globalThis.document, 'querySelector', fontDocument.mockQuerySelector)
-    mock.method(globalThis.document.head, 'append', fontDocument.mockAppend)
-  })
-
   afterEach(() => {
     fontDocument.styles.clear()
     mock.restoreAll()
@@ -98,12 +92,6 @@ describe('loadAllFontPairings', () => {
 
   before(() => {
     installFontDocument(fontDocument)
-  })
-
-  beforeEach(() => {
-    mock.method(globalThis.document, 'createElement', fontDocument.mockCreateElement)
-    mock.method(globalThis.document, 'querySelector', fontDocument.mockQuerySelector)
-    mock.method(globalThis.document.head, 'append', fontDocument.mockAppend)
   })
 
   afterEach(() => {

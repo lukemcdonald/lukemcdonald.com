@@ -36,6 +36,8 @@ export default defineConfig({
     return {
       ...family,
       provider: fontProviders.fontsource(),
+      styles: ['normal'],
+      subsets: ['latin'],
     }
   }),
   image: {
