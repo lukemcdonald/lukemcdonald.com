@@ -8,7 +8,6 @@ describe('pickGrassId', () => {
     for (let i = 0; i < 50; i += 1) {
       const id = pickGrassId()
 
-      assert.equal(typeof id, 'string')
       assert.equal(GRASS_IDS.includes(id), true)
     }
   })
@@ -18,7 +17,6 @@ describe('pickGrassId', () => {
       for (let i = 0; i < 50; i += 1) {
         const id = pickGrassId({ excludeId })
 
-        assert.notEqual(id, undefined)
         assert.notEqual(id, excludeId)
         assert.equal(GRASS_IDS.includes(id), true)
       }

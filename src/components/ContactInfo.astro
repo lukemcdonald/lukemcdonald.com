@@ -1,18 +1,10 @@
 ---
 import Heading from '@/components/Heading.astro'
 import Link from '@/components/Link.astro'
-import { HOVER_NAV_CUE_PROPS } from '@/components/Sound'
-import { GLOBAL_CONFIG } from '@/configs/global'
+import { HOVER_NAV_CUE_PROPS } from '@/components/Settings/Sound/constants'
+import { getContactLinks } from '@/configs/global'
 
-const { title } = Astro.props
-
-const { email, profiles } = GLOBAL_CONFIG.author
-const contactLinks = [
-  { href: `mailto:${email}`, name: 'Email' },
-  ...profiles.map((profile) => {
-    return { href: profile.url, name: profile.network }
-  }),
-]
+const contactLinks = getContactLinks()
 ---
 
 <div class="entry__nav bg-white px-5 py-10 text-primary-900 sm:px-10 lg:py-8 xl:py-12">
@@ -22,7 +14,7 @@ const contactLinks = [
     size="3xl"
     weight="normal"
   >
-    {title || 'Connect.'}
+    Connect.
   </Heading>
 
   <nav class="flex items-center">
@@ -34,7 +26,7 @@ const contactLinks = [
           weight="medium"
           {...HOVER_NAV_CUE_PROPS}
         >
-          {link.name}
+          {link.title}
         </Link>
         <hr class="mx-4 block w-full max-w-24 text-primary-200 last:hidden dark:text-primary-900/25" />
       </>

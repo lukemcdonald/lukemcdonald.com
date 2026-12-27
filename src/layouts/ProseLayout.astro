@@ -19,10 +19,7 @@ const { description, proseClass, title } = { ...Astro.props, ...Astro.props.fron
     tabindex="-1"
   >
     <slot name="before-prose" />
-    <Prose
-      as="article"
-      class:list={['mx-auto', proseClass]}
-    >
+    <Prose class:list={['mx-auto', proseClass]}>
       <slot />
     </Prose>
     <slot name="after-prose" />
