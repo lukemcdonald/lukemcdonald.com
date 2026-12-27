@@ -10,11 +10,6 @@ export const CORS_HEADERS = {
   'Access-Control-Max-Age': '86400',
 } as const
 
-export const HANDLER_OPTIONS = {
-  legacy: 'stateless',
-  responseMode: 'json',
-} as const
-
 export const MCP_PATH = '/mcp'
 
 export const MCP_URL = `${GLOBAL_CONFIG.site.origin}${MCP_PATH}`

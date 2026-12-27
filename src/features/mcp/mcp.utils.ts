@@ -17,20 +17,13 @@ export function toJsonResult(data: unknown): JsonToolResult {
 }
 
 export function normalizePageId(value: string) {
-  const trimmed = value.trim()
-  let path = trimmed
+  let path = value
 
   try {
-    path = new URL(trimmed).pathname
+    path = new URL(value).pathname
   } catch {
     // Keep relative slugs and paths as written.
   }
 
-  const id = path.replaceAll(/^\/+|\/+$/gu, '')
-
-  if (id === '' || id === 'index') {
-    return 'index'
-  }
-
-  return id
+  return path.replaceAll(/^\/+|\/+$/gu, '') || 'index'
 }

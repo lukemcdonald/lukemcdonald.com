@@ -7,7 +7,6 @@ import { GLOBAL_CONFIG } from '@/configs/global'
 import {
   ALLOWED_METHODS,
   CORS_HEADERS,
-  HANDLER_OPTIONS,
   READ_ONLY,
   SERVER_INSTRUCTIONS,
   SERVER_VERSION,
@@ -46,7 +45,7 @@ export function createSiteMcpHandler(deps: McpToolDeps) {
     }
 
     return server
-  }, HANDLER_OPTIONS)
+  })
 }
 
 function createCorsResponse(response: Response) {

@@ -34,6 +34,15 @@ function toDescription(page: PageEntry) {
   return stripHtmlAndTruncate(toPageSeo(page).description)
 }
 
+function toPageSummary(page: PageEntry) {
+  return {
+    description: toDescription(page),
+    id: page.id,
+    title: page.data.title,
+    url: toPageHref(page.id, GLOBAL_CONFIG.site.origin),
+  }
+}
+
 export const MCP_TOOLS: McpToolDefinition[] = [
   {
     description:
@@ -90,16 +99,7 @@ export const MCP_TOOLS: McpToolDefinition[] = [
     handler: async (_args, deps) => {
       const pages = await deps.loadPublishedPages()
 
-      return toJsonResult(
-        pages.map((page) => {
-          return {
-            description: toDescription(page),
-            id: page.id,
-            title: page.data.title,
-            url: toPageHref(page.id, GLOBAL_CONFIG.site.origin),
-          }
-        })
-      )
+      return toJsonResult(pages.map(toPageSummary))
     },
     inputSchema: z.object({}),
     name: 'list_pages',
@@ -109,7 +109,7 @@ export const MCP_TOOLS: McpToolDefinition[] = [
     description:
       "Return one published page's full content (title, description, URL, and body) by id, path, or URL.",
     handler: async (args, deps) => {
-      const slug = typeof args.slug === 'string' ? args.slug : ''
+      const slug = args.slug as string
       const pages = await deps.loadPublishedPages()
       const id = normalizePageId(slug)
       const page = pages.find((entry) => {
@@ -122,10 +122,7 @@ export const MCP_TOOLS: McpToolDefinition[] = [
 
       return toJsonResult({
         body: page.body?.trim() ?? '',
-        description: toDescription(page),
-        id: page.id,
-        title: page.data.title,
-        url: toPageHref(page.id, GLOBAL_CONFIG.site.origin),
+        ...toPageSummary(page),
       })
     },
     inputSchema: z.object({

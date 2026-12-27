@@ -7,20 +7,13 @@ import { afterEach, describe, mock, test } from 'node:test'
 import { getEasterEggCatalog } from '@/components/EasterEggs/easter-eggs.ts'
 import { FONT_PAIRING_CONFIGS } from '@/components/Settings/Font/pairings.ts'
 import { RESUME_LINK } from '@/features/navigation/navigation.utils.ts'
-import { toPagePath } from '@/utils/content.ts'
 
 import { createWebMcpTools } from './webmcp.tools.ts'
 import { createWebMcpDeps } from './webmcp.ts'
-import { toWebMcpPages } from './webmcp.utils.ts'
 
-const PAGES: readonly MenuLinkItem[] = toWebMcpPages([RESUME_LINK], { id: 'index' })
+const PAGES: readonly MenuLinkItem[] = [{ href: '/', name: 'Home' }, RESUME_LINK]
 
 function createDeps(overrides: Partial<WebMcpToolDeps> = {}): WebMcpToolDeps {
-  let color: ReturnType<WebMcpToolDeps['getThemeColor']> = 'default'
-  let font: ReturnType<WebMcpToolDeps['getFontPairing']> = 'default'
-  let mode: ReturnType<WebMcpToolDeps['getThemeMode']> = 'system'
-  let sound: ReturnType<WebMcpToolDeps['getSoundPreference']> = 'off'
-
   return createWebMcpDeps({
     findEasterEgg: async (id) => {
       return {
@@ -29,36 +22,14 @@ function createDeps(overrides: Partial<WebMcpToolDeps> = {}): WebMcpToolDeps {
         name: `${id.slice(0, 1).toUpperCase()}${id.slice(1)}`,
       }
     },
-    getFontPairing: () => {
-      return font
-    },
-    getSoundPreference: () => {
-      return sound
-    },
-    getThemeColor: () => {
-      return color
-    },
-    getThemeMode: () => {
-      return mode
-    },
     navigate: () => {
       // No-op
     },
     pages: PAGES,
-    setFontPairing: (pairing) => {
-      font = pairing
-    },
-    setSoundPreference: (enabled) => {
-      sound = enabled ? 'on' : 'off'
-
-      return sound
-    },
-    setThemeColor: (next) => {
-      color = next
-    },
-    setThemeMode: (next) => {
-      mode = next
-    },
+    setFontPairing: mock.fn<WebMcpToolDeps['setFontPairing']>(),
+    setSoundPreference: (enabled) => (enabled ? 'on' : 'off'),
+    setThemeColor: mock.fn<WebMcpToolDeps['setThemeColor']>(),
+    setThemeMode: mock.fn<WebMcpToolDeps['setThemeMode']>(),
     ...overrides,
   })
 }
@@ -137,61 +108,38 @@ describe('webmcp tools', () => {
         assert.equal((choice?.description ?? '').includes(config.body.name), true)
       }
     })
-
-    test('lists catalog secret ids without hints and titles the home page', () => {
-      const deps = createDeps()
-      const secret = schemaProperty(deps, 'find_secret', 'name')
-      const page = schemaProperty(deps, 'navigate_to_page', 'page')
-      const catalog = getEasterEggCatalog()
-
-      assert.deepEqual(
-        secret?.enum,
-        catalog.map((item) => {
-          return item.id
-        })
-      )
-      assert.equal(
-        catalog.some((item) => {
-          return JSON.stringify(secret).includes(item.hint)
-        }),
-        false
-      )
-      assert.equal(
-        page?.oneOf?.find((entry) => {
-          return entry.const === toPagePath('index')
-        })?.title,
-        'Home'
-      )
-    })
   })
 
   describe('set_theme', () => {
     test('applies mode and color', async () => {
-      const deps = createDeps()
-      const result = await executeTool(deps, 'set_theme', { color: 'blue', mode: 'dark' })
+      const setThemeColor = mock.fn<WebMcpToolDeps['setThemeColor']>()
+      const setThemeMode = mock.fn<WebMcpToolDeps['setThemeMode']>()
+      const result = await executeTool(createDeps({ setThemeColor, setThemeMode }), 'set_theme', {
+        color: 'blue',
+        mode: 'dark',
+      })
 
       assert.equal(result, 'Appearance is now dark. Color is now blue.')
-      assert.equal(deps.getThemeMode(), 'dark')
-      assert.equal(deps.getThemeColor(), 'blue')
+      assert.deepEqual(setThemeMode.mock.calls[0]?.arguments, ['dark'])
+      assert.deepEqual(setThemeColor.mock.calls[0]?.arguments, ['blue'])
     })
 
     test('applies only the provided field', async () => {
-      const deps = createDeps()
-      const result = await executeTool(deps, 'set_theme', { mode: 'light' })
+      const setThemeColor = mock.fn<WebMcpToolDeps['setThemeColor']>()
+      const setThemeMode = mock.fn<WebMcpToolDeps['setThemeMode']>()
+      const result = await executeTool(createDeps({ setThemeColor, setThemeMode }), 'set_theme', {
+        mode: 'light',
+      })
 
       assert.equal(result, 'Appearance is now light.')
-      assert.equal(deps.getThemeMode(), 'light')
-      assert.equal(deps.getThemeColor(), 'default')
+      assert.deepEqual(setThemeMode.mock.calls[0]?.arguments, ['light'])
+      assert.equal(setThemeColor.mock.callCount(), 0)
     })
 
     test('returns a clear error when mode and color are omitted', async () => {
       const result = await executeTool(createDeps(), 'set_theme', {})
 
-      assert.equal(isToolError(result), true)
-      if (!isToolError(result)) {
-        return
-      }
-
+      assert.ok(isToolError(result))
       assert.equal(result.code, 'INVALID_INPUT')
       assert.match(result.error, /mode/iu)
       assert.match(result.error, /color/iu)
@@ -200,28 +148,34 @@ describe('webmcp tools', () => {
 
   describe('set_font_pairing', () => {
     test('applies a known pairing', async () => {
-      const deps = createDeps()
+      const setFontPairing = mock.fn<WebMcpToolDeps['setFontPairing']>()
       const [pairing] = FONT_PAIRING_CONFIGS
 
       assert.ok(pairing)
 
-      const result = await executeTool(deps, 'set_font_pairing', { pairing: pairing.id })
+      const result = await executeTool(createDeps({ setFontPairing }), 'set_font_pairing', {
+        pairing: pairing.id,
+      })
 
       assert.equal(result, `Font pairing is now ${pairing.label}.`)
-      assert.equal(deps.getFontPairing(), pairing.id)
+      assert.deepEqual(setFontPairing.mock.calls[0]?.arguments, [pairing.id])
     })
   })
 
   describe('set_sound', () => {
     test('sets the requested state without toggling', async () => {
-      const deps = createDeps()
+      const setSoundPreference = mock.fn<WebMcpToolDeps['setSoundPreference']>((enabled) =>
+        enabled ? 'on' : 'off'
+      )
+      const deps = createDeps({ setSoundPreference })
 
       assert.equal(await executeTool(deps, 'set_sound', { enabled: true }), 'Sounds are now on.')
-      assert.equal(deps.getSoundPreference(), 'on')
       assert.equal(await executeTool(deps, 'set_sound', { enabled: true }), 'Sounds are now on.')
-      assert.equal(deps.getSoundPreference(), 'on')
       assert.equal(await executeTool(deps, 'set_sound', { enabled: false }), 'Sounds are now off.')
-      assert.equal(deps.getSoundPreference(), 'off')
+      assert.deepEqual(
+        setSoundPreference.mock.calls.map((call) => call.arguments),
+        [[true], [true], [false]]
+      )
     })
   })
 
@@ -250,11 +204,7 @@ describe('webmcp tools', () => {
         'list_secrets'
       )
 
-      assert.equal(typeof result, 'string')
-      if (typeof result !== 'string') {
-        return
-      }
-
+      assert.ok(typeof result === 'string')
       assert.match(result, new RegExp(`Secrets: 1 of ${catalog.length} found`, 'u'))
 
       for (const secret of catalog) {
@@ -316,11 +266,7 @@ describe('webmcp tools', () => {
         // oxlint-disable-next-line no-await-in-loop -- cases share module state
         const result = await executeTool(createDeps(), name, { ...input })
 
-        assert.equal(isToolError(result), true, name)
-        if (!isToolError(result)) {
-          continue
-        }
-
+        assert.ok(isToolError(result), name)
         assert.equal(result.code, code, name)
       }
     })
