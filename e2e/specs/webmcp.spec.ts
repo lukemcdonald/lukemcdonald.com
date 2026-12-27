@@ -1,8 +1,8 @@
 import { expect, test } from '../fixtures'
 
 test.describe('WebMCP', () => {
-  test('registers tools that open the home page', async ({ homePage }) => {
-    await homePage.page.addInitScript(() => {
+  test('registers tools that open the home page', async ({ resumePage }) => {
+    await resumePage.page.addInitScript(() => {
       const tools: { execute: (input: unknown) => unknown; name: string }[] = []
 
       Object.defineProperty(document, 'modelContext', {
@@ -10,14 +10,14 @@ test.describe('WebMCP', () => {
       })
       Object.assign(window, { webMcpTools: tools })
     })
-    await homePage.goto({ path: '/resume' })
-    await homePage.page.waitForFunction(() => {
+    await resumePage.goto()
+    await resumePage.page.waitForFunction(() => {
       const { webMcpTools } = window as unknown as { webMcpTools: unknown[] }
 
       return webMcpTools.length === 6
     })
 
-    const result = await homePage.page.evaluate(() => {
+    const result = await resumePage.page.evaluate(() => {
       const { webMcpTools } = window as unknown as {
         webMcpTools: { execute: (input: unknown) => unknown; name: string }[]
       }
@@ -26,6 +26,6 @@ test.describe('WebMCP', () => {
     })
 
     expect(result).toBe('Opened Home (/).')
-    await homePage.waitForPath('/')
+    await resumePage.waitForPath('/')
   })
 })
