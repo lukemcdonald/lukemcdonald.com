@@ -24,8 +24,14 @@ const MIME = {
   '.xml': 'application/xml; charset=utf-8',
 }
 
+function isInsideDist(filePath) {
+  const relative = filePath.slice(distDir.length)
+
+  return filePath.startsWith(distDir) && (relative === '' || relative.startsWith(path.sep))
+}
+
 function resolveExistingFile(filePath) {
-  if (!existsSync(filePath) || !statSync(filePath).isFile()) {
+  if (!isInsideDist(filePath) || !existsSync(filePath) || !statSync(filePath).isFile()) {
     return null
   }
 
@@ -41,7 +47,6 @@ function parseRequestPath(requestPath) {
 }
 
 function resolveFilePath(decodedPath) {
-  // Normalizing from the root drops any `..` that would leave dist.
   const candidate = path.resolve(distDir, `.${path.posix.normalize(`/${decodedPath}`)}`)
 
   return (
