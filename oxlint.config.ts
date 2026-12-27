@@ -5,14 +5,7 @@ import playwright from 'ultracite/oxlint/playwright'
 
 export default defineConfig({
   extends: [core, astro, playwright],
-  ignorePatterns: [
-    ...(core.ignorePatterns ?? []),
-    '.agents/**',
-    '.claude/**',
-    '.netlify/**',
-    '.pnpm-store/**',
-    'docs/**',
-  ],
+  ignorePatterns: [...(core.ignorePatterns ?? []), '.agents/**', '.claude/**', 'docs/**'],
   overrides: [
     {
       files: ['**/*.test.ts'],
@@ -45,7 +38,6 @@ export default defineConfig({
     'oxc/no-barrel-file': 'off',
     // Allow fire-and-forget `void promise.then(...)`
     'promise/always-return': ['error', { ignoreLastCallback: true }],
-    'promise/prefer-await-to-then': 'off',
     // Astro components use `interface Props extends ...`
     'typescript/consistent-type-definitions': 'off',
     // Astro components are PascalCase files

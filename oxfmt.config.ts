@@ -3,15 +3,7 @@ import ultracite from 'ultracite/oxfmt'
 
 export default defineConfig({
   ...ultracite,
-  ignorePatterns: [
-    ...ultracite.ignorePatterns,
-    '.agents/**',
-    '.claude/**',
-    '.netlify/**',
-    '.pnpm-store/**',
-    'docs/**',
-    'public/_redirects',
-  ],
+  ignorePatterns: [...ultracite.ignorePatterns, '.agents/**', '.claude/**', 'docs/**'],
   printWidth: 100,
   proseWrap: 'preserve',
   semi: false,

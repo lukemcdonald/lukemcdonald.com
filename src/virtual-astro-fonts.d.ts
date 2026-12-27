@@ -1,9 +1,3 @@
 declare module 'virtual:astro:assets/fonts/internal' {
-  export const componentDataByCssVariable: Map<
-    string,
-    {
-      css: string
-      preloads: { type: string; url: string }[]
-    }
-  >
+  export const componentDataByCssVariable: Map<string, { css: string }>
 }

@@ -11,8 +11,6 @@ import { GLOBAL_CONFIG } from './src/configs/global.js'
 import { og } from './src/og.js'
 import { applySitemapLastmod } from './src/utils/seo/sitemap.js'
 
-const SITEMAP_EXCLUSIONS = new Set([`${GLOBAL_CONFIG.site.origin}/index`])
-
 function resolveSiteUrl() {
   const context = process.env.CONTEXT
   const deployPrimeUrl = process.env.DEPLOY_PRIME_URL
@@ -26,9 +24,6 @@ function resolveSiteUrl() {
 
 export default defineConfig({
   adapter: netlify(),
-  build: {
-    format: 'directory',
-  },
   env: {
     schema: ENV_SCHEMA,
   },
@@ -48,18 +43,8 @@ export default defineConfig({
   integrations: [
     ogKit(og),
     sitemap({
-      filter: (page) => {
-        if (SITEMAP_EXCLUSIONS.has(page)) {
-          return false
-        }
-        if (page.includes('/dev/')) {
-          return false
-        }
-        return true
-      },
-      serialize(item) {
-        return applySitemapLastmod(item)
-      },
+      filter: (page) => !page.includes('/dev/'),
+      serialize: applySitemapLastmod,
     }),
   ],
   prefetch: {

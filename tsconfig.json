@@ -7,7 +7,6 @@
     "playwright.config.ts",
     "src/**/*"
   ],
-  "exclude": ["dist"],
   "compilerOptions": {
     "paths": {
       "@/*": ["./src/*"]

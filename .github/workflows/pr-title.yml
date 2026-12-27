@@ -25,16 +25,3 @@ jobs:
         with:
           disallowScopes: |
             .+
-          requireScope: false
-          types: |
-            build
-            chore
-            ci
-            docs
-            feat
-            fix
-            perf
-            refactor
-            revert
-            style
-            test

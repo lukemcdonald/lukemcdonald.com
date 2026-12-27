@@ -48,7 +48,7 @@ Find elements with `getByTestId` so copy, i18n, and experiment changes do not br
 | `getByRole` / `getByText` / CSS / XPath  | Do not use to find elements                              |
 | `data-testid` in `src/**/*.test.ts`      | Do not use; unit tests stay implementation-focused       |
 
-`playwright.config.ts` sets `testIdAttribute: 'data-testid'`.
+Tests use Playwright's default `testIdAttribute`, `data-testid`.
 
 Naming:
 
