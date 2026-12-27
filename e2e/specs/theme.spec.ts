@@ -1,3 +1,4 @@
+import { STORAGE_KEYS } from '../../src/utils/storage'
 import { expect, test } from '../fixtures'
 
 test.describe('theme', { tag: '@smoke' }, () => {
@@ -29,5 +30,19 @@ test.describe('theme', { tag: '@smoke' }, () => {
     await homePage.main.waitFor({ state: 'visible' })
     await expect.poll(() => homePage.isDarkMode()).toBe(true)
     await expect.poll(() => homePage.storedThemeMode()).toBe('dark')
+  })
+
+  test('an invalid stored mode falls back to the system preference before paint', async ({
+    homePage,
+  }) => {
+    await homePage.page.emulateMedia({ colorScheme: 'dark' })
+    await homePage.page.addInitScript((key) => {
+      localStorage.setItem(key, 'auto')
+    }, STORAGE_KEYS.themeMode)
+    // Bundled scripts correct the mode later, so leave only the inline script to set it.
+    await homePage.page.route('**/_astro/*.js', (route) => route.abort())
+    await homePage.goto()
+
+    expect(await homePage.isDarkMode()).toBe(true)
   })
 })

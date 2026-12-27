@@ -9,6 +9,7 @@ import { toPageSeo } from '@/features/pages/pages.utils'
 import { resumeDataSchema } from '@/features/resume/resume.schema'
 import { pickResumeSection } from '@/features/resume/resume.utils'
 import { toPageHref } from '@/utils/content'
+import { stripHtmlAndTruncate } from '@/utils/text'
 
 import { PAGE_SLUG_MAX } from './mcp.constants'
 import { normalizePageId, toErrorResult, toJsonResult } from './mcp.utils'
@@ -29,6 +30,10 @@ type McpToolDefinition = {
   title: string
 }
 
+function toDescription(page: PageEntry) {
+  return stripHtmlAndTruncate(toPageSeo(page).description)
+}
+
 export const MCP_TOOLS: McpToolDefinition[] = [
   {
     description:
@@ -44,7 +49,7 @@ export const MCP_TOOLS: McpToolDefinition[] = [
         email,
         name,
         profiles: [...profiles],
-        summary: home ? (toPageSeo(home).description ?? '') : '',
+        summary: home ? toDescription(home) : '',
         url,
       })
     },
@@ -88,7 +93,7 @@ export const MCP_TOOLS: McpToolDefinition[] = [
       return toJsonResult(
         pages.map((page) => {
           return {
-            description: toPageSeo(page).description ?? '',
+            description: toDescription(page),
             id: page.id,
             title: page.data.title,
             url: toPageHref(page.id, GLOBAL_CONFIG.site.origin),
@@ -117,7 +122,7 @@ export const MCP_TOOLS: McpToolDefinition[] = [
 
       return toJsonResult({
         body: page.body?.trim() ?? '',
-        description: toPageSeo(page).description ?? '',
+        description: toDescription(page),
         id: page.id,
         title: page.data.title,
         url: toPageHref(page.id, GLOBAL_CONFIG.site.origin),

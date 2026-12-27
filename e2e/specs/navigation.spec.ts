@@ -31,3 +31,35 @@ test.describe('navigation', { tag: '@smoke' }, () => {
     await expect(homePage.header.nav.root).toBeVisible()
   })
 })
+
+test.describe('mobile menu', () => {
+  test.beforeEach(({ isMobile }) => {
+    test.skip(!isMobile, 'The menu is for touch layouts')
+  })
+
+  test('has a close button over the header icon', async ({ homePage }) => {
+    const { nav } = homePage.header
+
+    await homePage.goto()
+
+    const triggerBox = await nav.mobileMenuTrigger.boundingBox()
+
+    await nav.openMobileMenu()
+    await expect(nav.mobileMenuClose).toHaveAccessibleName('Close menu')
+    expect(await nav.mobileMenuClose.boundingBox()).toEqual(triggerBox)
+
+    await nav.mobileMenuClose.click()
+    await expect(nav.mobileAppearance).toBeHidden()
+  })
+
+  test('opens before the page finishes loading', async ({ homePage }) => {
+    await homePage.page.route(/\.(?:avif|jpe?g|png|webp)/u, () => {
+      // Never answered, so the load event does not fire
+    })
+    await homePage.page.goto('/', { waitUntil: 'domcontentloaded' })
+    await homePage.header.nav.openMobileMenu()
+
+    await expect(homePage.header.nav.mobileAppearance).toBeVisible()
+    expect(await homePage.page.evaluate(() => document.readyState)).toBe('interactive')
+  })
+})

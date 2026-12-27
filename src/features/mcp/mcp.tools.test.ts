@@ -26,6 +26,7 @@ const pages = [
       title: 'TREAD Talks',
     },
     id: 'tread-talks',
+    rendered: { html: '<p>Sermons and <a href="/talks">talks</a>.</p><p>Free.</p>' },
   },
 ] as PageEntry[]
 
@@ -112,7 +113,7 @@ describe('list_pages', () => {
         url: `${origin}/`,
       },
       {
-        description: '',
+        description: 'Sermons and talks. Free.',
         id: 'tread-talks',
         title: 'TREAD Talks',
         url: `${origin}/tread-talks`,
@@ -131,7 +132,7 @@ describe('get_page', () => {
   test('returns full page content for a known id', async () => {
     assert.deepEqual(parseToolJson(await callTool('get_page', { slug: 'tread-talks' })), {
       body: 'Talks body.',
-      description: '',
+      description: 'Sermons and talks. Free.',
       id: 'tread-talks',
       title: 'TREAD Talks',
       url: `${GLOBAL_CONFIG.site.origin}/tread-talks`,

@@ -10,7 +10,6 @@ export function formatSoundToggleLabel(isOn: boolean) {
   return {
     label: isOn ? 'Sounds on' : 'Sounds off',
     pressed: isOn ? 'true' : 'false',
-    toggle: isOn ? 'Disable interaction sounds' : 'Enable interaction sounds',
   }
 }
 
@@ -24,7 +23,6 @@ export function syncSound(root: Element, highlighted = false) {
   const preference = getSoundPreference()
   const copy = formatSoundToggleLabel(preference === 'on')
 
-  soundToggle.setAttribute('aria-label', copy.toggle)
   soundToggle.setAttribute('aria-pressed', copy.pressed)
   soundToggle.title = copy.label
   soundToggle.querySelector('[data-sound-label]')?.replaceChildren(copy.label)

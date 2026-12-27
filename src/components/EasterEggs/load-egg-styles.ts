@@ -1,10 +1,10 @@
-const eggStyleUrls =
-  typeof import.meta.glob === 'function'
-    ? import.meta.glob<string>('./eggs/*.css', {
-        import: 'default',
-        query: '?url',
-      })
-    : {}
+/** Vite rewrites `import.meta.glob` calls, so only `import.meta.env` can tell it apart from tsx. */
+const eggStyleUrls = import.meta.env
+  ? import.meta.glob<string>('./eggs/*.css', {
+      import: 'default',
+      query: '?url',
+    })
+  : {}
 
 export async function loadEggStyles(id: string) {
   const load = eggStyleUrls[`./eggs/${id}.css`]

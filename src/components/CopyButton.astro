@@ -36,14 +36,31 @@ const statusTestId = testId ? `${testId}-status` : undefined
   </IconButton>
   <span
     aria-live="polite"
-    class="hidden pr-1 font-sans text-xs font-medium"
+    class="pr-1 font-sans text-xs font-medium empty:sr-only"
     data-copy-status
     data-testid={statusTestId}
   ></span>
 </span>
 
 <script>
+  const RESET_MS = 2000
+  const resetTimers = new WeakMap<Element, number>()
   let registered = false
+
+  async function copyText(text: string) {
+    try {
+      await navigator.clipboard.writeText(text)
+      return true
+    } catch {
+      return false
+    }
+  }
+
+  function setCopyState(button: Element, { copied = false, message = '' } = {}) {
+    button.querySelector('[data-copy-done]')?.classList.toggle('hidden', !copied)
+    button.querySelector('[data-copy-idle]')?.classList.toggle('hidden', copied)
+    button.parentElement?.querySelector('[data-copy-status]')?.replaceChildren(message)
+  }
 
   document.addEventListener('astro:page-load', () => {
     if (registered) {
@@ -62,26 +79,13 @@ const statusTestId = testId ? `${testId}-status` : undefined
         return
       }
 
-      const done = button.querySelector('[data-copy-done]')
-      const idle = button.querySelector('[data-copy-idle]')
-      const status = button.parentElement?.querySelector('[data-copy-status]')
-
-      void navigator.clipboard.writeText(button.dataset.copy).then(() => {
-        done?.classList.remove('hidden')
-        idle?.classList.add('hidden')
-        if (status) {
-          status.classList.remove('hidden')
-          status.textContent = 'Copied'
-        }
-
-        window.setTimeout(() => {
-          done?.classList.add('hidden')
-          idle?.classList.remove('hidden')
-          if (status) {
-            status.classList.add('hidden')
-            status.textContent = ''
-          }
-        }, 2000)
+      void copyText(button.dataset.copy).then((copied) => {
+        setCopyState(button, { copied, message: copied ? 'Copied' : 'Copy failed' })
+        window.clearTimeout(resetTimers.get(button))
+        resetTimers.set(
+          button,
+          window.setTimeout(() => setCopyState(button), RESET_MS)
+        )
       })
     })
   })

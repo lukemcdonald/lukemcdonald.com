@@ -4,6 +4,7 @@ import { FALLBACK_VERSE, VERSE_ENDPOINT } from '@/features/verse/verse.constants
 import { isVerse } from '@/features/verse/verse.utils'
 
 const LAMP_ATTR = 'data-lamp'
+const LAMP_ID = 'lamp'
 const POS_VAR = '--lamp-pos'
 const SEQUENCE = ['KeyS', 'KeyE', 'KeyL', 'KeyA', 'KeyH'] as const
 const TEMPLATE_ATTR = 'data-lamp-template'
@@ -11,7 +12,7 @@ const TEMPLATE_ATTR = 'data-lamp-template'
 export const lampEgg = {
   dismissOnEscape: true,
   hint: 'A verse waits in the dark.',
-  id: 'lamp',
+  id: LAMP_ID,
   onActivate: mountLamp,
   onDismiss: unmountLamp,
   sequence: SEQUENCE,
@@ -79,6 +80,10 @@ async function mountLamp() {
   const { loadEggStyles } = await import('../load-egg-styles')
 
   await loadEggStyles('aurora')
+
+  if (document.documentElement.dataset.easterEgg !== LAMP_ID) {
+    return
+  }
 
   const root = mountVerse()
 

@@ -85,7 +85,7 @@ const secondaryColors = {
 </ProseLayout>
 
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener('astro:page-load', () => {
     const activeClasses = ['bg-primary-900/10', 'dark:bg-white/15']
     const buttons = document.querySelectorAll<HTMLElement>('.theme-button')
 

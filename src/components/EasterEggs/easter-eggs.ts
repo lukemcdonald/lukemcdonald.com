@@ -98,7 +98,7 @@ export function applyEasterEggCode(code: string) {
 }
 
 export function getActiveEasterEggId() {
-  return getCurrentEggId()
+  return activeEgg?.id
 }
 
 export function getEasterEggs() {
@@ -127,7 +127,7 @@ export async function findEasterEgg(id: string) {
     throw new Error(`Unknown easter egg: ${id}`)
   }
 
-  const alreadyActive = getCurrentEggId() === egg.id
+  const alreadyActive = activeEgg?.id === egg.id
 
   if (!alreadyActive) {
     await toggleEgg(egg)
@@ -206,10 +206,6 @@ function getCompletedEggs(code: string): Egg[] {
   }
 
   return completed
-}
-
-function getCurrentEggId() {
-  return getStoredEggId() ?? activeEgg?.id
 }
 
 function getEggById(id: string) {
@@ -496,7 +492,7 @@ async function toggleEgg(egg: Egg | undefined) {
 
   markFound(egg.id)
 
-  if (getCurrentEggId() === egg.id) {
+  if (activeEgg?.id === egg.id) {
     hideEgg()
     return
   }

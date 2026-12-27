@@ -34,6 +34,21 @@ test.describe('resume MCP widget', { tag: '@smoke' }, () => {
     await expect(resumePage.copyStatus).toBeVisible()
   })
 
+  test('says so when the copy fails', async ({ resumePage }) => {
+    const errors: Error[] = []
+
+    resumePage.page.on('pageerror', (error) => errors.push(error))
+    await resumePage.goto()
+    await resumePage.expandIfCollapsed()
+    await resumePage.page.evaluate(() => {
+      navigator.clipboard.writeText = () => Promise.reject(new Error('denied'))
+    })
+    await resumePage.copyButton.click()
+
+    await expect(resumePage.copyStatus).toHaveText('Copy failed')
+    expect(errors).toEqual([])
+  })
+
   test('is hidden in print media', async ({ resumePage }) => {
     await resumePage.goto()
     await expect(resumePage.widget).toBeVisible()

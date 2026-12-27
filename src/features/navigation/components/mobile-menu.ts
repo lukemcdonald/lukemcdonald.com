@@ -1,4 +1,5 @@
-import { bindSettings } from '@/components/Settings/settings'
+import { bindSettings, syncSettings } from '@/components/Settings/settings'
+import { bindDialogBackdropClose } from '@/utils/dialog'
 
 const binders = new WeakMap<Element, AbortController>()
 
@@ -14,12 +15,21 @@ function closeOpenMenus() {
   }
 }
 
+/** The page's own trigger is inert while the dialog is open, so cover it with the close button. */
+function placeCloseButton(closeButton: HTMLElement, trigger: HTMLElement) {
+  const { left, top } = trigger.getBoundingClientRect()
+
+  closeButton.style.left = `${left}px`
+  closeButton.style.top = `${top}px`
+}
+
 function bindMenu(root: Element) {
+  const closeButton = root.querySelector<HTMLButtonElement>('[data-mobile-menu-close]')
   const dialog = root.querySelector<HTMLDialogElement>('[data-mobile-menu-dialog]')
   const header = root.closest('header')
   const trigger = root.querySelector<HTMLButtonElement>('[data-mobile-menu-trigger]')
 
-  if (!dialog || !trigger) {
+  if (!closeButton || !dialog || !trigger) {
     return
   }
 
@@ -49,6 +59,8 @@ function bindMenu(root: Element) {
         return
       }
 
+      syncSettings(root)
+      placeCloseButton(closeButton, trigger)
       dialog.showModal()
       dialog.focus({ preventScroll: true })
       syncChrome(true)
@@ -64,15 +76,8 @@ function bindMenu(root: Element) {
     { signal }
   )
 
-  dialog.addEventListener(
-    'click',
-    (event) => {
-      if (event.target === dialog) {
-        closeDialog()
-      }
-    },
-    { signal }
-  )
+  bindDialogBackdropClose(dialog, closeDialog, signal)
+  closeButton.addEventListener('click', closeDialog, { signal })
 
   for (const link of dialog.querySelectorAll<HTMLAnchorElement>('[data-mobile-menu-link]')) {
     link.addEventListener(
@@ -100,3 +105,4 @@ function bindMobileMenus() {
 
 document.addEventListener('astro:before-preparation', closeOpenMenus)
 document.addEventListener('astro:page-load', bindMobileMenus)
+bindMobileMenus()

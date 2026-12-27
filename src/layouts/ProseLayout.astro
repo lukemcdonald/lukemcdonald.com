@@ -3,7 +3,8 @@ import Prose from '@/components/Prose.astro'
 
 import Layout from './Layout.astro'
 
-const { description, proseClass, title } = Astro.props
+// Markdown pages pass their metadata as `frontmatter`.
+const { description, proseClass, title } = { ...Astro.props, ...Astro.props.frontmatter }
 ---
 
 <Layout

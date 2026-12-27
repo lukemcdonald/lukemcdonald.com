@@ -80,6 +80,10 @@ describe('handleMcpRequest', () => {
     assert.equal(response.status, 204)
     assert.equal(response.headers.get('Access-Control-Allow-Origin'), '*')
     assert.equal(response.headers.get('Access-Control-Allow-Methods'), 'OPTIONS, POST')
+    assert.match(
+      response.headers.get('Access-Control-Allow-Headers') ?? '',
+      /Mcp-Method, Mcp-Name/u
+    )
   })
 
   test('returns 405 with Allow on GET', async () => {
