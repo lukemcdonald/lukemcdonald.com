@@ -20,8 +20,6 @@ export const lampEgg = {
   soundOn: 'success',
 } as const
 
-let listening = false
-
 export function applyLampVerse(root: HTMLElement, verse: Verse) {
   const holder = root.querySelector('[data-lamp-verse]')
   const reference = holder?.querySelector('cite')
@@ -62,20 +60,6 @@ export async function loadLampVerse(fetchFn: typeof fetch = globalThis.fetch): P
   }
 }
 
-function bindPointer() {
-  if (listening) {
-    return
-  }
-
-  listening = true
-  document.addEventListener('pointerdown', onPointer)
-  document.addEventListener('pointermove', onPointer)
-}
-
-function lampRoot() {
-  return document.querySelector<HTMLElement>(`[${LAMP_ATTR}]`)
-}
-
 async function mountLamp() {
   const { loadEggStyles } = await import('../load-egg-styles')
 
@@ -93,7 +77,8 @@ async function mountLamp() {
     })
   }
 
-  bindPointer()
+  document.addEventListener('pointerdown', onPointer)
+  document.addEventListener('pointermove', onPointer)
 }
 
 function mountVerse() {
@@ -114,21 +99,14 @@ function mountVerse() {
 }
 
 function onPointer(event: PointerEvent) {
-  lampRoot()?.style.setProperty(POS_VAR, formatLampPosition(event.clientX, event.clientY))
-}
-
-function unbindPointer() {
-  if (!listening) {
-    return
-  }
-
-  listening = false
-  document.removeEventListener('pointerdown', onPointer)
-  document.removeEventListener('pointermove', onPointer)
+  document
+    .querySelector<HTMLElement>(`[${LAMP_ATTR}]`)
+    ?.style.setProperty(POS_VAR, formatLampPosition(event.clientX, event.clientY))
 }
 
 function unmountLamp() {
-  unbindPointer()
+  document.removeEventListener('pointerdown', onPointer)
+  document.removeEventListener('pointermove', onPointer)
   for (const node of document.querySelectorAll(`[${LAMP_ATTR}]`)) {
     node.remove()
   }

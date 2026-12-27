@@ -1,5 +1,5 @@
-import { getSoundPreference } from '@/components/Settings/Sound/utils'
-import { SOUND_CONFIG } from '@/configs/sound'
+import { isSoundEnabled } from '@/components/Settings/Sound/utils'
+import { isReducedMotionPreferred } from '@/utils/reduced-motion'
 
 const CREST_MARKUP =
   '<svg aria-hidden="true" viewBox="0 0 20 24"><polygon points="10,0 18,8 2,8"/><polygon points="10,7 18,15 2,15"/><polygon points="10,14 18,22 2,22"/></svg>'
@@ -25,34 +25,8 @@ export const hyruleEgg = {
 } as const
 
 let audioCtx: AudioContext | undefined
-let hinted = false
-let listening = false
-
-function audioContext() {
-  audioCtx ??= new AudioContext()
-
-  return audioCtx
-}
-
-function bindSlash() {
-  if (listening) {
-    return
-  }
-
-  listening = true
-  document.addEventListener('pointerdown', onPointerDown)
-}
-
-function canPlaySound() {
-  return SOUND_CONFIG.enableSounds && getSoundPreference() === 'on'
-}
 
 function logHint() {
-  if (hinted) {
-    return
-  }
-
-  hinted = true
   // eslint-disable-next-line no-console -- intentional easter-egg hint
   console.info(`%c${hyruleEgg.hint}`, 'color:#3f6b46')
 }
@@ -72,7 +46,7 @@ function mountHud() {
 
 function mountHyrule(silent = false) {
   mountHud()
-  bindSlash()
+  document.addEventListener('pointerdown', onPointerDown)
 
   if (!silent) {
     playJingle()
@@ -96,11 +70,13 @@ function playJingle() {
 }
 
 function playTone(frequency: number, duration: number) {
-  if (!canPlaySound()) {
+  if (!isSoundEnabled()) {
     return
   }
 
-  const ctx = audioContext()
+  audioCtx ??= new AudioContext()
+
+  const ctx = audioCtx
   const gain = ctx.createGain()
   const now = ctx.currentTime
   const oscillator = ctx.createOscillator()
@@ -117,10 +93,6 @@ function playTone(frequency: number, duration: number) {
   oscillator.stop(now + duration)
 }
 
-function isReducedMotionPreferred() {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
-}
-
 function slashAt(x: number, y: number) {
   const slash = document.createElement('span')
 
@@ -132,17 +104,8 @@ function slashAt(x: number, y: number) {
   document.body.append(slash)
 }
 
-function unbindSlash() {
-  if (!listening) {
-    return
-  }
-
-  listening = false
-  document.removeEventListener('pointerdown', onPointerDown)
-}
-
 function unmountHyrule() {
-  unbindSlash()
+  document.removeEventListener('pointerdown', onPointerDown)
   for (const node of document.querySelectorAll('[data-hyrule-hud], [data-hyrule-slash]')) {
     node.remove()
   }

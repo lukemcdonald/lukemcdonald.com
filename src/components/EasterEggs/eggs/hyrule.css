@@ -8,7 +8,6 @@
 }
 
 html[data-easter-egg='hyrule'] {
-  --default-font-family: 'Press Start 2P', ui-sans-serif, system-ui, sans-serif;
   --font-heading: 'Press Start 2P', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Press Start 2P', ui-sans-serif, system-ui, sans-serif;
   --hyrule-heart: oklch(62% 0.19 25);
@@ -110,13 +109,6 @@ html[data-easter-egg='hyrule'] [data-hyrule-slash] {
     opacity: 0;
     rotate: 55deg;
     scale: 1.2 0.3;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html[data-easter-egg='hyrule'] [data-hyrule-slash] {
-    animation: none;
-    display: none;
   }
 }
 

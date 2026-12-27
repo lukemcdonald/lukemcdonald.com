@@ -6,7 +6,7 @@ import { navigate } from 'astro:transitions/client'
 import {
   EASTER_EGG_SECRETS_EVENT,
   getActiveEasterEggId,
-  getEasterEggs,
+  getEasterEggCatalog,
   getFoundEasterEggIds,
   toggleEasterEgg,
 } from '@/components/EasterEggs/easter-eggs'
@@ -46,7 +46,7 @@ type CloseOptions = {
 
 type Palette = {
   dialog: HTMLDialogElement
-  eggs: ReturnType<typeof getEasterEggs>
+  eggs: ReturnType<typeof getEasterEggCatalog>
   empty: HTMLElement | null
   footerKbd: HTMLElement | null
   footerLabel: HTMLElement | null
@@ -665,7 +665,7 @@ function queryPalette(root: Element): Palette | undefined {
 
   return {
     dialog,
-    eggs: getEasterEggs(),
+    eggs: getEasterEggCatalog(),
     empty: root.querySelector('[data-palette-empty]'),
     footerKbd: root.querySelector('[data-palette-secrets-footer-kbd]'),
     footerLabel: root.querySelector('[data-palette-secrets-footer-label]'),
