@@ -33,7 +33,6 @@ export default defineConfig({
   forbidOnly: isCI,
   fullyParallel: true,
   globalTimeout: 60 * 60 * 1000,
-  outputDir: 'test-results',
   projects:
     e2eBrowsers === 'full'
       ? [chromiumProject, firefoxProject, webkitProject, mobileProject]
@@ -47,11 +46,9 @@ export default defineConfig({
     : [['html', { open: 'on-failure' }]],
   retries: isCI ? 1 : 0,
   testDir: './e2e',
-  testMatch: '**/*.spec.ts',
   use: {
     baseURL,
     screenshot: 'only-on-failure',
-    testIdAttribute: 'data-testid',
     trace: 'on-first-retry',
   },
   webServer: process.env.PLAYWRIGHT_BASE_URL

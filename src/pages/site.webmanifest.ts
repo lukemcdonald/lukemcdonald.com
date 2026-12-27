@@ -5,8 +5,6 @@ import { getEntry } from 'astro:content'
 import { GLOBAL_CONFIG } from '@/configs/global'
 import { toPageSeo } from '@/features/pages/pages.utils'
 
-export const prerender = true
-
 export const GET: APIRoute = async () => {
   const page = await getEntry('pages', 'index')
 

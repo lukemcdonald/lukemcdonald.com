@@ -3,7 +3,6 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "astro": "astro",
     "audit:code": "fallow audit && fallow health --score --hotspots --summary",
     "build": "astro build",
     "check": "astro check",
@@ -13,9 +12,7 @@
     "dev:netlify": "netlify dev",
     "fix": "ultracite fix",
     "format:check": "oxfmt --check",
-    "format:fix": "oxfmt",
     "lint": "oxlint",
-    "lint:fix": "oxlint --fix",
     "preinstall": "npx only-allow pnpm",
     "prepare": "skills-npm --agents cursor,claude-code --yes",
     "preview": "netlify deploy --build --message \"preview $(git rev-parse --short HEAD)\"",

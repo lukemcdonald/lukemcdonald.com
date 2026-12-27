@@ -47,14 +47,7 @@ function parseRequestPath(requestPath) {
 }
 
 function resolveFilePath(decodedPath) {
-  const relative = path.posix
-    .normalize(decodedPath)
-    .replaceAll(/^(?:\.\.(?:\/|$))+/gu, '')
-    .replace(/^\//u, '')
-  const segments = relative.split('/').filter((segment) => {
-    return segment !== '' && segment !== '.' && segment !== '..'
-  })
-  const candidate = path.resolve(distDir, ...segments)
+  const candidate = path.resolve(distDir, `.${path.posix.normalize(`/${decodedPath}`)}`)
 
   return (
     resolveExistingFile(candidate) ??

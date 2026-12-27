@@ -27,6 +27,7 @@ jobs:
       - run: pnpm build
 
   audit:
+    if: github.event_name == 'pull_request'
     name: Code health
     runs-on: ubuntu-latest
     steps:
@@ -40,10 +41,7 @@ jobs:
           node-version-file: .nvmrc
       - run: pnpm install --frozen-lockfile
       - name: Audit new issues vs PR base
-        if: github.event_name == 'pull_request'
-        run: |
-          git fetch --no-tags origin "${{ github.base_ref }}"
-          pnpm exec fallow audit --base "origin/${{ github.base_ref }}"
+        run: pnpm exec fallow audit --base "origin/${{ github.base_ref }}"
 
   e2e:
     name: E2E
