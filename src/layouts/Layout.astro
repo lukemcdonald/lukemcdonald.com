@@ -1,5 +1,5 @@
 ---
-import type { SeoMeta } from '@/utils/seo'
+import type { SeoMeta } from '@/utils/seo/types'
 
 import '@/assets/styles/global.css'
 import EasterEggs from '@/components/EasterEggs/EasterEggs.astro'
@@ -7,7 +7,7 @@ import { GLOBAL_CONFIG } from '@/configs/global'
 import { loadWebMcpPages } from '@/features/webmcp/webmcp.server'
 import Head from '@/layouts/Head.astro'
 
-export interface Props extends SeoMeta {
+export interface Props extends Omit<SeoMeta, 'canonicalUrl'> {
   bodyClass?: string
 }
 

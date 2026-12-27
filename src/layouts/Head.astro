@@ -1,5 +1,5 @@
 ---
-import type { SeoMeta } from '@/utils/seo'
+import type { SeoMeta } from '@/utils/seo/types'
 
 import OgMeta from 'astro-og-kit/OgMeta.astro'
 import { getEntry } from 'astro:content'
@@ -21,7 +21,7 @@ import { CLOUDFLARE_WEB_ANALYTICS } from '@/configs/analytics'
 import { GLOBAL_CONFIG } from '@/configs/global'
 import { toPageSeo } from '@/features/pages/pages.utils'
 import { loadResumeData } from '@/features/resume/resume.server'
-import { buildGraphJsonLd } from '@/utils/seo'
+import { buildGraphJsonLd } from '@/utils/seo/schema'
 import { STORAGE_KEYS } from '@/utils/storage'
 import { stripHtmlAndTruncate } from '@/utils/text'
 
@@ -34,7 +34,6 @@ const { generator, meta } = Astro.props
 const {
   author,
   canonicalUrl,
-  contentType,
   description: inDescription,
   heading,
   modDate,
@@ -46,7 +45,6 @@ const {
 const isDevRoute = Astro.url.pathname.startsWith('/dev/')
 const googlebot = isDevRoute ? 'noindex' : 'index, follow'
 const robots = isDevRoute ? 'noindex' : 'index, follow, max-image-preview:large'
-const ogType = contentType === 'article' || contentType === 'blog' ? 'article' : 'website'
 
 const siteNameLower = GLOBAL_CONFIG.name.trim().toLowerCase()
 const baseTitle = (inTitle ?? GLOBAL_CONFIG.name).trim()
@@ -265,7 +263,6 @@ const themeModes = THEME_MODES
     photo={photo}
     siteName={GLOBAL_CONFIG.name}
     title={inTitle}
-    type={ogType}
     url={canonicalUrl}
   />
 

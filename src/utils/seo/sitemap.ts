@@ -35,38 +35,26 @@ export function getFrontmatterLastmod(source: string) {
   return block.match(/^date:\s*['"]?(?<date>\d{4}-\d{2}-\d{2})['"]?/mu)?.groups?.date
 }
 
-export function getSitemapLastmod(pathname: string) {
-  const dates = resolveSitemapSourcePaths(pathname).flatMap((filePath) => {
-    if (!existsSync(filePath)) {
-      return []
-    }
+function getSitemapLastmod(pathname: string) {
+  const filePath = resolveSitemapSourcePath(pathname)
 
-    const lastmod = getFrontmatterLastmod(readFileSync(filePath, 'utf-8'))
-
-    return lastmod ? [lastmod] : []
-  })
-
-  if (dates.length === 0) {
+  if (!existsSync(filePath)) {
     return
   }
 
-  return dates.toSorted()[dates.length - 1]
+  return getFrontmatterLastmod(readFileSync(filePath, 'utf-8'))
 }
 
-export function resolveSitemapSourcePaths(pathname: string) {
+export function resolveSitemapSourcePath(pathname: string) {
   if (pathname === '/resume') {
-    return [RESUME_BASICS]
+    return RESUME_BASICS
   }
 
   if (pathname === '/') {
-    return [path.join(PAGES_DIR, 'index.md')]
+    return path.join(PAGES_DIR, 'index.md')
   }
 
-  if (!pathname.startsWith('/')) {
-    return []
-  }
-
-  return [path.join(PAGES_DIR, `${pathname.slice(1)}.md`)]
+  return path.join(PAGES_DIR, `${pathname}.md`)
 }
 
 export function toSitemapPathname(url: string) {
