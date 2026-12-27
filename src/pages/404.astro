@@ -1,21 +1,19 @@
 ---
+import notFoundImage from '@/assets/images/not-found.jpg'
 import Entry from '@/components/Entry/Entry.astro'
 import Verse from '@/features/verse/components/Verse.astro'
 import VerseSkeleton from '@/features/verse/components/VerseSkeleton.astro'
 import Layout from '@/layouts/Layout.astro'
 import Main from '@/layouts/Main.astro'
-import { createErrorData } from '@/utils/error'
-
-const { image, imageAlt, subtitle, title } = createErrorData(404)
 ---
 
-<Layout title={subtitle ?? title}>
+<Layout title="Not Found">
   <Main>
     <Entry
-      image={image}
-      imageAlt={imageAlt}
-      subtitle={subtitle}
-      title={title}
+      image={notFoundImage}
+      imageAlt="Little Carly coding."
+      subtitle="Not Found"
+      title="404"
     >
       <pre class="text-base leading-7 whitespace-normal">
         <span class="rounded-xs bg-primary-500 px-1 py-px font-sans text-sm font-medium text-primary-900 uppercase">

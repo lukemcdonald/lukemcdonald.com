@@ -1,14 +1,5 @@
-function stripDataExtension(id: string): string {
-  return id.replace(/\.(?:ya?ml)$/iu, '')
-}
-
-export function parseContentId(id: string): {
-  isTopLevel: boolean
-  itemId: string
-  section: string
-} {
-  const base = stripDataExtension(id)
-  const parts = base.split('/')
+export function parseContentId(id: string) {
+  const parts = id.split('/')
   const section = parts[0] || ''
   const itemId = parts.slice(1).join('/')
 

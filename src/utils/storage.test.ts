@@ -1,50 +1,14 @@
 import assert from 'node:assert/strict'
 import { afterEach, describe, test } from 'node:test'
 
+import { installStorage } from './storage.stub.ts'
 import { getStorageItem, getStorageKeys, removeStorageItem, setStorageItem } from './storage.ts'
 
-function installStorage() {
-  const store = new Map<string, string>()
-
-  Object.defineProperty(globalThis, 'localStorage', {
-    configurable: true,
-    value: {
-      getItem(key: string) {
-        return store.get(key) ?? null
-      },
-      key(index: number) {
-        return [...store.keys()][index] ?? null
-      },
-      get length() {
-        return store.size
-      },
-      removeItem(key: string) {
-        store.delete(key)
-      },
-      setItem(key: string, value: string) {
-        store.set(key, value)
-      },
-    },
-  })
-
-  return store
-}
-
 function installBlockedStorage() {
-  const blocked = () => {
-    throw new Error('blocked')
-  }
-
   Object.defineProperty(globalThis, 'localStorage', {
     configurable: true,
-    value: {
-      getItem: blocked,
-      key: blocked,
-      get length() {
-        return blocked()
-      },
-      removeItem: blocked,
-      setItem: blocked,
+    get() {
+      throw new Error('blocked')
     },
   })
 }
@@ -55,8 +19,7 @@ describe('getStorageItem', () => {
   })
 
   test('returns the stored value', () => {
-    const store = installStorage()
-    store.set('color', 'dark')
+    installStorage({ color: 'dark' })
 
     assert.equal(getStorageItem('color'), 'dark')
   })
@@ -74,9 +37,7 @@ describe('getStorageKeys', () => {
   })
 
   test('returns stored keys', () => {
-    const store = installStorage()
-    store.set('a', 'live')
-    store.set('b', 'dark')
+    installStorage({ a: 'live', b: 'dark' })
 
     assert.deepEqual(getStorageKeys().toSorted(), ['a', 'b'])
   })
@@ -94,12 +55,11 @@ describe('removeStorageItem', () => {
   })
 
   test('removes the stored value', () => {
-    const store = installStorage()
-    store.set('font', 'live')
+    const storage = installStorage({ font: 'live' })
 
     removeStorageItem('font')
 
-    assert.equal(store.has('font'), false)
+    assert.deepEqual(Object.keys(storage), [])
   })
 
   test('does not throw when storage is blocked', () => {
@@ -115,11 +75,11 @@ describe('setStorageItem', () => {
   })
 
   test('writes the value', () => {
-    const store = installStorage()
+    const storage = installStorage()
 
     setStorageItem('glass', 'solid')
 
-    assert.equal(store.get('glass'), 'solid')
+    assert.equal(storage.glass, 'solid')
   })
 
   test('does not throw when storage is blocked', () => {

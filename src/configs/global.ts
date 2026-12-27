@@ -18,10 +18,8 @@ type Author = z.infer<typeof authorSchema>
 const SITE_NAME = 'Luke McDonald'
 const DOMAIN = 'lukemcdonald.com'
 
-// Site URL configuration to match Astro.site structure
 const SITE_URLS = {
   hostname: DOMAIN,
-  href: `https://${DOMAIN}/`,
   origin: `https://${DOMAIN}`,
 } as const
 
@@ -46,5 +44,4 @@ export const GLOBAL_CONFIG = {
   name: SITE_NAME,
   site: SITE_URLS,
   themeColor: '#122023',
-  timezone: 'America/Chicago',
 } as const

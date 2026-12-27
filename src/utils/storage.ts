@@ -20,17 +20,7 @@ export function getStorageItem(key: string): string | null {
 
 export function getStorageKeys(): string[] {
   try {
-    const keys: string[] = []
-
-    for (let index = 0; index < localStorage.length; index += 1) {
-      const key = localStorage.key(index)
-
-      if (key) {
-        keys.push(key)
-      }
-    }
-
-    return keys
+    return Object.keys(localStorage)
   } catch {
     return []
   }

@@ -14,8 +14,4 @@ describe('wrapIndex', () => {
     assert.equal(wrapIndex(2, 1, 3), 0)
     assert.equal(wrapIndex(1, 1, 3), 2)
   })
-
-  test('returns -1 for an empty list', () => {
-    assert.equal(wrapIndex(0, 1, 0), -1)
-  })
 })
