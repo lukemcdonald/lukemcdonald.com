@@ -213,12 +213,6 @@
   font-size: clamp(1.5rem, 3.2vw, 2.25rem);
   inset: 0;
   line-height: 1.6;
-  -webkit-mask-image: radial-gradient(
-    circle 28rem at var(--lamp-pos),
-    #000 0%,
-    #000 48%,
-    transparent 82%
-  );
   mask-image: radial-gradient(circle 28rem at var(--lamp-pos), #000 0%, #000 48%, transparent 82%);
   padding: 1.5rem;
   place-content: center;
@@ -327,14 +321,12 @@
   }
 
   [data-lamp-verse] {
-    -webkit-mask-image: none;
     mask-image: none;
   }
 }
 
 @media print {
-  [data-lamp],
-  :root[data-easter-egg='lamp']::before {
+  [data-lamp] {
     display: none;
   }
 }

@@ -6,7 +6,6 @@ import { installStorage } from '@/utils/storage.stub'
 
 import {
   applyEasterEggCode,
-  EASTER_EGG_IDS,
   EASTER_EGG_SECRETS_EVENT,
   getActiveEasterEggId,
   getEasterEggCatalog,
@@ -51,29 +50,6 @@ function installBrowserStubs() {
         handlers.add(listener)
         listeners.set(type, handlers)
       },
-      body: {
-        append() {
-          // No-op
-        },
-      },
-      createElement() {
-        return {
-          addEventListener(type: string, listener: () => void) {
-            if (type === 'error' || type === 'load') {
-              queueMicrotask(listener)
-            }
-          },
-          dataset: {},
-          setAttribute() {
-            // No-op
-          },
-          style: {
-            setProperty() {
-              // No-op
-            },
-          },
-        }
-      },
       dispatchEvent(event: Event) {
         for (const listener of listeners.get(event.type) ?? []) {
           listener(event)
@@ -83,20 +59,11 @@ function installBrowserStubs() {
       },
       documentElement: {
         attributes: new Map<string, string>(),
-        dataset: {},
-        getAttribute(name: string) {
-          return this.attributes.get(name) ?? null
-        },
         removeAttribute(name: string) {
           this.attributes.delete(name)
         },
         setAttribute(name: string, value: string) {
           this.attributes.set(name, value)
-        },
-      },
-      head: {
-        append() {
-          // No-op
         },
       },
       querySelector() {
@@ -111,24 +78,12 @@ function installBrowserStubs() {
     },
   })
   installStorage()
-  Object.defineProperty(globalThis, 'window', {
-    configurable: true,
-    value: Object.assign(globalThis, {
-      matchMedia() {
-        return { matches: false }
-      },
-    }),
-  })
 }
 
 describe('getEasterEggCatalog', () => {
   test('returns names and hints without codes', () => {
     const catalog = getEasterEggCatalog()
 
-    assert.deepEqual(
-      catalog.map((secret) => secret.id),
-      [...EASTER_EGG_IDS]
-    )
     assert.equal(
       catalog.every((secret) => !('sequence' in secret)),
       true

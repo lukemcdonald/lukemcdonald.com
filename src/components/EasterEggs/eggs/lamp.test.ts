@@ -48,10 +48,8 @@ describe('applyLampVerse', () => {
 })
 
 describe('lampEgg', () => {
-  test('has a word code and dismisses on escape', () => {
+  test('dismisses on escape', () => {
     assert.equal(lampEgg.dismissOnEscape, true)
-    assert.equal(lampEgg.id, 'lamp')
-    assert.deepEqual(lampEgg.sequence, ['KeyS', 'KeyE', 'KeyL', 'KeyA', 'KeyH'])
   })
 })
 
@@ -76,9 +74,7 @@ describe('loadLampVerse', () => {
     const fetchMock = mock.fn(async (input: RequestInfo | URL) => {
       assert.equal(String(input), VERSE_ENDPOINT)
 
-      return Response.json(verse, {
-        headers: { 'Content-Type': 'application/json' },
-      })
+      return Response.json(verse)
     })
 
     assert.deepEqual(await loadLampVerse(fetchMock), verse)

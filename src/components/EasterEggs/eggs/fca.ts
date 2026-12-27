@@ -1,10 +1,10 @@
 import { bindDialogBackdropClose } from '@/utils/dialog'
+import { isReducedMotionPreferred } from '@/utils/reduced-motion'
 
 const DIALOG_ATTR = 'data-fca-dialog'
 const EMBED_ATTR = 'data-fca-embed'
 const EMBED_ORIGIN = 'https://www.youtube-nocookie.com/embed'
 const EMBED_TITLE = 'FCA All Abilities camp at Camp Courageous'
-const FCA_ID = 'fca'
 const IFRAME_TEST_ID = 'fca-egg-iframe'
 const SEQUENCE = ['KeyF', 'KeyC', 'KeyA'] as const
 const VIDEO_ID = 'wM0if-w6PEs'
@@ -18,7 +18,7 @@ export function buildFcaEmbedSrc(reducedMotion = false) {
 export const fcaEgg = {
   dismissOnEscape: true,
   hint: 'Camp still keeps a seat for every athlete.',
-  id: FCA_ID,
+  id: 'fca',
   name: 'FCA All Abilities',
   onActivate: (...args: [boolean?, (() => void)?]) => {
     mountFca(args[1])
@@ -75,10 +75,6 @@ function injectIframe() {
     { once: true }
   )
   host.append(iframe)
-}
-
-function isReducedMotionPreferred() {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
 function mountFca(dismiss?: () => void) {

@@ -89,7 +89,7 @@ function loadCuelume() {
   return cuelumePromise
 }
 
-function isSoundEnabled() {
+export function isSoundEnabled() {
   return SOUND_CONFIG.enableSounds && getSoundPreference() === 'on'
 }
 

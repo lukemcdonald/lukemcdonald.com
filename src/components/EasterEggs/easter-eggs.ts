@@ -53,24 +53,16 @@ const KONAMI_SEQUENCE = [
   'KeyA',
 ] as const
 const SECRETS_ID = 'secrets'
-const STALE_CYCLE_KEY = 'easter-eggs:cycle'
 const STORAGE_ON = 'on'
 const TEST_ID = 'data-testid'
 
-export const EASTER_EGG_IDS = [auroraEgg.id, fcaEgg.id, hyruleEgg.id, lampEgg.id] as const
 export const EASTER_EGG_SECRETS_EVENT = 'easter-eggs:secrets'
 
 let activeEgg: Egg | undefined
 let idleTimer: ReturnType<typeof setTimeout> | undefined
 let progressById = new Map<string, number>()
-let started = false
 
 export function initializeEasterEggs() {
-  if (typeof window === 'undefined' || started) {
-    return
-  }
-
-  started = true
   startEggs()
   restoreEgg()
   document.addEventListener('keydown', handleKeydown)
@@ -101,23 +93,12 @@ export function getActiveEasterEggId() {
   return activeEgg?.id
 }
 
-export function getEasterEggs() {
-  return EGGS.map((egg) => ({
-    id: egg.id,
-    name: getEggName(egg),
-  }))
-}
-
 export function getEasterEggCatalog() {
   return EGGS.map((egg) => ({
     hint: egg.hint,
     id: egg.id,
     name: getEggName(egg),
   }))
-}
-
-export function getFoundEasterEggIds() {
-  return getFoundIds()
 }
 
 export async function findEasterEgg(id: string) {
@@ -179,15 +160,6 @@ function clearEggAttribute() {
   document.documentElement.removeAttribute(TEST_ID)
 }
 
-function clearIdleTimer() {
-  if (!idleTimer) {
-    return
-  }
-
-  clearTimeout(idleTimer)
-  idleTimer = undefined
-}
-
 function clearStoredEggs() {
   for (const key of getStorageKeys()) {
     if (key.startsWith(STORAGE_KEYS.easterEggPrefix)) {
@@ -196,16 +168,8 @@ function clearStoredEggs() {
   }
 }
 
-function getCompletedEggs(code: string): Egg[] {
-  const completed: Egg[] = []
-
-  for (const egg of EGGS) {
-    if (stepSequence(egg.id, code, egg.sequence)) {
-      completed.push(egg)
-    }
-  }
-
-  return completed
+function getCompletedEggs(code: string) {
+  return EGGS.filter((egg) => stepSequence(egg.id, code, egg.sequence))
 }
 
 function getEggById(id: string) {
@@ -268,10 +232,6 @@ function isTypingTarget(target: EventTarget | null): boolean {
     return false
   }
 
-  if (target.closest('dialog, [role="dialog"]')) {
-    return true
-  }
-
   if (target.closest('[contenteditable]:not([contenteditable="false"])')) {
     return true
   }
@@ -280,7 +240,7 @@ function isTypingTarget(target: EventTarget | null): boolean {
 }
 
 function markFound(id: string) {
-  const found = getFoundIds()
+  const found = getFoundEasterEggIds()
 
   if (found.includes(id)) {
     return
@@ -346,7 +306,7 @@ function playEggSound(name: SoundName | undefined) {
   playSound(name)
 }
 
-function getFoundIds() {
+export function getFoundEasterEggIds() {
   try {
     const known = new Set(EGGS.map((egg) => egg.id))
 
@@ -399,7 +359,7 @@ function requestSecrets() {
 
 function resetProgress() {
   progressById = new Map()
-  clearIdleTimer()
+  clearTimeout(idleTimer)
 }
 
 function restoreEgg() {
@@ -417,11 +377,8 @@ function restoreEgg() {
 }
 
 function scheduleIdleReset() {
-  clearIdleTimer()
-  idleTimer = setTimeout(() => {
-    progressById = new Map()
-    idleTimer = undefined
-  }, IDLE_MS)
+  clearTimeout(idleTimer)
+  idleTimer = setTimeout(resetProgress, IDLE_MS)
 }
 
 function setEggAttribute(id: string) {
@@ -429,18 +386,7 @@ function setEggAttribute(id: string) {
   document.documentElement.setAttribute(TEST_ID, EGG_TEST_ID)
 }
 
-function setProgress(id: string, next: number) {
-  if (next === 0) {
-    progressById.delete(id)
-    return
-  }
-
-  progressById.set(id, next)
-}
-
 function startEggs() {
-  removeStorageItem(STALE_CYCLE_KEY)
-
   for (const egg of EGGS) {
     egg.onInit?.()
   }
@@ -470,19 +416,11 @@ async function showEgg(egg: Egg, silent = false) {
 }
 
 function stepSequence(id: string, code: string, sequence: readonly string[]): boolean {
-  if (sequence.length === 0) {
-    return false
-  }
-
   const next = advanceProgress(progressById.get(id) ?? 0, code, sequence)
 
-  if (next >= sequence.length) {
-    progressById.delete(id)
-    return true
-  }
+  progressById.set(id, next)
 
-  setProgress(id, next)
-  return false
+  return next >= sequence.length
 }
 
 async function toggleEgg(egg: Egg | undefined) {
