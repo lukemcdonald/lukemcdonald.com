@@ -87,7 +87,6 @@ const basicsSchema = z.object({
   label: z.string().optional(),
   location: locationSchema.optional(),
   name: authorSchema.shape.name.optional(),
-  phone: z.string().optional(),
   profiles: authorSchema.shape.profiles.optional(),
   website: authorSchema.shape.url.optional(),
 })
