@@ -2,7 +2,7 @@ import type { SoundPreference } from './types'
 import type { SoundName } from 'cuelume'
 
 import { SOUND_CONFIG } from '@/configs/sound'
-import { getStorageItem, setStorageItem, STORAGE_KEYS } from '@/utils/storage'
+import { getStoredChoice, setStorageItem, STORAGE_KEYS } from '@/utils/storage'
 
 import { DEFAULT_SOUND_PREFERENCE } from './constants'
 
@@ -16,13 +16,7 @@ let cuelumePromise: Promise<Cuelume> | undefined
 let started = false
 
 export function getSoundPreference(): SoundPreference {
-  const stored = getStorageItem(STORAGE_KEYS.sound)
-
-  if (stored === 'on' || stored === 'off') {
-    return stored
-  }
-
-  return DEFAULT_SOUND_PREFERENCE
+  return getStoredChoice(STORAGE_KEYS.sound, ['on', 'off'], DEFAULT_SOUND_PREFERENCE)
 }
 
 export function initializeSound(): void {
@@ -35,10 +29,6 @@ export function initializeSound(): void {
   }
 
   void startCuelume()
-}
-
-export function playPageArrival(): void {
-  playSound('navigate')
 }
 
 export function playSound(name: SoundName): void {

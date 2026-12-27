@@ -18,10 +18,9 @@ const iconClass = 'h-5 w-5'
   <MenuSelect
     kind="font"
     label="Font"
-    name="font"
     testId="mobile-font"
   >
-    <option value="">Default</option>
+    <option value="default">Default</option>
     {FONT_PAIRING_CONFIGS.map((pairing) => (
       <option value={pairing.id}>{pairing.label}</option>
     ))}

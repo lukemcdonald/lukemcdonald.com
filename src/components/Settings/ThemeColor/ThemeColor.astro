@@ -19,7 +19,6 @@ const { variant } = Astro.props
   <MenuSelect
     kind="color"
     label="Theme"
-    name="theme"
   >
     {THEME_COLORS.map((color) => (
       <option value={color}>{THEME_LABELS[color]}</option>
@@ -29,7 +28,6 @@ const { variant } = Astro.props
   <div
     aria-label="Theme colors"
     class="flex min-w-0 grow gap-1 overflow-x-auto overscroll-x-contain p-1"
-    data-theme-colors
     role="group"
   >
     {THEME_COLORS.map((color) => (

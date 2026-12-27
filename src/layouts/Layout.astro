@@ -98,7 +98,7 @@ const webmcpPages = await loadWebMcpPages()
     <script>
       import { applyFontPairing, getFontPairing } from '@/components/Settings/Font/font'
       import { applyGlassLevel, getGlassLevel } from '@/components/Settings/Glass/utils'
-      import { initializeSound, playPageArrival } from '@/components/Settings/Sound/utils'
+      import { initializeSound, playSound } from '@/components/Settings/Sound/utils'
       import { getThemeColor } from '@/components/Settings/ThemeColor/utils'
       import {
         getEffectiveThemeMode,
@@ -135,7 +135,7 @@ const webmcpPages = await loadWebMcpPages()
           return
         }
 
-        playPageArrival()
+        playSound('navigate')
       }
 
       if (document.readyState === 'loading') {

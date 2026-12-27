@@ -2,7 +2,13 @@ import assert from 'node:assert/strict'
 import { afterEach, describe, test } from 'node:test'
 
 import { installStorage } from './storage.stub.ts'
-import { getStorageItem, getStorageKeys, removeStorageItem, setStorageItem } from './storage.ts'
+import {
+  getStorageItem,
+  getStorageKeys,
+  getStoredChoice,
+  removeStorageItem,
+  setStorageItem,
+} from './storage.ts'
 
 function installBlockedStorage() {
   Object.defineProperty(globalThis, 'localStorage', {
@@ -46,6 +52,16 @@ describe('getStorageKeys', () => {
     installBlockedStorage()
 
     assert.deepEqual(getStorageKeys(), [])
+  })
+})
+
+describe('getStoredChoice', () => {
+  test('returns the stored choice, or the fallback when it is unknown or missing', () => {
+    installStorage({ known: 'dark', unknown: 'sepia' })
+
+    assert.equal(getStoredChoice('known', ['light', 'dark'], 'light'), 'dark')
+    assert.equal(getStoredChoice('unknown', ['light', 'dark'], 'light'), 'light')
+    assert.equal(getStoredChoice('missing', ['light', 'dark'], 'light'), 'light')
   })
 })
 

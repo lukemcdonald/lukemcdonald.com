@@ -1,67 +1,18 @@
 import assert from 'node:assert/strict'
-import { afterEach, before, beforeEach, describe, mock, test } from 'node:test'
+import { beforeEach, describe, test } from 'node:test'
+
+import { installStorage } from '@/utils/storage.stub'
 
 import { applyThemeModeSelection } from './theme-mode.ts'
 import { getThemeMode } from './utils.ts'
 
-function installBrowserStubs({
-  mockClassListToggle,
-  mockGetItem,
-  mockSetItem,
-}: {
-  mockClassListToggle: () => void
-  mockGetItem: (key: string) => string | null
-  mockSetItem: (key: string, value: string) => void
-}) {
-  Object.defineProperty(globalThis, 'document', {
-    configurable: true,
-    value: {
-      documentElement: {
-        classList: {
-          toggle: mockClassListToggle,
-        },
-      },
-    },
-  })
-  Object.defineProperty(globalThis, 'localStorage', {
-    configurable: true,
-    value: {
-      getItem: mockGetItem,
-      setItem: mockSetItem,
-    },
-  })
-  Object.defineProperty(globalThis, 'window', {
-    configurable: true,
-    value: globalThis,
-  })
-}
-
 describe('applyThemeModeSelection', () => {
-  const store = new Map<string, string>()
-  const mockClassListToggle = mock.fn()
-  const mockGetItem = mock.fn((key: string) => {
-    return store.get(key) ?? null
-  })
-  const mockSetItem = mock.fn((key: string, value: string) => {
-    store.set(key, value)
-  })
-
-  before(() => {
-    installBrowserStubs({
-      mockClassListToggle,
-      mockGetItem,
-      mockSetItem,
-    })
-  })
-
   beforeEach(() => {
-    mock.method(globalThis.localStorage, 'getItem', mockGetItem)
-    mock.method(globalThis.localStorage, 'setItem', mockSetItem)
-  })
-
-  afterEach(() => {
-    store.clear()
-    mock.restoreAll()
+    Object.defineProperty(globalThis, 'document', {
+      configurable: true,
+      value: { documentElement: { classList: { toggle() {} } } },
+    })
+    installStorage()
   })
 
   test('applies a known mode', () => {

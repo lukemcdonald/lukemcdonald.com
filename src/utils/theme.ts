@@ -1,20 +1,8 @@
-import type { ThemeColor } from '@/components/Settings/ThemeColor/types'
-import type { EffectiveMode } from '@/components/Settings/ThemeMode/types'
-
-function getHtmlElement(): HTMLElement | null {
-  if (typeof window === 'undefined') {
-    return null
-  }
-
-  return document.documentElement
-}
+import type { ThemeColor } from '@/components/Settings/ThemeColor/constants'
+import type { EffectiveMode } from '@/components/Settings/ThemeMode/constants'
 
 export function applyThemeColor(color: ThemeColor): void {
-  const html = getHtmlElement()
-
-  if (!html) {
-    return
-  }
+  const html = document.documentElement
 
   if (color === 'default') {
     delete html.dataset.theme
@@ -24,11 +12,5 @@ export function applyThemeColor(color: ThemeColor): void {
 }
 
 export function applyThemeMode(mode: EffectiveMode): void {
-  const html = getHtmlElement()
-
-  if (!html) {
-    return
-  }
-
-  html.classList.toggle('dark', mode === 'dark')
+  document.documentElement.classList.toggle('dark', mode === 'dark')
 }

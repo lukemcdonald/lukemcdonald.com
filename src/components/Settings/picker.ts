@@ -1,17 +1,10 @@
 import { wrapIndex } from '@/utils/wrap-index'
 
+export type SettingsSelectKind = 'color' | 'font' | 'mode'
+
 export type SettingChange = {
-  onChange?: () => void
+  onChange: () => void
   signal: AbortSignal
-}
-
-export function afterSettingChange(onChange: (() => void) | undefined, fallback: () => void) {
-  if (onChange) {
-    onChange()
-    return
-  }
-
-  fallback()
 }
 
 function pickerOptionButtons(picker: Element) {
@@ -136,10 +129,8 @@ export function bindPreferencePicker(
     apply,
     onChange,
     signal,
-    sync,
   }: SettingChange & {
     apply: (value: string) => boolean
-    sync: () => void
   }
 ) {
   const panel = picker.querySelector<HTMLElement>('[data-preference-options]')
@@ -172,11 +163,34 @@ export function bindPreferencePicker(
         }
 
         panel?.hidePopover()
-        afterSettingChange(onChange, sync)
+        onChange()
       },
       { signal }
     )
   }
+}
+
+export function bindSettingsSelect(
+  root: Element,
+  kind: SettingsSelectKind,
+  {
+    apply,
+    onChange,
+    signal,
+  }: SettingChange & {
+    apply: (value: string) => boolean
+  }
+) {
+  const select = root.querySelector<HTMLSelectElement>(`[data-settings-select="${kind}"]`)
+
+  select?.addEventListener(
+    'change',
+    () => {
+      apply(select.value)
+      onChange()
+    },
+    { signal }
+  )
 }
 
 export function closeSettingsPickers(root: Element) {

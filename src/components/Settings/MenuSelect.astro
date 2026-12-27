@@ -1,14 +1,15 @@
 ---
+import type { SettingsSelectKind } from './picker'
+
 import ChevronDownIcon from '@lucide/astro/icons/chevron-down'
 
 interface Props {
-  kind: 'color' | 'font' | 'mode'
+  kind: SettingsSelectKind
   label: string
-  name: string
   testId?: string
 }
 
-const { kind, label, name, testId } = Astro.props
+const { kind, label, testId } = Astro.props
 const labelClass =
   'text-xs font-medium tracking-wider text-primary-800 uppercase dark:text-white/50'
 const selectClass =
@@ -20,11 +21,9 @@ const selectClass =
   <span class="relative block">
     <select
       class:list={selectClass}
-      data-mobile-menu-mode={kind === 'mode' || undefined}
-      data-mobile-menu-theme={kind === 'color' || undefined}
       data-settings-select={kind}
       data-testid={testId}
-      name={name}
+      name={kind}
     >
       <slot />
     </select>
