@@ -1,4 +1,4 @@
-import { GLOBAL_CONFIG } from '@/configs/global'
+import { getContactLinks } from '@/configs/global'
 import { MCP_PATH } from '@/features/mcp/mcp.constants'
 import { omitIndexPage, toPageSeo } from '@/features/pages/pages.utils'
 import { toPageHref } from '@/utils/content'
@@ -88,23 +88,6 @@ function resumeLinks(resume: LlmsResume, origin: string | URL): LlmsLink[] {
   ]
 }
 
-function contactLinks(): LlmsLink[] {
-  const { email, profiles } = GLOBAL_CONFIG.author
-
-  return [
-    {
-      href: `mailto:${email}`,
-      title: 'Email',
-    },
-    ...profiles.map((profile) => {
-      return {
-        href: profile.url,
-        title: profile.network,
-      }
-    }),
-  ]
-}
-
 export function createLlmsTxt<T extends LlmsResume>({
   name,
   origin,
@@ -126,7 +109,7 @@ export function createLlmsTxt<T extends LlmsResume>({
   parts.push(
     formatSection('Pages', pageLinks(pages, resume, origin)),
     formatSection('Resume', resumeLinks(resume, origin)),
-    formatSection('Contact', contactLinks()),
+    formatSection('Contact', getContactLinks()),
     formatSection('MCP', [
       {
         href: new URL(MCP_PATH, origin).href,

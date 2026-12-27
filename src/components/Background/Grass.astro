@@ -10,13 +10,11 @@ import leaf3 from '@/assets/images/grass/grass-3.svg'
 import leaf4 from '@/assets/images/grass/grass-4.svg'
 
 export type Props = {
-  alt?: string
-  class?: string
   id: GrassId
   position: 'left' | 'right'
 }
 
-const { alt, class: className, id, position, ...delegated } = Astro.props
+const { id, position } = Astro.props
 
 const LEAF_SRC: Record<GrassId, ImageMetadata> = {
   '1': leaf1,
@@ -35,16 +33,14 @@ const positionClasses = {
 
 <!-- Hidden on small screens; lazy keeps phones from downloading this. -->
 <Image
-  alt={alt ?? ''}
+  alt=""
   class:list={[
     'overlay pointer-events-none fixed -bottom-4 hidden dark:invert',
     `z-0 w-[50dvh] opacity-4`,
     'xl:block',
     positionClasses[position],
-    className,
   ]}
   fetchpriority="low"
   loading="lazy"
   src={selectedSrc}
-  {...delegated}
 />

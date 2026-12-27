@@ -45,3 +45,12 @@ export const GLOBAL_CONFIG = {
   site: SITE_URLS,
   themeColor: '#122023',
 } as const
+
+export function getContactLinks() {
+  const { email, profiles } = GLOBAL_CONFIG.author
+
+  return [
+    { href: `mailto:${email}`, title: 'Email' },
+    ...profiles.map((profile) => ({ href: profile.url, title: profile.network })),
+  ]
+}

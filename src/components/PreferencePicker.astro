@@ -2,7 +2,7 @@
 import CheckIcon from '@lucide/astro/icons/check'
 
 import { PALETTE_CHROME } from '@/components/CommandPalette/chrome'
-import { TOGGLE_CUE_PROPS } from '@/components/Sound'
+import { TOGGLE_CUE_PROPS } from '@/components/Settings/Sound/constants'
 
 type Option = {
   label: string
@@ -14,12 +14,12 @@ interface Props {
   kind: string
   label: string
   options: readonly Option[]
-  optionTestIdPrefix?: string
-  pickerId: string
-  testId?: string
+  optionTestIdPrefix: string
+  testId: string
 }
 
-const { kind, label, options, optionTestIdPrefix, pickerId, testId } = Astro.props
+const { kind, label, options, optionTestIdPrefix, testId } = Astro.props
+const pickerId = `palette-${kind}`
 const optionsId = `${pickerId}-options`
 ---
 
@@ -57,7 +57,7 @@ const optionsId = `${pickerId}-options`
       <button
         class={PALETTE_CHROME.option}
         data-preference-option={option.value}
-        data-testid={optionTestIdPrefix ? `${optionTestIdPrefix}-${option.value}` : undefined}
+        data-testid={`${optionTestIdPrefix}-${option.value}`}
         role="option"
         tabindex="-1"
         type="button"

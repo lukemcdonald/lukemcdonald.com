@@ -5,19 +5,18 @@ import CopyIcon from '@lucide/astro/icons/copy'
 import IconButton from '@/components/IconButton.astro'
 
 interface Props {
-  class?: string
   label: string
   testId?: string
   value: string
 }
 
-const { class: className, label, testId, value } = Astro.props
+const { label, testId, value } = Astro.props
 const statusTestId = testId ? `${testId}-status` : undefined
 ---
 
 <span class="inline-flex items-center gap-1">
   <IconButton
-    class:list={['text-primary-700 dark:text-primary-200', className]}
+    class="text-primary-700 dark:text-primary-200"
     data-copy={value}
     data-testid={testId}
     label={label}
@@ -45,7 +44,6 @@ const statusTestId = testId ? `${testId}-status` : undefined
 <script>
   const RESET_MS = 2000
   const resetTimers = new WeakMap<Element, number>()
-  let registered = false
 
   async function copyText(text: string) {
     try {
@@ -62,31 +60,24 @@ const statusTestId = testId ? `${testId}-status` : undefined
     button.parentElement?.querySelector('[data-copy-status]')?.replaceChildren(message)
   }
 
-  document.addEventListener('astro:page-load', () => {
-    if (registered) {
+  document.addEventListener('click', (event) => {
+    const { target } = event
+    if (!(target instanceof Element)) {
       return
     }
 
-    registered = true
-    document.addEventListener('click', (event) => {
-      const { target } = event
-      if (!(target instanceof Element)) {
-        return
-      }
+    const button = target.closest('button[data-copy]')
+    if (!(button instanceof HTMLButtonElement) || !button.dataset.copy) {
+      return
+    }
 
-      const button = target.closest('button[data-copy]')
-      if (!(button instanceof HTMLButtonElement) || !button.dataset.copy) {
-        return
-      }
-
-      void copyText(button.dataset.copy).then((copied) => {
-        setCopyState(button, { copied, message: copied ? 'Copied' : 'Copy failed' })
-        window.clearTimeout(resetTimers.get(button))
-        resetTimers.set(
-          button,
-          window.setTimeout(() => setCopyState(button), RESET_MS)
-        )
-      })
+    void copyText(button.dataset.copy).then((copied) => {
+      setCopyState(button, { copied, message: copied ? 'Copied' : 'Copy failed' })
+      window.clearTimeout(resetTimers.get(button))
+      resetTimers.set(
+        button,
+        window.setTimeout(() => setCopyState(button), RESET_MS)
+      )
     })
   })
 </script>

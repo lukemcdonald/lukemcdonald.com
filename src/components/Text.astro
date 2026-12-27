@@ -4,26 +4,13 @@ import type { TextProps } from '@/components/Typography/Typography.types'
 import Typography from '@/components/Typography/Typography.astro'
 
 type Props = TextProps
-
-const {
-  as = 'div',
-  class: className,
-  color,
-  size = 'md',
-  weight,
-  wrap = 'pretty',
-  ...delegated
-} = Astro.props satisfies Props
 ---
 
 <Typography
-  as={as}
-  class={className}
-  color={color}
-  size={size}
-  weight={weight}
-  wrap={wrap}
-  {...delegated}
+  as="div"
+  size="md"
+  wrap="pretty"
+  {...Astro.props}
 >
   <slot />
 </Typography>

@@ -14,11 +14,6 @@ export function pickGrassId({
 } = {}) {
   const pool = GRASS_IDS.filter((id) => id !== excludeId)
   const index = Math.floor(random() * pool.length)
-  const id = pool[index]
 
-  if (!id) {
-    throw new Error('Expected at least one grass id')
-  }
-
-  return id
+  return pool[index]
 }

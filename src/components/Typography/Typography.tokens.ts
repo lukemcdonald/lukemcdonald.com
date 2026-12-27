@@ -1,7 +1,5 @@
 export const colors = {
-  inherit: 'text-inherit',
   primary: 'text-primary-900',
-  secondary: 'text-primary-800',
 }
 
 export const sizes = {
@@ -25,7 +23,5 @@ export const weights = {
 
 export const wraps = {
   balance: 'text-balance',
-  nowrap: 'text-nowrap',
   pretty: 'text-pretty',
-  wrap: 'text-wrap',
 }
