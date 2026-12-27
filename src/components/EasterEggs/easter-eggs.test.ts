@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { afterEach, before, describe, test } from 'node:test'
 
 import { STORAGE_KEYS } from '@/utils/storage'
+import { installStorage } from '@/utils/storage.stub'
 
 import {
   applyEasterEggCode,
@@ -39,7 +40,6 @@ function applyCodes(codes: readonly string[]) {
 }
 
 function installBrowserStubs() {
-  const store = new Map<string, string>()
   const listeners = new Map<string, Set<(event: Event) => void>>()
 
   Object.defineProperty(globalThis, 'document', {
@@ -110,26 +110,7 @@ function installBrowserStubs() {
       },
     },
   })
-  Object.defineProperty(globalThis, 'localStorage', {
-    configurable: true,
-    value: {
-      getItem(key: string) {
-        return store.get(key) ?? null
-      },
-      key(index: number) {
-        return [...store.keys()][index] ?? null
-      },
-      get length() {
-        return store.size
-      },
-      removeItem(key: string) {
-        store.delete(key)
-      },
-      setItem(key: string, value: string) {
-        store.set(key, value)
-      },
-    },
-  })
+  installStorage()
   Object.defineProperty(globalThis, 'window', {
     configurable: true,
     value: Object.assign(globalThis, {

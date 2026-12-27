@@ -1,155 +1,39 @@
-type DateLike = Date | string | number | null | undefined
+type DatedItem = {
+  date?: string
+  startDate?: string
+}
 
 type HasEndDate = {
   endDate?: string | null
 }
 
-function compareNullableDateDesc(a: Date | null, b: Date | null) {
-  if (!a) {
-    if (!b) {
-      return 0
-    }
-
-    return 1
+function toEndTime({ endDate }: HasEndDate) {
+  if (!endDate || endDate.toLowerCase() === 'present') {
+    return Number.MAX_SAFE_INTEGER
   }
 
-  if (!b) {
-    return -1
-  }
-
-  return b.getTime() - a.getTime()
+  return Date.parse(endDate)
 }
 
-function firstDefinedByPaths(obj: unknown, paths: string[]): unknown {
-  for (const path of paths) {
-    const value = getByPath(obj, path)
-
-    if (value !== undefined) {
-      return value
-    }
-  }
-
-  return undefined
+function toTime({ date, startDate }: DatedItem) {
+  return Date.parse(date ?? startDate ?? '') || 0
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return value !== null && typeof value === 'object'
-}
+/** Returns null for a missing date or a label such as "present". */
+export function formatMonthYear(value?: string | null) {
+  const date = new Date(value ?? '')
 
-function getByPath(obj: unknown, path: string): unknown {
-  if (!isRecord(obj)) {
-    return undefined
-  }
-
-  let current: unknown = obj
-
-  for (const key of path.split('.')) {
-    if (!isRecord(current)) {
-      return undefined
-    }
-
-    current = current[key]
-  }
-
-  return current
-}
-
-function isPresent(endDate?: string | null) {
-  return Boolean(!endDate || endDate.toLowerCase() === 'present')
-}
-
-function isValidDate(value: Date) {
-  return !Number.isNaN(value.getTime())
-}
-
-function getValidDateOrNull(value: Date) {
-  if (!isValidDate(value)) {
+  if (Number.isNaN(date.getTime())) {
     return null
   }
 
-  return value
+  return date.toLocaleString('en-US', { month: 'short', timeZone: 'UTC', year: 'numeric' })
 }
 
-function parseDateNumber(value: number) {
-  return getValidDateOrNull(new Date(value))
-}
-
-function parseDateString(value: string) {
-  return getValidDateOrNull(new Date(value))
-}
-
-function sortByDateKeysDesc<T>(items: T[], dateKeys: string[]): T[] {
-  return sortByAccessorDateDesc(items, (item) => {
-    const value = firstDefinedByPaths(item, dateKeys)
-
-    if (value instanceof Date || typeof value === 'string' || typeof value === 'number') {
-      return value
-    }
-  })
-}
-
-export function formatMonthYear(input: unknown): string | null {
-  const date = toDate(input as DateLike)
-
-  if (!date) {
-    return null
-  }
-
-  const month = date
-    .toLocaleString('en-US', { month: 'short', timeZone: 'UTC' })
-    .replace(/\.$/u, '')
-  const year = date.getUTCFullYear()
-
-  return `${month} ${year}`
-}
-
-export function sortByAccessorDateDesc<T>(items: T[], accessor: (item: T) => DateLike): T[] {
-  return [...items].toSorted((a, b) => {
-    return compareNullableDateDesc(toDate(accessor(a)), toDate(accessor(b)))
-  })
-}
-
-export function sortByDateDesc<T>(items: T[], getValue?: (item: T) => DateLike): T[] {
-  if (getValue) {
-    return sortByAccessorDateDesc(items, getValue)
-  }
-
-  return sortByDateKeysDesc(items, ['date', 'startDate'])
+export function sortByDateDesc<T extends DatedItem>(items: T[]): T[] {
+  return items.toSorted((a, b) => toTime(b) - toTime(a))
 }
 
 export function sortExperienceByEndDate<T extends HasEndDate>(items: T[]): T[] {
-  return [...items].toSorted((a, b) => {
-    const aIsPresent = isPresent(a.endDate)
-    const bIsPresent = isPresent(b.endDate)
-
-    if (aIsPresent !== bIsPresent) {
-      if (aIsPresent) {
-        return -1
-      }
-
-      return 1
-    }
-
-    if (aIsPresent) {
-      return 0
-    }
-
-    return compareNullableDateDesc(toDate(a.endDate), toDate(b.endDate))
-  })
-}
-
-export function toDate(value: DateLike): Date | null {
-  if (value instanceof Date) {
-    return getValidDateOrNull(value)
-  }
-
-  if (typeof value === 'string') {
-    return parseDateString(value)
-  }
-
-  if (typeof value === 'number') {
-    return parseDateNumber(value)
-  }
-
-  return null
+  return items.toSorted((a, b) => toEndTime(b) - toEndTime(a))
 }

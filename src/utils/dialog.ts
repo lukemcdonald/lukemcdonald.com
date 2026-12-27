@@ -4,14 +4,13 @@ export function bindDialogBackdropClose(
   signal?: AbortSignal
 ) {
   let pointerStartedOnDialog = false
-  const options = signal ? { signal } : undefined
 
   dialog.addEventListener(
     'pointerdown',
     (event) => {
       pointerStartedOnDialog = event.target === dialog
     },
-    options
+    { signal }
   )
   dialog.addEventListener(
     'click',
@@ -20,6 +19,6 @@ export function bindDialogBackdropClose(
         onBackdrop()
       }
     },
-    options
+    { signal }
   )
 }

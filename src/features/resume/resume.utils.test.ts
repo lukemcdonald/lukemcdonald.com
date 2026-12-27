@@ -17,7 +17,7 @@ function entry(id: string, data: unknown): ResumeStub {
 describe('buildResumeData', () => {
   test('assigns top-level files and fills contact from site config', () => {
     const data = buildResumeData([
-      entry('basics.yaml', { email: 'other@example.com', intro: 'Hi', name: 'Other' }),
+      entry('basics', { email: 'other@example.com', intro: 'Hi', name: 'Other' }),
     ])
 
     assert.equal(data.basics.email, GLOBAL_CONFIG.author.email)
@@ -29,13 +29,13 @@ describe('buildResumeData', () => {
 
   test('nests section files and sorts experience present-first', () => {
     const data = buildResumeData([
-      entry('experience/old.yaml', {
+      entry('experience/old', {
         company: 'Old Co',
         endDate: '2020-01-01',
         position: 'Engineer',
         startDate: '2018-01-01',
       }),
-      entry('experience/now.yaml', {
+      entry('experience/now', {
         company: 'Now Co',
         endDate: null,
         position: 'Lead',
@@ -52,8 +52,8 @@ describe('buildResumeData', () => {
 
   test('sorts dated arrays newest first', () => {
     const data = buildResumeData([
-      entry('awards/early.yaml', { date: '2019-01-01', title: 'Early' }),
-      entry('awards/late.yaml', { date: '2024-01-01', title: 'Late' }),
+      entry('awards/early', { date: '2019-01-01', title: 'Early' }),
+      entry('awards/late', { date: '2024-01-01', title: 'Late' }),
     ])
 
     assert.deepEqual(
@@ -64,10 +64,7 @@ describe('buildResumeData', () => {
 })
 
 describe('pickResumeSection', () => {
-  const data = buildResumeData([
-    entry('basics.yaml', { intro: 'Hi' }),
-    entry('skills.yaml', ['TypeScript']),
-  ])
+  const data = buildResumeData([entry('basics', { intro: 'Hi' }), entry('skills', ['TypeScript'])])
 
   test('returns the named section', () => {
     assert.deepEqual(pickResumeSection(data, 'basics'), {

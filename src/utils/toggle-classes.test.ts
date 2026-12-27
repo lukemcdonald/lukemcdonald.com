@@ -4,7 +4,7 @@ import { describe, test } from 'node:test'
 import { toggleClasses } from './toggle-classes.ts'
 
 describe('toggleClasses', () => {
-  test('toggles each class token and skips blanks', () => {
+  test('toggles each class token', () => {
     const calls: string[] = []
     const element = {
       classList: {
