@@ -37,6 +37,10 @@ describe('createResumeSchema', () => {
     )
   })
 
+  test('rejects a phone number, since every resume field is public', () => {
+    assert.equal(isValid({ name: 'Luke', phone: '555-0100' }), false)
+  })
+
   test('rejects impossible months and days', () => {
     assert.equal(isValid({ ...experience, startDate: '2021-13' }), false)
     assert.equal(isValid({ ...experience, startDate: '2021-00' }), false)
