@@ -4,7 +4,7 @@ import { expect, test } from '../fixtures'
 test.describe('resume MCP widget', { tag: '@smoke' }, () => {
   test('shows the MCP URL as plain text and copies it from the button', async ({ resumePage }) => {
     await resumePage.goto()
-    await resumePage.expandIfCollapsed()
+    await resumePage.expand()
 
     await expect(resumePage.widget).toBeVisible()
     await expect(resumePage.mcpUrl).toHaveText(MCP_URL)
@@ -24,7 +24,7 @@ test.describe('resume MCP widget', { tag: '@smoke' }, () => {
 
   test('copy button is usable with the keyboard', async ({ resumePage }) => {
     await resumePage.goto()
-    await resumePage.expandIfCollapsed()
+    await resumePage.expand()
     await resumePage.copyButton.focus()
 
     await expect(resumePage.copyButton).toBeFocused()
@@ -39,7 +39,7 @@ test.describe('resume MCP widget', { tag: '@smoke' }, () => {
 
     resumePage.page.on('pageerror', (error) => errors.push(error))
     await resumePage.goto()
-    await resumePage.expandIfCollapsed()
+    await resumePage.expand()
     await resumePage.page.evaluate(() => {
       navigator.clipboard.writeText = () => Promise.reject(new Error('denied'))
     })

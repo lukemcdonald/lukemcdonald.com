@@ -2,19 +2,14 @@ import { getStorageItem, setStorageItem, STORAGE_KEYS } from '@/utils/storage'
 
 const binders = new WeakMap<Element, AbortController>()
 
-function dismissWidget(root: HTMLElement) {
+function dismissWidget() {
   document.documentElement.dataset.resumeMcpHidden = ''
-  root.hidden = true
   setStorageItem(STORAGE_KEYS.resumeMcpWidget, '1')
 }
 
-function isWidgetDismissed() {
-  return getStorageItem(STORAGE_KEYS.resumeMcpWidget) !== null
-}
-
 function bindWidget(root: HTMLElement) {
-  if (isWidgetDismissed()) {
-    dismissWidget(root)
+  if (getStorageItem(STORAGE_KEYS.resumeMcpWidget)) {
+    dismissWidget()
     return
   }
 
@@ -28,13 +23,7 @@ function bindWidget(root: HTMLElement) {
 
   binders.set(root, controller)
 
-  dismiss?.addEventListener(
-    'click',
-    () => {
-      dismissWidget(root)
-    },
-    { signal }
-  )
+  dismiss?.addEventListener('click', dismissWidget, { signal })
 
   toggle?.addEventListener(
     'click',

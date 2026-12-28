@@ -4,7 +4,7 @@ import Prose from '@/components/Prose.astro'
 import Layout from './Layout.astro'
 
 // Markdown pages pass their metadata as `frontmatter`.
-const { description, proseClass, title } = { ...Astro.props, ...Astro.props.frontmatter }
+const { description, title } = { ...Astro.props, ...Astro.props.frontmatter }
 ---
 
 <Layout
@@ -19,9 +19,8 @@ const { description, proseClass, title } = { ...Astro.props, ...Astro.props.fron
     tabindex="-1"
   >
     <slot name="before-prose" />
-    <Prose class:list={['mx-auto', proseClass]}>
+    <Prose class="mx-auto">
       <slot />
     </Prose>
-    <slot name="after-prose" />
   </main>
 </Layout>

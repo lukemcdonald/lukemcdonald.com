@@ -10,13 +10,12 @@ export interface Props {
   skills: SkillCategory[]
 }
 
-const { skills, ...delegated } = Astro.props satisfies Props
+const { skills } = Astro.props
 ---
 
 <Section
   title="Skills"
   icon={SkillsIcon}
-  {...delegated}
 >
   <ul class="list-none columns-2 px-0 sm:columns-3">
     {skills

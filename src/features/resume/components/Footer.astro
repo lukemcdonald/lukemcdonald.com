@@ -1,14 +1,8 @@
 ---
-const endpoints = [
-  '/api/resume.json',
-  '/api/resume/awards.json',
-  '/api/resume/basics.json',
-  '/api/resume/community.json',
-  '/api/resume/education.json',
-  '/api/resume/experience.json',
-  '/api/resume/personal.json',
-  '/api/resume/skills.json',
-]
+import { resumeDataSchema } from '@/features/resume/resume.schema'
+
+const sections = resumeDataSchema.keyof().options
+const endpoints = ['/api/resume.json', ...sections.map((section) => `/api/resume/${section}.json`)]
 ---
 
 <footer class="mt-12 flex gap-x-2 text-primary-700 hover:text-primary-950 dark:text-primary-200 dark:hover:text-white print:hidden">
@@ -18,7 +12,7 @@ const endpoints = [
       <a
         data-cuelume-hover="whisper"
         href={endpoint}
-        rel="nofollow noindex"
+        rel="nofollow"
       >
         {endpoint}
       </a>
