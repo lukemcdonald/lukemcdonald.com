@@ -57,6 +57,10 @@ export default defineConfig({
   site: resolveSiteUrl(),
   trailingSlash: 'never',
   vite: {
+    build: {
+      // Match Tailwind's targets. Astro's default drops prefixes that Safari 17 and older need.
+      cssTarget: ['chrome111', 'firefox128', 'ios16.4', 'safari16.4'],
+    },
     plugins: [tailwindcss()],
   },
 })
