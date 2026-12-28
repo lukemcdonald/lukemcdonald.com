@@ -1,9 +1,6 @@
 import type { ImageMetadata } from 'astro'
 
 export interface SeoMeta {
-  author?: {
-    name: string
-  }
   canonicalUrl: string
   description?: string
   dir?: 'ltr' | 'rtl' | 'auto'

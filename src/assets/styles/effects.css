@@ -84,35 +84,12 @@
   }
 }
 
-/* Fade the layers separately so the panel never becomes a backdrop root during entry. */
 @utility glass-dialog {
   transition:
     border-color 150ms ease-out,
     box-shadow 150ms ease-out;
 
-  &::before,
-  &::after,
-  & > div {
-    transition: opacity 150ms ease-out;
-  }
-
-  &[data-closed] {
-    border-color: transparent;
-    box-shadow: none;
-
-    &::before,
-    &::after,
-    & > div {
-      opacity: 0;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    &,
-    &::before,
-    &::after,
-    & > div {
-      transition: none;
-    }
+    transition: none;
   }
 }
