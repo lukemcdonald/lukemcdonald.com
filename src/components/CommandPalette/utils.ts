@@ -1,6 +1,6 @@
-import type { CommandPaletteEggItem, CommandPaletteNavGroup, CommandPaletteNavItem } from './types'
 import type { ThemeColor } from '@/components/Settings/ThemeColor/constants'
 import type { ThemeMode } from '@/components/Settings/ThemeMode/constants'
+import type { MenuLinkItem, NavigationGroup } from '@/features/navigation/navigation.types'
 
 import { THEME_COLORS, THEME_LABELS } from '@/components/Settings/ThemeColor/constants'
 import { MODE_LABELS, THEME_MODES } from '@/components/Settings/ThemeMode/constants'
@@ -28,7 +28,7 @@ export type HighlightedCommand =
   | { type: 'sound' }
 
 export function getHighlightedCommand(
-  navItems: CommandPaletteNavItem[],
+  navItems: MenuLinkItem[],
   query: string
 ): HighlightedCommand | undefined {
   const needle = query.trim().toLowerCase()
@@ -94,10 +94,6 @@ export function applyHighlightedCommand(
   actions.onPreferenceApplied()
 }
 
-export function getFoundEggs(eggs: readonly CommandPaletteEggItem[], foundIds: readonly string[]) {
-  return eggs.filter((egg) => foundIds.includes(egg.id))
-}
-
 export function formatPaletteFooterLabel(
   onSecrets: boolean,
   foundCount: number,
@@ -138,9 +134,7 @@ export function isSecretsShortcut(event: KeyboardEvent) {
   return (event.ctrlKey || event.metaKey) && event.key === '.'
 }
 
-export function toPaletteNavigationGroups(
-  groups: CommandPaletteNavGroup[]
-): CommandPaletteNavGroup[] {
+export function toPaletteNavigationGroups(groups: NavigationGroup[]): NavigationGroup[] {
   return groups.map((group) => ({
     links: [...group.links].toSorted((left, right) => left.name.localeCompare(right.name)),
     name: group.name,

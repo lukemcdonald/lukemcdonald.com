@@ -7,7 +7,6 @@ import {
   formatPaletteFooterShortcut,
   formatSecretsFooterLabel,
   formatSecretsProgressLabel,
-  getFoundEggs,
   getHighlightedCommand,
   isPaletteBackKey,
   isSecretsShortcut,
@@ -151,18 +150,6 @@ describe('applyHighlightedCommand', () => {
     applyHighlightedCommand(actions, { type: 'sound' })
 
     assert.deepEqual(calls, ['toggleSound', 'onPreferenceApplied'])
-  })
-})
-
-describe('getFoundEggs', () => {
-  const eggs = [
-    { id: 'aurora', name: 'Aurora' },
-    { id: 'hyrule', name: 'Hyrule' },
-  ]
-
-  test('returns only eggs that have been found', () => {
-    assert.deepEqual(getFoundEggs(eggs, ['aurora']), [{ id: 'aurora', name: 'Aurora' }])
-    assert.deepEqual(getFoundEggs(eggs, []), [])
   })
 })
 
