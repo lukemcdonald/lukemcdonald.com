@@ -33,13 +33,7 @@ const deps: McpToolDeps = {
 }
 
 function parseMcpJson(body: string) {
-  const trimmed = body.trim()
-
-  if (trimmed.startsWith('{')) {
-    return JSON.parse(trimmed) as Record<string, unknown>
-  }
-
-  const dataLine = trimmed.split('\n').find((line) => {
+  const dataLine = body.split('\n').find((line) => {
     return line.startsWith('data: ')
   })
 

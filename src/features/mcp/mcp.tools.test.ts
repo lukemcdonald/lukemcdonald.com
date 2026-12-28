@@ -102,7 +102,7 @@ describe('get_resume', () => {
 
 describe('list_pages', () => {
   test('returns id, title, description, and url without body', async () => {
-    const listed = parseToolJson(await callTool('list_pages')) as Record<string, unknown>[]
+    const listed = parseToolJson(await callTool('list_pages'))
     const { origin } = GLOBAL_CONFIG.site
 
     assert.deepEqual(listed, [
@@ -119,12 +119,6 @@ describe('list_pages', () => {
         url: `${origin}/tread-talks`,
       },
     ])
-    assert.equal(
-      listed.every((entry) => {
-        return !Object.hasOwn(entry, 'body')
-      }),
-      true
-    )
   })
 })
 

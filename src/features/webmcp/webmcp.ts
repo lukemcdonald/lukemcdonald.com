@@ -7,10 +7,10 @@ import {
   getEasterEggCatalog,
   getFoundEasterEggIds,
 } from '@/components/EasterEggs/easter-eggs'
-import { getFontPairing, setFontPairing } from '@/components/Settings/Font/font'
-import { getSoundPreference, setSoundPreference } from '@/components/Settings/Sound/utils'
-import { getThemeColor, setThemeColor } from '@/components/Settings/ThemeColor/utils'
-import { getThemeMode, setThemeMode } from '@/components/Settings/ThemeMode/utils'
+import { setFontPairing } from '@/components/Settings/Font/font'
+import { setSoundPreference } from '@/components/Settings/Sound/utils'
+import { setThemeColor } from '@/components/Settings/ThemeColor/utils'
+import { setThemeMode } from '@/components/Settings/ThemeMode/utils'
 
 import { createWebMcpTools } from './webmcp.tools'
 
@@ -22,11 +22,7 @@ export function createWebMcpDeps(
   return {
     findEasterEgg,
     getEasterEggCatalog,
-    getFontPairing,
     getFoundEasterEggIds,
-    getSoundPreference,
-    getThemeColor,
-    getThemeMode,
     setFontPairing,
     setSoundPreference,
     setThemeColor,
@@ -38,13 +34,8 @@ export function createWebMcpDeps(
 // fallow-ignore-next-line unused-export -- called via dynamic import in Layout.astro
 export function readWebMcpPages(): MenuLinkItem[] {
   const node = document.querySelector('[data-webmcp-pages]')
-  const raw = node?.textContent?.trim()
 
-  if (!raw) {
-    return []
-  }
-
-  return JSON.parse(raw) as MenuLinkItem[]
+  return JSON.parse(node?.textContent ?? '[]') as MenuLinkItem[]
 }
 
 export function resetWebMcpRegistration() {

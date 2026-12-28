@@ -10,16 +10,10 @@ import { isThemeColor } from '@/components/Settings/ThemeColor/utils'
 import { MODE_LABELS, THEME_MODES } from '@/components/Settings/ThemeMode/constants'
 import { isThemeMode } from '@/components/Settings/ThemeMode/utils'
 
-const WEBMCP_OUTPUT_MAX = 1500
-
 export type WebMcpToolDeps = {
   findEasterEgg: (id: string) => Promise<{ alreadyActive: boolean; id: string; name: string }>
   getEasterEggCatalog: () => readonly { hint: string; id: string; name: string }[]
-  getFontPairing: () => FontPairing
   getFoundEasterEggIds: () => readonly string[]
-  getSoundPreference: () => SoundPreference
-  getThemeColor: () => ThemeColor
-  getThemeMode: () => ThemeMode
   navigate: (href: string) => void | Promise<void>
   pages: readonly MenuLinkItem[]
   setFontPairing: (pairing: FontPairing) => void
@@ -189,13 +183,8 @@ function handleListSecrets(deps: WebMcpToolDeps): WebMcpToolResult {
     return `- ${secret.name} (${found ? 'found' : 'unfound'}): ${secret.hint}`
   })
   const foundCount = catalog.filter((secret) => foundIds.has(secret.id)).length
-  const payload = [`Secrets: ${foundCount} of ${catalog.length} found.`, ...lines].join('\n')
 
-  if (payload.length <= WEBMCP_OUTPUT_MAX) {
-    return payload
-  }
-
-  return `${payload.slice(0, WEBMCP_OUTPUT_MAX - 1)}...`
+  return [`Secrets: ${foundCount} of ${catalog.length} found.`, ...lines].join('\n')
 }
 
 async function handleNavigateToPage(
@@ -203,26 +192,21 @@ async function handleNavigateToPage(
   input: { page?: string }
 ): Promise<WebMcpToolResult> {
   const { page } = input
-  const hrefs = deps.pages.map((item) => {
-    return item.href
+  const target = deps.pages.find((item) => {
+    return item.href === page
   })
 
-  if (!isOneOf(hrefs, page)) {
+  if (!target) {
     return toToolError(
       'UNKNOWN_PAGE',
       page ? `Unknown page "${page}".` : 'Provide a page path.',
-      `Use one of: ${hrefs.join(', ')}.`
+      `Use one of: ${deps.pages.map((item) => item.href).join(', ')}.`
     )
   }
 
-  await deps.navigate(page)
+  await deps.navigate(target.href)
 
-  const title =
-    deps.pages.find((item) => {
-      return item.href === page
-    })?.name ?? page
-
-  return `Opened ${title} (${page}).`
+  return `Opened ${target.name} (${target.href}).`
 }
 
 function handleSetFontPairing(deps: WebMcpToolDeps, input: { pairing?: string }): WebMcpToolResult {
@@ -267,8 +251,7 @@ function handleSetTheme(
   deps: WebMcpToolDeps,
   input: { color?: string; mode?: string }
 ): WebMcpToolResult {
-  const { color } = input
-  const { mode } = input
+  const { color, mode } = input
 
   if (color === undefined && mode === undefined) {
     return toToolError(
