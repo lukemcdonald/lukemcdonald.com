@@ -2,31 +2,21 @@ import { z } from 'astro/zod'
 
 import { authorSchema } from '@/configs/global'
 
-/**
- * Date string validator that accepts ISO date strings (YYYY-MM or YYYY-MM-DD)
- */
 const dateStringSchema = z
   .string()
   .regex(/^\d{4}-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?$/u, {
     message: 'Date must be in YYYY-MM or YYYY-MM-DD format',
   })
 
-/**
- * End date validator that accepts date strings, 'present' (case-insensitive), or null
- */
 const endDateSchema = z
   .union([
     dateStringSchema,
     z.string().refine((val) => val.toLowerCase() === 'present', {
       message: 'End date must be a date string or "present"',
     }),
-    z.null(),
   ])
   .optional()
 
-/**
- * Experience item schema
- */
 const experienceSchema = z.object({
   company: z.string(),
   endDate: endDateSchema,
@@ -40,18 +30,12 @@ const experienceSchema = z.object({
   website: z.url().optional(),
 })
 
-/**
- * Education item schema
- */
 const educationSchema = z.object({
   area: z.string().optional(),
   institution: z.string(),
   studyType: z.string().optional(),
 })
 
-/**
- * Award item schema
- */
 const awardSchema = z.object({
   date: dateStringSchema.optional(),
   description: z.string().optional(),
@@ -59,10 +43,7 @@ const awardSchema = z.object({
   title: z.string(),
 })
 
-/**
- * Community item schema.
- * Strict so award items with date/org cannot match this branch and lose fields.
- */
+/** Strict so award items with date/org cannot match this branch and lose fields. */
 const communitySchema = z
   .object({
     description: z.string().optional(),
@@ -70,17 +51,11 @@ const communitySchema = z
   })
   .strict()
 
-/**
- * Location schema for basics
- */
 const locationSchema = z.object({
   city: z.string().optional(),
   region: z.string().optional(),
 })
 
-/**
- * Basics schema
- */
 const basicsSchema = z.object({
   email: authorSchema.shape.email.optional(),
   intro: z.string().optional(),
@@ -102,31 +77,16 @@ const basicsEntrySchema = basicsSchema
   .strict()
   .transform(({ updated: _updated, ...basics }) => basics)
 
-/**
- * Resume collection schema.
- * Validates all possible resume entry shapes:
- * - Experience items (single object)
- * - Education items (array or single object)
- * - Award items (array or single object)
- * - Basics (single object)
- * - Skills (array of categories with skill lists)
- * - Community items (array)
- * - Personal (array of strings)
- * Objects are strict so a malformed entry fails instead of matching another shape and losing fields.
- */
-export function createResumeSchema() {
-  return z.union([
-    experienceSchema.strict(),
-    educationSchema.strict(),
-    awardSchema.strict(),
-    basicsEntrySchema,
-    z.array(skillCategorySchema),
-    z.array(educationSchema.strict()),
-    z.array(communitySchema),
-    z.array(awardSchema.strict()),
-    z.array(z.string()),
-  ])
-}
+/** Objects are strict so a malformed entry fails instead of matching another shape and losing fields. */
+export const resumeSchema = z.union([
+  experienceSchema.strict(),
+  basicsEntrySchema,
+  z.array(skillCategorySchema),
+  z.array(educationSchema.strict()),
+  z.array(communitySchema),
+  z.array(awardSchema.strict()),
+  z.array(z.string()),
+])
 
 /** Assembled resume document. Section keys are the get_resume enum. */
 export const resumeDataSchema = z.object({

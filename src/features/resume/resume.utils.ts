@@ -7,14 +7,6 @@ import { sortByDateDesc, sortExperienceByEndDate } from '@/utils/dates'
 
 type ResumeEntry = CollectionEntry<'resume'>
 
-function toEntryFields(data: unknown) {
-  if (data && typeof data === 'object') {
-    return data as Record<string, unknown>
-  }
-
-  return { value: data }
-}
-
 function assignResumeEntry(result: Record<string, unknown>, entry: ResumeEntry) {
   const { isTopLevel, itemId, section } = parseContentId(entry.id)
 
@@ -24,9 +16,8 @@ function assignResumeEntry(result: Record<string, unknown>, entry: ResumeEntry) 
   }
 
   const existing = Array.isArray(result[section]) ? result[section] : []
-  const fields = toEntryFields(entry.data)
 
-  result[section] = [...existing, { id: itemId, ...fields }]
+  result[section] = [...existing, { id: itemId, ...(entry.data as object) }]
 }
 
 function sortResumeValue(key: string, value: unknown) {

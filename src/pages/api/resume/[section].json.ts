@@ -1,44 +1,17 @@
 import type { APIRoute } from 'astro'
 
-import { getCollection } from 'astro:content'
-
-import { loadResumeSection } from '@/features/resume/resume.server'
-import { parseContentId } from '@/utils/content'
+import { loadResumeData } from '@/features/resume/resume.server'
 
 /** Required by Astro for dynamic routes. */
 export async function getStaticPaths() {
-  const entries = await getCollection('resume')
-  const sections = new Set<string>()
+  const data = await loadResumeData()
 
-  for (const entry of entries) {
-    const { section } = parseContentId(entry.id)
-
-    if (section) {
-      sections.add(section)
-    }
-  }
-
-  return [...sections].map((section) => ({
+  return Object.entries(data).map(([section, payload]) => ({
     params: { section },
+    props: { payload },
   }))
 }
 
-export const GET: APIRoute = async ({ params }) => {
-  const { section } = params
-
-  if (!section) {
-    return new Response(null, { status: 400 })
-  }
-
-  const payload = await loadResumeSection(section)
-
-  if (payload === null) {
-    return new Response(null, { status: 404 })
-  }
-
-  return Response.json(payload, {
-    headers: {
-      'Content-Type': 'application/json',
-    },
-  })
+export const GET: APIRoute = ({ props }) => {
+  return Response.json(props.payload)
 }

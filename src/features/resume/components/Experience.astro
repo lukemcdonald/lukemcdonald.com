@@ -23,8 +23,7 @@ const { experience } = Astro.props
       const endDateFormatted = formatMonthYear(item.endDate)
       const endDateLabel = endDateFormatted || item.endDate || 'Present'
       const href = item.page ?? item.website
-      const startDateFormatted = formatMonthYear(item.startDate)
-      const startDateLabel = startDateFormatted || item.startDate || 'Unknown'
+      const startDateLabel = formatMonthYear(item.startDate)
 
       return (
         <li class="p-0 first:mt-0 last:mb-0">
@@ -45,12 +44,7 @@ const { experience } = Astro.props
 
             <p class="mt-1 text-sm uppercase">
               <span aria-label={`${startDateLabel} until ${endDateLabel}`}>
-                {startDateFormatted ? (
-                  <time datetime={item.startDate}>{startDateLabel}</time>
-                ) : (
-                  <span>{startDateLabel}</span>
-                )}
-                –
+                <time datetime={item.startDate}>{startDateLabel}</time>–
                 {endDateFormatted ? (
                   <time datetime={item.endDate}>{endDateLabel}</time>
                 ) : (

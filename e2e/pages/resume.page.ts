@@ -1,4 +1,3 @@
-import type { SiteTheme } from '../routes'
 import type { Page } from '@playwright/test'
 
 import { TEST_ID } from '../constants'
@@ -25,13 +24,11 @@ export class ResumePage extends BasePage {
     this.widget = widget
   }
 
-  async expandIfCollapsed() {
-    if (await this.toggle.isVisible()) {
-      await this.toggle.click()
-    }
+  async expand() {
+    await this.toggle.click()
   }
 
-  override async goto(options: { path?: string; theme?: SiteTheme } = {}) {
+  override async goto() {
     await this.page.addInitScript(() => {
       let value = ''
       Object.defineProperty(navigator, 'clipboard', {
@@ -47,6 +44,6 @@ export class ResumePage extends BasePage {
         },
       })
     })
-    await super.goto(options)
+    await super.goto()
   }
 }

@@ -2,7 +2,7 @@ import { glob } from 'astro/loaders'
 import { defineCollection } from 'astro:content'
 
 import { createPagesSchema } from '@/features/pages/pages.schema'
-import { createResumeSchema } from '@/features/resume/resume.schema'
+import { resumeSchema } from '@/features/resume/resume.schema'
 
 const pagesCollection = defineCollection({
   loader: glob({
@@ -17,7 +17,7 @@ const resumeCollection = defineCollection({
     base: './src/content/resume',
     pattern: '**/[^_]*.yaml',
   }),
-  schema: createResumeSchema(),
+  schema: resumeSchema,
 })
 
 export const collections = {

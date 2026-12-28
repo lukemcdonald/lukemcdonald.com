@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, test } from 'node:test'
 
-import { createResumeSchema } from './resume.schema.ts'
+import { resumeSchema } from './resume.schema.ts'
 
 const experience = {
   company: 'Acme',
@@ -11,12 +11,12 @@ const experience = {
 }
 
 function isValid(entry: unknown) {
-  return createResumeSchema().safeParse(entry).success
+  return resumeSchema.safeParse(entry).success
 }
 
-describe('createResumeSchema', () => {
+describe('resumeSchema', () => {
   test('accepts a complete experience entry', () => {
-    assert.deepEqual(createResumeSchema().parse(experience), experience)
+    assert.deepEqual(resumeSchema.parse(experience), experience)
   })
 
   test('rejects an experience entry without a position', () => {
@@ -31,10 +31,9 @@ describe('createResumeSchema', () => {
   })
 
   test('drops the updated date from basics', () => {
-    assert.deepEqual(
-      createResumeSchema().parse({ name: 'Luke', updated: new Date('2026-01-01') }),
-      { name: 'Luke' }
-    )
+    assert.deepEqual(resumeSchema.parse({ name: 'Luke', updated: new Date('2026-01-01') }), {
+      name: 'Luke',
+    })
   })
 
   test('rejects a phone number, since every resume field is public', () => {
