@@ -1,4 +1,6 @@
 ---
+import type { NavigationGroup } from '@/features/navigation/navigation.types'
+
 import MenuIcon from '@lucide/astro/icons/menu'
 import XIcon from '@lucide/astro/icons/x'
 
@@ -7,16 +9,8 @@ import Settings from '@/components/Settings/Settings.astro'
 import { HOVER_NAV_CUE_PROPS, TOGGLE_CUE_PROPS } from '@/components/Settings/Sound/constants'
 import { toHrefTestId } from '@/features/navigation/navigation.utils'
 
-type DestinationLink = {
-  href: string
-  name: string
-}
-
-export interface Props {
-  groups: {
-    links: DestinationLink[]
-    name: string
-  }[]
+interface Props {
+  groups: NavigationGroup[]
 }
 
 const { groups } = Astro.props

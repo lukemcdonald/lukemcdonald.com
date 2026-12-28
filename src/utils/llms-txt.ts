@@ -1,3 +1,5 @@
+import type { PageEntry } from '@/features/pages/pages.types'
+
 import { getContactLinks } from '@/configs/global'
 import { MCP_PATH } from '@/features/mcp/mcp.constants'
 import { omitIndexPage, toPageSeo } from '@/features/pages/pages.utils'
@@ -10,15 +12,8 @@ type LlmsLink = {
   title: string
 }
 
-type LlmsPage = {
-  data: {
-    description?: string
-    seo?: {
-      description?: string
-    }
-    title: string
-  }
-  id: string
+type LlmsPage = Pick<PageEntry, 'id'> & {
+  data: Pick<PageEntry['data'], 'description' | 'seo' | 'title'>
 }
 
 type LlmsResume = {

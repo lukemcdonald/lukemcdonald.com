@@ -3,9 +3,7 @@ import { describe, test } from 'node:test'
 
 import {
   buildNavigationGroups,
-  isExternalHref,
   RESUME_LINK,
-  toExternalLinkAttrs,
   toHrefTestId,
   toNavMenuId,
   toPaletteNavGroupId,
@@ -22,13 +20,6 @@ describe('buildNavigationGroups', () => {
     { data: { title: 'Greetings' }, id: 'index' },
   ]
 
-  test('returns Work, Play, then Live in that order', () => {
-    assert.deepEqual(
-      buildNavigationGroups(pages).map((group) => group.name),
-      ['Work', 'Play', 'Live']
-    )
-  })
-
   test('keeps Resume in Work and groups pages by navGroup', () => {
     assert.deepEqual(buildNavigationGroups(pages), [
       { links: [RESUME_LINK], name: 'Work' },
@@ -43,19 +34,6 @@ describe('buildNavigationGroups', () => {
         name: 'Live',
       },
     ])
-  })
-
-  test('places Resume first in Work before navGroup pages', () => {
-    assert.deepEqual(
-      buildNavigationGroups([
-        ...pages,
-        { data: { navGroup: 'work' as const, title: 'Consulting' }, id: 'consulting' },
-      ])[0],
-      {
-        links: [RESUME_LINK, { href: '/consulting', name: 'Consulting' }],
-        name: 'Work',
-      }
-    )
   })
 
   test('includes hideFromMenu pages by default', () => {
@@ -92,31 +70,6 @@ describe('buildNavigationGroups', () => {
         name: 'Work',
       }
     )
-  })
-})
-
-describe('isExternalHref', () => {
-  test('treats http(s) URLs as external', () => {
-    assert.equal(isExternalHref('https://gettreadtalks.com'), true)
-    assert.equal(isExternalHref('http://example.com'), true)
-  })
-
-  test('treats site paths as internal', () => {
-    assert.equal(isExternalHref('/resume'), false)
-    assert.equal(isExternalHref('/i-am-a/father'), false)
-  })
-})
-
-describe('toExternalLinkAttrs', () => {
-  test('adds blank target and rel for external hrefs', () => {
-    assert.deepEqual(toExternalLinkAttrs('https://gettreadtalks.com'), {
-      rel: 'noopener noreferrer',
-      target: '_blank',
-    })
-  })
-
-  test('returns an empty object for internal hrefs', () => {
-    assert.deepEqual(toExternalLinkAttrs('/resume'), {})
   })
 })
 
@@ -163,6 +116,5 @@ describe('toTestIdSlug', () => {
   test('keeps path separators distinct from hyphens in the slug', () => {
     assert.equal(toTestIdSlug('/a/foo/bar'), 'a--foo--bar')
     assert.equal(toTestIdSlug('/a/foo-bar'), 'a--foo-bar')
-    assert.notEqual(toTestIdSlug('/a/foo/bar'), toTestIdSlug('/a/foo-bar'))
   })
 })

@@ -5,13 +5,7 @@ const binders = new WeakMap<Element, AbortController>()
 
 function closeOpenMenus() {
   for (const dialog of document.querySelectorAll<HTMLDialogElement>('[data-mobile-menu-dialog]')) {
-    if (dialog.open) {
-      dialog.close()
-    }
-  }
-
-  for (const header of document.querySelectorAll<HTMLElement>('header[data-mobile-menu-open]')) {
-    delete header.dataset.mobileMenuOpen
+    dialog.close()
   }
 }
 
@@ -47,18 +41,12 @@ function bindMenu(root: Element) {
   }
 
   const closeDialog = () => {
-    if (dialog.open) {
-      dialog.close()
-    }
+    dialog.close()
   }
 
   trigger.addEventListener(
     'click',
     () => {
-      if (dialog.open) {
-        return
-      }
-
       syncSettings(root)
       placeCloseButton(closeButton, trigger)
       dialog.showModal()
