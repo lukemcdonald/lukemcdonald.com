@@ -1,5 +1,5 @@
-import type { CommandPaletteNavItem } from './types'
 import type { HighlightedCommand } from './utils'
+import type { MenuLinkItem } from '@/features/navigation/navigation.types'
 
 import { navigate } from 'astro:transitions/client'
 
@@ -29,7 +29,6 @@ import {
   formatPaletteFooterLabel,
   formatPaletteFooterShortcut,
   formatSecretsProgressLabel,
-  getFoundEggs,
   getHighlightedCommand,
   isPaletteBackKey,
   isSecretsShortcut,
@@ -54,7 +53,7 @@ type Palette = {
   list: HTMLElement | null
   listSizer: HTMLElement | null
   main: HTMLElement | null
-  navItems: CommandPaletteNavItem[]
+  navItems: MenuLinkItem[]
   navList: HTMLElement | null
   root: Element
   secrets: HTMLElement | null
@@ -80,9 +79,7 @@ function closeOpenPalettes() {
   for (const dialog of document.querySelectorAll<HTMLDialogElement>(
     '[data-command-palette-dialog]'
   )) {
-    if (dialog.open) {
-      dialog.close()
-    }
+    dialog.close()
   }
 }
 
@@ -92,12 +89,8 @@ function getVisibleItems(palette: Palette) {
   return [...palette.root.querySelectorAll<HTMLElement>(selector)].filter((item) => !item.hidden)
 }
 
-function isEggNameMatch(name: string, needle: string) {
-  return needle === '' || name.includes(needle)
-}
-
 function isFoundEgg(id: string, foundIds: readonly string[], name: string, needle: string) {
-  return foundIds.includes(id) && isEggNameMatch(name, needle)
+  return foundIds.includes(id) && name.includes(needle)
 }
 
 function syncEggButton(
@@ -115,7 +108,6 @@ function syncEggButton(
 
 function syncEggs(palette: Palette, query: string) {
   const foundIds = getFoundEasterEggIds()
-  const foundEggs = getFoundEggs(palette.eggs, foundIds)
   const needle = query.trim().toLowerCase()
   const activeId = getActiveEasterEggId()
 
@@ -125,12 +117,12 @@ function syncEggs(palette: Palette, query: string) {
 
   if (palette.secretsTitle) {
     palette.secretsTitle.textContent = formatSecretsProgressLabel(
-      foundEggs.length,
+      foundIds.length,
       palette.eggs.length
     )
   }
 
-  syncFooterHint(palette, foundEggs.length, palette.eggs.length)
+  syncFooterHint(palette, foundIds.length, palette.eggs.length)
 }
 
 function syncFooterHint(palette: Palette, foundCount: number, totalCount: number) {
@@ -149,7 +141,7 @@ function filterNavItems(root: Element, needle: string) {
   for (const item of root.querySelectorAll<HTMLAnchorElement>('[data-palette-nav]')) {
     const name = item.dataset.name ?? ''
 
-    item.hidden = needle !== '' && !name.includes(needle)
+    item.hidden = !name.includes(needle)
   }
 }
 
@@ -177,24 +169,13 @@ function resolveActiveIndex(palette: Palette, items: HTMLElement[], highlightedH
   }
 }
 
-function setItemHighlight(item: HTMLElement, highlighted: boolean) {
-  item.toggleAttribute('data-palette-highlighted', highlighted)
-  toggleClasses(item, PALETTE_CHROME.activeFill, highlighted)
-}
-
 function syncActiveStyles(items: HTMLElement[], activeIndex: number) {
   for (const [index, item] of items.entries()) {
     const isActive = index === activeIndex
 
     item.setAttribute('aria-selected', isActive ? 'true' : 'false')
-    setItemHighlight(item, isActive)
+    toggleClasses(item, PALETTE_CHROME.activeFill, isActive)
   }
-}
-
-function getResultsList(palette: Palette) {
-  const selector = isSecretsPage(palette) ? '[data-palette-secrets-list]' : '[data-palette-results]'
-
-  return palette.root.querySelector<HTMLElement>(selector)
 }
 
 function setActiveDescendant(input: HTMLInputElement, activeId: string | undefined) {
@@ -206,17 +187,12 @@ function setActiveDescendant(input: HTMLInputElement, activeId: string | undefin
   input.setAttribute('aria-activedescendant', activeId)
 }
 
-function syncComboboxControls(palette: Palette) {
-  const listId = getResultsList(palette)?.id
-
-  if (listId) {
-    palette.input.setAttribute('aria-controls', listId)
-  }
-}
-
 function syncCombobox(palette: Palette, items: HTMLElement[]) {
+  palette.input.setAttribute(
+    'aria-controls',
+    isSecretsPage(palette) ? 'command-palette-secrets-list' : 'command-palette-results'
+  )
   palette.input.setAttribute('aria-expanded', palette.dialog.open ? 'true' : 'false')
-  syncComboboxControls(palette)
   setActiveDescendant(palette.input, items[palette.state.activeIndex]?.id)
 }
 
@@ -318,10 +294,7 @@ function openPaletteSecrets(palette: Palette) {
     return
   }
 
-  if (!palette.dialog.open) {
-    openPalette(palette)
-  }
-
+  openPalette(palette)
   showPalettePage(palette, SECRETS_PAGE)
 }
 
@@ -330,9 +303,7 @@ function closePalette(palette: Palette, options?: CloseOptions) {
     palette.state.skipCloseSound = true
   }
 
-  if (palette.dialog.open) {
-    palette.dialog.close()
-  }
+  palette.dialog.close()
 }
 
 function openPalette(palette: Palette) {
@@ -384,9 +355,7 @@ function selectActive(palette: Palette) {
   applyHighlightedCommand(
     {
       close: () => closePalette(palette, { silent: true }),
-      navigate: (href: string) => {
-        navigate(href)
-      },
+      navigate,
       onPreferenceApplied: () => syncList(palette),
       setThemeColor,
       setThemeMode,
@@ -600,16 +569,6 @@ function bindEggButton(palette: Palette, button: HTMLButtonElement, signal: Abor
   )
 }
 
-function bindBackdropClose(palette: Palette, signal: AbortSignal) {
-  bindDialogBackdropClose(
-    palette.dialog,
-    () => {
-      closePalette(palette)
-    },
-    signal
-  )
-}
-
 function bindListHeight(palette: Palette, signal: AbortSignal) {
   if (!palette.listSizer) {
     return
@@ -625,7 +584,7 @@ function bindListHeight(palette: Palette, signal: AbortSignal) {
 
 function bindPaletteEvents(palette: Palette, signal: AbortSignal) {
   palette.trigger.addEventListener('click', () => openPalette(palette), { signal })
-  bindBackdropClose(palette, signal)
+  bindDialogBackdropClose(palette.dialog, () => closePalette(palette), signal)
   palette.dialog.addEventListener('cancel', (event) => handleDialogCancel(event, palette), {
     signal,
   })
