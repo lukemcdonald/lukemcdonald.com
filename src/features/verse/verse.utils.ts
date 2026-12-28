@@ -12,8 +12,8 @@ const FALLBACK_CACHE_CONTROL = 'public, s-maxage=60'
 const REQUEST_TIMEOUT_MS = 8000
 const S_MAXAGE_SECONDS = 4 * 60 * 60
 
-export function buildYouVersionVerseUrl(usfm: string, version = 'BSB') {
-  return `https://www.bible.com/bible/${YOUVERSION_BSB_ID}/${usfm}.${version}`
+export function buildYouVersionVerseUrl(usfm: string) {
+  return `https://www.bible.com/bible/${YOUVERSION_BSB_ID}/${usfm}.BSB`
 }
 
 export function getDayOfYear(date: Date) {
@@ -39,13 +39,13 @@ export function isVerse(value: unknown): value is Verse {
   )
 }
 
-export function secondsUntilUtcMidnight(now = new Date()) {
+function secondsUntilUtcMidnight(now: Date) {
   const next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1)
 
   return Math.max(1, Math.floor((next - now.getTime()) / 1000))
 }
 
-export function formatVerseCacheControl(now = new Date()) {
+export function formatVerseCacheControl(now: Date) {
   const untilMidnight = secondsUntilUtcMidnight(now)
   const sMaxAge = Math.min(untilMidnight, S_MAXAGE_SECONDS)
 
@@ -78,13 +78,11 @@ export function formatVerseLead(source: Verse['source']) {
 
 type VerseFetch = (url: string, init?: RequestInit) => Promise<Response>
 
-export async function fetchTodayVerse(
-  options: {
-    appKey?: string
-    fetch?: VerseFetch
-    now?: Date
-  } = {}
-): Promise<Verse> {
+export async function fetchTodayVerse(options: {
+  appKey?: string
+  fetch?: VerseFetch
+  now?: Date
+}): Promise<Verse> {
   const { appKey, fetch: fetchFn = globalThis.fetch, now = new Date() } = options
 
   if (!appKey) {
@@ -106,33 +104,14 @@ function asRecord(value: unknown): Record<string, unknown> | undefined {
   return value as Record<string, unknown>
 }
 
-function readPassage(value: unknown): { content: string; reference: string } | undefined {
-  const record = asRecord(value)
-  const content = record?.content
-  const reference = record?.reference
+function readText(value: unknown, key: string) {
+  const text = asRecord(value)?.[key]
 
-  if (typeof content !== 'string' || content.trim() === '') {
-    return
+  if (typeof text !== 'string' || text.trim() === '') {
+    throw new Error(`missing ${key}`)
   }
 
-  if (typeof reference !== 'string' || reference.trim() === '') {
-    return
-  }
-
-  return {
-    content: content.trim(),
-    reference: reference.trim(),
-  }
-}
-
-function readPassageId(value: unknown): string | undefined {
-  const passageId = asRecord(value)?.passage_id
-
-  if (typeof passageId !== 'string' || passageId.trim() === '') {
-    return
-  }
-
-  return passageId.trim()
+  return text.trim()
 }
 
 async function requestJson(fetchFn: VerseFetch, url: string, appKey: string) {
@@ -152,34 +131,22 @@ async function requestJson(fetchFn: VerseFetch, url: string, appKey: string) {
 }
 
 async function loadYouVersionVerse(appKey: string, fetchFn: VerseFetch, now: Date) {
-  const passageId = readPassageId(
-    await requestJson(
-      fetchFn,
-      `${YOUVERSION_API_ORIGIN}/verse-of-the-days/${getDayOfYear(now)}`,
-      appKey
-    )
+  const verseOfTheDay = await requestJson(
+    fetchFn,
+    `${YOUVERSION_API_ORIGIN}/verse-of-the-days/${getDayOfYear(now)}`,
+    appKey
   )
-
-  if (!passageId) {
-    throw new Error('missing passage_id')
-  }
-
-  const passage = readPassage(
-    await requestJson(
-      fetchFn,
-      `${YOUVERSION_API_ORIGIN}/bibles/${YOUVERSION_BSB_ID}/passages/${passageId}`,
-      appKey
-    )
+  const passageId = readText(verseOfTheDay, 'passage_id')
+  const passage = await requestJson(
+    fetchFn,
+    `${YOUVERSION_API_ORIGIN}/bibles/${YOUVERSION_BSB_ID}/passages/${passageId}`,
+    appKey
   )
-
-  if (!passage) {
-    throw new Error('missing passage')
-  }
 
   return {
-    reference: passage.reference,
+    reference: readText(passage, 'reference'),
     source: 'api' as const,
-    text: passage.content,
+    text: readText(passage, 'content'),
     url: buildYouVersionVerseUrl(passageId),
   }
 }
