@@ -18,7 +18,7 @@ export async function getStaticPaths() {
 
 const { page } = Astro.props
 
-const { description, image, imageAlt, modDate, pubDate, subtitle, title } = page.data
+const { date: pubDate, description, image, imageAlt, subtitle, title, updated: modDate } = page.data
 const { Content } = await render(page)
 const { description: seoDescription, ogImage, title: seoTitle } = toPageSeo(page)
 ---

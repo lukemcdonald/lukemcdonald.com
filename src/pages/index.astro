@@ -14,7 +14,7 @@ if (!page) {
   return new Response(null, { status: 404 })
 }
 
-const { image, imageAlt, modDate, pubDate, subtitle, title } = page.data
+const { date: pubDate, image, imageAlt, subtitle, title, updated: modDate } = page.data
 const { description: seoDescription, ogImage, title: seoTitle } = toPageSeo(page)
 
 const { Content } = await render(page)

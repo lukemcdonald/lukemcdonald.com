@@ -9,9 +9,6 @@ export const GET: APIRoute = async () => {
   const verse = await loadTodayVerse()
 
   return Response.json(verse, {
-    headers: {
-      ...buildVerseCacheHeaders(verse.source),
-      'Content-Type': 'application/json',
-    },
+    headers: buildVerseCacheHeaders(verse.source),
   })
 }
