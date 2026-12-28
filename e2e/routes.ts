@@ -44,10 +44,6 @@ function loadContentRoutes(): SiteRoute[] {
     .map(toContentRoute)
 }
 
-function compareRoutes(a: SiteRoute, b: SiteRoute) {
-  return a.path.localeCompare(b.path)
-}
-
-export const ROUTES: SiteRoute[] = [...loadContentRoutes(), ...STANDALONE_ROUTES].toSorted(
-  compareRoutes
+export const ROUTES: SiteRoute[] = [...loadContentRoutes(), ...STANDALONE_ROUTES].toSorted((a, b) =>
+  a.path.localeCompare(b.path)
 )

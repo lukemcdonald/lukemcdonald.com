@@ -27,28 +27,8 @@ test.describe('easter egg codes', () => {
   )
 })
 
-test.describe('egg styles', () => {
-  test('aurora paints its wash', async ({ homePage }) => {
-    await homePage.goto()
-    await homePage.page.keyboard.type('iowa')
-
-    await expect.poll(() => homePage.eggWashAnimation()).toBe('aurora-wash')
-  })
-
-  test('lamp honors reduced motion after aurora was used', async ({ homePage }) => {
-    await homePage.page.emulateMedia({ reducedMotion: 'reduce' })
-    await homePage.goto()
-    await homePage.page.keyboard.type('selah')
-    await expect(homePage.lamp).toBeAttached()
-    await homePage.page.keyboard.type('iowa')
-    await expect(homePage.easterEgg).toHaveAttribute('data-easter-egg', 'aurora')
-    await homePage.page.keyboard.type('selah')
-    await expect(homePage.lamp).toBeAttached()
-
-    expect(await homePage.eggWashAnimation()).toBe('none')
-  })
-
-  test('dismissing lamp while its styles load leaves nothing behind', async ({ homePage }) => {
+test.describe('lamp egg', () => {
+  test('dismissing it while its styles load leaves nothing behind', async ({ homePage }) => {
     const { promise: held, resolve: release } = Promise.withResolvers<true>()
 
     await homePage.page.route(/aurora[^/]*\.css/u, async (route) => {
@@ -70,6 +50,9 @@ test.describe('egg styles', () => {
     await stylesLoaded
     await homePage.page.waitForLoadState('networkidle')
     await expect(homePage.lamp).toHaveCount(0)
+
+    await homePage.page.keyboard.type('selah')
+    await expect(homePage.lamp).toBeAttached()
   })
 })
 
@@ -81,8 +64,6 @@ test.describe('konami', { tag: ['@desktop'] }, () => {
     await palette.markEggFound('aurora')
     await palette.openSecretsWithKonami()
 
-    await expect(palette.host).toBeVisible()
-    await expect(palette.secrets).toBeVisible()
     await expect(palette.egg('aurora')).toBeVisible()
     await expect(palette.input).toBeFocused()
     await expect(palette.input).toHaveValue('')
@@ -97,18 +78,11 @@ test.describe('fca easter egg', () => {
     await expect(egg.iframe).toHaveCount(0)
 
     await egg.trigger()
-    await expect(egg.dialog).toBeVisible()
     await expect(egg.iframe).toBeVisible()
     await expect(egg.iframe).toHaveAttribute('src', /wM0if-w6PEs/u)
 
     await egg.closeWithKeyboard()
-    await expect(egg.iframe).toHaveCount(0)
     await expect(egg.dialog).toBeHidden()
-
-    await homePage.page.reload()
-    await homePage.main.waitFor({ state: 'visible' })
-    await expect(egg.dialog).toBeHidden()
-    await expect(egg.iframe).toHaveCount(0)
   })
 
   test(

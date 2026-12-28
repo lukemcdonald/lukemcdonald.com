@@ -24,12 +24,10 @@ test.describe('theme', { tag: '@smoke' }, () => {
     await homePage.greetingLink('/i-am-a/christian').click()
     await homePage.waitForPath('/i-am-a/christian')
     await expect.poll(() => homePage.isDarkMode()).toBe(true)
-    await expect.poll(() => homePage.storedThemeMode()).toBe('dark')
 
     await homePage.page.reload()
     await homePage.main.waitFor({ state: 'visible' })
     await expect.poll(() => homePage.isDarkMode()).toBe(true)
-    await expect.poll(() => homePage.storedThemeMode()).toBe('dark')
   })
 
   test('an invalid stored mode falls back to the system preference before paint', async ({

@@ -31,7 +31,7 @@ Specs import `test` and `expect` from `../fixtures`, never from `@playwright/tes
 - Route-specific pages add only locators that route needs.
 - Keep public methods limited to what specs call. Fallow reports unused exports.
 
-`goto({ path, theme })` uses a one-shot `addInitScript` to seed `localStorage` before the first load so axe can sweep light and dark without driving the appearance UI. Later navigations in the same tab do not overwrite a choice the UI made.
+`goto({ path, theme })` uses `addInitScript` to seed `localStorage` before each load so axe can sweep light and dark without driving the appearance UI.
 
 ### Routes
 
@@ -97,7 +97,7 @@ pnpm exec playwright show-report
 pnpm exec playwright test --trace on
 ```
 
-Default and PR set (`E2E_BROWSERS=pr`): Chromium and Pixel 5. `E2E_BROWSERS=full` adds Firefox and WebKit (without axe). CI uses the same env.
+Default and PR set (`E2E_BROWSERS=pr` or any value other than `full`): Chromium and Pixel 5. `E2E_BROWSERS=full` adds Firefox and WebKit (without axe). CI uses the same env.
 
 The suite tests a local production build. `reuseExistingServer` is on locally. The suite listens on `E2E_PORT` (default `4173`), not the Astro dev port (`3000`). If that URL is already served, the suite reuses it; otherwise `webServer` runs `pnpm build && pnpm preview:static`. `PLAYWRIGHT_BASE_URL` overrides the origin and skips the local preview server.
 
@@ -108,5 +108,3 @@ For a CI failure, download the `playwright-report` artifact and open it with `pn
 `.github/workflows/ci.yml` runs on `pull_request` and `push` to `main` (validate, audit, E2E). The E2E job lives in `.github/workflows/e2e.yml` and is reused via `workflow_call`. The Playwright image tag is read from `@playwright/test` in `pnpm-lock.yaml`, so Dependabot bumps need no workflow edit. `E2E_BROWSERS` is `pr` on pull requests and `full` on `main`. GitHub nests reusable jobs, so the CI check is `CI / E2E / Playwright`.
 
 Manual runs use the same file (`workflow_dispatch`) as `End-to-end tests / Playwright`.
-
-`playwright.config.ts` treats `E2E_BROWSERS === 'full'` as the full project list and every other value as the PR set.

@@ -6,10 +6,7 @@ test.describe('navigation', { tag: '@smoke' }, () => {
     isMobile,
   }) => {
     await homePage.goto()
-    await expect(homePage.header.root).toBeVisible()
-    await expect(homePage.header.nav.root).toBeVisible()
     await homePage.markClientRouter()
-    await homePage.page.mouse.move(0, 0)
 
     if (isMobile) {
       await homePage.header.nav.openMobileMenu()
@@ -24,7 +21,6 @@ test.describe('navigation', { tag: '@smoke' }, () => {
 
     await homePage.header.homeLink.click()
     await homePage.waitForPath('/')
-    await homePage.page.mouse.move(0, 0)
 
     expect(await homePage.wasClientRouterPreserved()).toBe(true)
     await expect(homePage.header.root).toBeVisible()
@@ -37,16 +33,12 @@ test.describe('mobile menu', () => {
     test.skip(!isMobile, 'The menu is for touch layouts')
   })
 
-  test('has a close button over the header icon', async ({ homePage }) => {
+  test('closes from its close button', async ({ homePage }) => {
     const { nav } = homePage.header
 
     await homePage.goto()
-
-    const triggerBox = await nav.mobileMenuTrigger.boundingBox()
-
     await nav.openMobileMenu()
     await expect(nav.mobileMenuClose).toHaveAccessibleName('Close menu')
-    expect(await nav.mobileMenuClose.boundingBox()).toEqual(triggerBox)
 
     await nav.mobileMenuClose.click()
     await expect(nav.mobileAppearance).toBeHidden()

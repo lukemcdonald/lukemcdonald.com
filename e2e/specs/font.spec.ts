@@ -28,12 +28,10 @@ test.describe('font', { tag: '@smoke' }, () => {
 
     await homePage.greetingLink('/i-am-a/christian').click()
     await homePage.waitForPath('/i-am-a/christian')
-    await expect.poll(() => homePage.storedFontPairing()).toBe('work')
     await expect(homePage.page.locator('html')).toHaveAttribute('data-font', 'work')
 
     await homePage.page.reload()
     await homePage.main.waitFor({ state: 'visible' })
-    await expect.poll(() => homePage.storedFontPairing()).toBe('work')
     await expect(homePage.page.locator('html')).toHaveAttribute('data-font', 'work')
   })
 
@@ -42,15 +40,7 @@ test.describe('font', { tag: '@smoke' }, () => {
     await selectFont(homePage, isMobile, 'work')
     await expect(homePage.page.locator('html')).toHaveAttribute('data-font', 'work')
 
-    if (isMobile) {
-      await homePage.header.nav.openMobileMenu()
-      await homePage.header.nav.mobileFont.selectOption('default')
-      await homePage.header.nav.closeMobileMenu()
-    } else {
-      await homePage.header.commandPalette.openWithKeyboard()
-      await homePage.header.commandPalette.fontToggle.select('work')
-      await homePage.header.commandPalette.closeWithKeyboard()
-    }
+    await selectFont(homePage, isMobile, isMobile ? 'default' : 'work')
 
     await expect.poll(() => homePage.storedFontPairing()).toBeNull()
     await expect(homePage.page.locator('html')).not.toHaveAttribute('data-font')

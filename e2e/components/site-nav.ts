@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test'
 
-import { navLinkTestId, navMenuTestId, TEST_ID } from '../constants'
+import { toNavMenuId } from '../../src/features/navigation/navigation.utils'
+import { navLinkTestId, TEST_ID } from '../constants'
 
 export class SiteNav {
   readonly desktopNav
@@ -15,7 +16,7 @@ export class SiteNav {
 
   constructor(page: Page) {
     this.desktopNav = page.getByTestId(TEST_ID.desktopNav)
-    this.liveMenuTrigger = this.desktopNav.getByTestId(navMenuTestId('Live'))
+    this.liveMenuTrigger = this.desktopNav.getByTestId(toNavMenuId('Live'))
     this.mobileMenu = page.getByTestId(TEST_ID.mobileMenu)
     this.mobileAppearance = this.mobileMenu.getByTestId(TEST_ID.mobileAppearance)
     this.mobileFont = this.mobileMenu.getByTestId(TEST_ID.mobileFont)
