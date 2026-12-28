@@ -1,8 +1,4 @@
-import {
-  toHrefTestId,
-  toNavMenuId,
-  toPaletteNavGroupId,
-} from '../src/features/navigation/navigation.utils'
+import { toHrefTestId } from '../src/features/navigation/navigation.utils'
 
 export const TEST_ID = {
   commandPalette: 'command-palette',
@@ -35,11 +31,8 @@ export const TEST_ID = {
   siteNav: 'site-nav',
   skipLink: 'skip-link',
   themeToggle: 'theme-toggle',
-  verse: 'verse',
   verseSkeleton: 'verse-skeleton',
 } as const
-
-export const THEME_SEED_LOCK_KEY = '__e2e-theme-seeded'
 
 export const WCAG_TAGS = [
   'wcag2a',
@@ -52,10 +45,6 @@ export const WCAG_TAGS = [
 
 export function commandPaletteEggTestId(id: string): string {
   return `command-palette-egg-${id}`
-}
-
-export function commandPaletteNavGroupTestId(name: string): string {
-  return toPaletteNavGroupId(name)
 }
 
 export function commandPalettePageTestId(href: string): string {
@@ -72,10 +61,6 @@ export function greetingLinkTestId(href: string): string {
 
 export function navLinkTestId(href: string): string {
   return toHrefTestId('nav-link', href)
-}
-
-export function navMenuTestId(name: string): string {
-  return toNavMenuId(name)
 }
 
 export function themeOptionTestId(mode: string): string {

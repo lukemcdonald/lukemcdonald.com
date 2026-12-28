@@ -1,24 +1,25 @@
+import type { ThemeMode } from '../../src/components/Settings/ThemeMode/constants'
 import type { Page } from '@playwright/test'
 
+import { toPaletteNavGroupId } from '../../src/features/navigation/navigation.utils'
 import { STORAGE_KEYS } from '../../src/utils/storage'
-import { commandPaletteEggTestId, commandPaletteNavGroupTestId, TEST_ID } from '../constants'
-import { FontToggle } from './font-toggle'
-import { ThemeToggle } from './theme-toggle'
+import { commandPaletteEggTestId, fontOptionTestId, TEST_ID, themeOptionTestId } from '../constants'
+import { OptionToggle } from './option-toggle'
 
 export class CommandPalette {
   readonly dialog
-  readonly fontToggle: FontToggle
+  readonly fontToggle: OptionToggle<string>
   readonly host
   readonly input
   readonly page: Page
   readonly secrets
   readonly selectedOptions
-  readonly themeToggle: ThemeToggle
+  readonly themeToggle: OptionToggle<ThemeMode>
   readonly trigger
 
   constructor(page: Page) {
     this.dialog = page.getByTestId(TEST_ID.commandPalette)
-    this.fontToggle = new FontToggle(page)
+    this.fontToggle = new OptionToggle(page, TEST_ID.fontToggle, fontOptionTestId)
     this.host = page.getByTestId(TEST_ID.commandPaletteDialog)
     this.input = page.getByTestId(TEST_ID.commandPaletteInput)
     this.page = page
@@ -27,7 +28,7 @@ export class CommandPalette {
       .getByTestId(TEST_ID.commandPalette)
       .getByTestId(/^command-palette-page-/u)
       .and(page.locator('[aria-selected="true"]'))
-    this.themeToggle = new ThemeToggle(page)
+    this.themeToggle = new OptionToggle(page, TEST_ID.themeToggle, themeOptionTestId)
     this.trigger = page.getByTestId(TEST_ID.commandPaletteTrigger)
   }
 
@@ -55,7 +56,7 @@ export class CommandPalette {
   }
 
   navGroup(name: string) {
-    return this.page.getByTestId(commandPaletteNavGroupTestId(name))
+    return this.page.getByTestId(toPaletteNavGroupId(name))
   }
 
   async openSecretsWithKeyboard() {

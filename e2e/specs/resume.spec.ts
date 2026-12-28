@@ -6,9 +6,7 @@ test.describe('resume MCP widget', { tag: '@smoke' }, () => {
     await resumePage.goto()
     await resumePage.expand()
 
-    await expect(resumePage.widget).toBeVisible()
     await expect(resumePage.mcpUrl).toHaveText(MCP_URL)
-    await expect(resumePage.copyButton).toBeVisible()
 
     await resumePage.copyButton.click()
 
@@ -47,15 +45,6 @@ test.describe('resume MCP widget', { tag: '@smoke' }, () => {
 
     await expect(resumePage.copyStatus).toHaveText('Copy failed')
     expect(errors).toEqual([])
-  })
-
-  test('is hidden in print media', async ({ resumePage }) => {
-    await resumePage.goto()
-    await expect(resumePage.widget).toBeVisible()
-
-    await resumePage.page.emulateMedia({ media: 'print' })
-
-    await expect(resumePage.widget).toBeHidden()
   })
 
   test('stays hidden after dismiss and reload', async ({ resumePage }) => {

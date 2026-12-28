@@ -1,11 +1,8 @@
-type AxeViolation = {
-  help: string
-  id: string
-  impact?: string | null
-  nodes: { target: unknown }[]
-}
+import type { AxeBuilder } from '@axe-core/playwright'
 
-export function summarizeViolations(violations: AxeViolation[]) {
+type AxeResults = Awaited<ReturnType<AxeBuilder['analyze']>>
+
+export function summarizeViolations(violations: AxeResults['violations']) {
   return violations.map((violation) => {
     return {
       help: violation.help,

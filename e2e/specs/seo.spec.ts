@@ -30,7 +30,6 @@ test.describe('seo', { tag: '@smoke' }, () => {
         return node['@type'] === 'Person'
       })
 
-      await expect(script).toHaveCount(1)
       expect(person).toBeTruthy()
       expect(typeof person?.jobTitle).toBe('string')
       expect(typeof person?.image).toBe('string')

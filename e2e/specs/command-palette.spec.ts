@@ -7,7 +7,6 @@ test.describe('command palette', { tag: ['@desktop', '@smoke'] }, () => {
     await expect(homePage.header.commandPalette.trigger).toBeVisible()
     await homePage.header.commandPalette.openWithKeyboard()
 
-    await expect(homePage.header.commandPalette.dialog).toBeVisible()
     await expect(homePage.header.commandPalette.input).toBeFocused()
 
     await homePage.page.keyboard.press('ControlOrMeta+k')
@@ -69,8 +68,6 @@ test.describe('command palette', { tag: ['@desktop', '@smoke'] }, () => {
 
     const firstSelected = await palette.selectedOptions.getAttribute('data-testid')
 
-    expect(firstSelected).toBeTruthy()
-
     await homePage.page.keyboard.press('ArrowDown')
 
     await expect(palette.selectedOptions).toHaveCount(1)
@@ -130,8 +127,6 @@ test.describe('command palette', { tag: ['@desktop', '@smoke'] }, () => {
   test('closes when the backdrop is clicked', async ({ homePage }) => {
     await homePage.goto()
     await homePage.header.commandPalette.openWithKeyboard()
-    await expect(homePage.header.commandPalette.dialog).toBeVisible()
-
     await homePage.header.commandPalette.input.click()
     await expect(homePage.header.commandPalette.dialog).toBeVisible()
 

@@ -5,7 +5,7 @@ import { STORAGE_KEYS } from '../../src/utils/storage'
 import { FcaEgg } from '../components/fca-egg'
 import { SiteHeader } from '../components/site-header'
 import { SkipLink } from '../components/skip-link'
-import { TEST_ID, THEME_SEED_LOCK_KEY } from '../constants'
+import { TEST_ID } from '../constants'
 
 export class BasePage {
   readonly easterEgg
@@ -30,26 +30,15 @@ export class BasePage {
     this.skipLink = new SkipLink(page)
   }
 
-  eggWashAnimation() {
-    return this.page.evaluate(() => {
-      return getComputedStyle(document.documentElement, '::before').animationName
-    })
-  }
-
   async goto(options: { path?: string; theme?: SiteTheme } = {}) {
     const path = options.path ?? this.path
 
     if (options.theme) {
       await this.page.addInitScript(
-        ({ key, lockKey, theme }) => {
-          if (sessionStorage.getItem(lockKey)) {
-            return
-          }
-
+        ({ key, theme }) => {
           localStorage.setItem(key, theme)
-          sessionStorage.setItem(lockKey, '1')
         },
-        { key: STORAGE_KEYS.themeMode, lockKey: THEME_SEED_LOCK_KEY, theme: options.theme }
+        { key: STORAGE_KEYS.themeMode, theme: options.theme }
       )
     }
 

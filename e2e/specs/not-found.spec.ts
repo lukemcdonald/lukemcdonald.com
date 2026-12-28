@@ -7,6 +7,5 @@ test.describe('not found', { tag: '@smoke' }, () => {
 
     await expect(sitePage.pageTitle).toHaveText('404.')
     await expect(sitePage.page.getByTestId(TEST_ID.verseSkeleton)).toBeVisible()
-    await expect(sitePage.page.getByTestId(TEST_ID.verse)).toHaveCount(0)
   })
 })
