@@ -2,11 +2,6 @@
 
 @layer utilities {
   .prose {
-    --font-weight-bold: 800;
-    --font-weight-semibold: 600;
-    --font-weight-normal: 400;
-    --font-weight-light: 300;
-
     --tw-prose-body: var(--color-primary-700);
     --tw-prose-bold: var(--color-primary-950);
     --tw-prose-bullets: var(--color-primary-400);

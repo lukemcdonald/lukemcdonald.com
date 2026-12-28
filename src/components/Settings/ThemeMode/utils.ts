@@ -36,10 +36,8 @@ function handleSystemPreferenceChange(event: MediaQueryListEvent) {
   }
 }
 
-export function watchSystemPreference(): () => void {
-  const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
-
-  mediaQuery.addEventListener('change', handleSystemPreferenceChange)
-
-  return () => mediaQuery.removeEventListener('change', handleSystemPreferenceChange)
+export function watchSystemPreference(): void {
+  window
+    .matchMedia('(prefers-color-scheme: dark)')
+    .addEventListener('change', handleSystemPreferenceChange)
 }

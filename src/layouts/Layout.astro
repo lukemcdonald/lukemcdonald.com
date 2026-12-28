@@ -11,12 +11,11 @@ export interface Props extends Omit<SeoMeta, 'canonicalUrl'> {
   bodyClass?: string
 }
 
-const { generator, props, site, url } = Astro
+const { props, site, url } = Astro
 
 const canonicalUrl = new URL(url.pathname, site ?? url).href
 
 const {
-  author = GLOBAL_CONFIG.author,
   bodyClass,
   dir = GLOBAL_CONFIG.dir,
   lang = GLOBAL_CONFIG.lang ?? 'en',
@@ -25,9 +24,7 @@ const {
 } = props
 
 const meta: SeoMeta = {
-  author,
   canonicalUrl,
-  dir,
   lang,
   title,
   ...siteMeta,
@@ -41,10 +38,7 @@ const webmcpPages = await loadWebMcpPages()
   dir={dir}
   lang={lang}
 >
-  <Head
-    generator={generator}
-    meta={meta}
-  />
+  <Head meta={meta} />
 
   <body class:list={{ [bodyClass!]: Boolean(bodyClass) }}>
     <a
@@ -106,7 +100,6 @@ const webmcpPages = await loadWebMcpPages()
       } from '@/components/Settings/ThemeMode/utils'
       import { applyThemeColor, applyThemeMode } from '@/utils/theme'
 
-      let cleanupWatcher: (() => void) | null = null
       let isFirstAstroPageLoad = true
 
       function setupTheme() {
@@ -114,12 +107,6 @@ const webmcpPages = await loadWebMcpPages()
         applyGlassLevel(getGlassLevel())
         applyThemeColor(getThemeColor())
         applyThemeMode(getEffectiveThemeMode())
-
-        if (cleanupWatcher) {
-          cleanupWatcher()
-        }
-
-        cleanupWatcher = watchSystemPreference()
       }
 
       function setup() {
@@ -138,18 +125,8 @@ const webmcpPages = await loadWebMcpPages()
         playSound('navigate')
       }
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', setup)
-      } else {
-        setup()
-      }
-
-      document.addEventListener('astro:before-preparation', () => {
-        if (cleanupWatcher) {
-          cleanupWatcher()
-          cleanupWatcher = null
-        }
-      })
+      setup()
+      watchSystemPreference()
 
       // Theme on swap (FOUC); sound on page-load only, once per navigation.
       document.addEventListener('astro:after-swap', setupTheme)
@@ -161,16 +138,6 @@ const webmcpPages = await loadWebMcpPages()
       type="application/json"
     ></script>
     <script>
-      function hasModelContext() {
-        if (!('modelContext' in document)) {
-          return false
-        }
-
-        const { modelContext } = document
-
-        return Boolean(modelContext && typeof modelContext.registerTool === 'function')
-      }
-
       async function loadWebMcp() {
         const [{ navigate }, webmcp] = await Promise.all([
           import('astro:transitions/client'),
@@ -185,7 +152,7 @@ const webmcpPages = await loadWebMcpPages()
         )
       }
 
-      if (hasModelContext()) {
+      if ('modelContext' in document) {
         void loadWebMcp()
       }
     </script>

@@ -68,7 +68,7 @@ export async function registerWebMcpTools(deps: WebMcpToolDeps) {
 }
 
 function getModelContext(): WebMCP.ModelContext | undefined {
-  if (typeof document === 'undefined' || !('modelContext' in document)) {
+  if (!('modelContext' in document)) {
     return
   }
 

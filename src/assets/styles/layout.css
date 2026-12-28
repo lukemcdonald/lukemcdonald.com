@@ -47,7 +47,6 @@
   @media (width >= theme(--breakpoint-lg)) {
     .entry {
       display: grid;
-      grid-area: entry;
       grid-template-columns: 1fr 1fr;
       grid-template-rows: 1.1fr 1.1fr 0.8fr;
       grid-template-areas:
@@ -57,10 +56,6 @@
     }
 
     .entry__body {
-      display: grid;
-      grid-area: entry__body;
-      grid-template-columns: 1.4fr 0.6fr;
-      grid-template-rows: 1.2fr 0.8fr;
       grid-template-areas:
         'entry__media entry__media'
         'entry__media entry__media';
@@ -72,10 +67,6 @@
 
     .entry__header {
       grid-area: entry__header;
-    }
-
-    .entry__media {
-      grid-area: entry__media;
     }
 
     .entry__nav {

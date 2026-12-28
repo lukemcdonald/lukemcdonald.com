@@ -26,13 +26,11 @@ import { STORAGE_KEYS } from '@/utils/storage'
 import { stripHtmlAndTruncate } from '@/utils/text'
 
 export interface Props {
-  generator?: string
   meta: SeoMeta
 }
 
-const { generator, meta } = Astro.props
+const { meta } = Astro.props
 const {
-  author,
   canonicalUrl,
   description: inDescription,
   heading,
@@ -43,7 +41,6 @@ const {
   title: inTitle,
 } = meta
 const isDevRoute = Astro.url.pathname.startsWith('/dev/')
-const googlebot = isDevRoute ? 'noindex' : 'index, follow'
 const robots = isDevRoute ? 'noindex' : 'index, follow, max-image-preview:large'
 
 const siteNameLower = GLOBAL_CONFIG.name.trim().toLowerCase()
@@ -53,12 +50,6 @@ const title = hasSiteName ? baseTitle : `${baseTitle} - ${GLOBAL_CONFIG.name}`
 
 const description = stripHtmlAndTruncate(inDescription, 160, '...')
 
-const defaultGlassLevel = DEFAULT_GLASS_LEVEL
-const defaultThemeColor = DEFAULT_THEME_COLOR
-const defaultThemeMode = DEFAULT_THEME_MODE
-const fontPairingCssScriptId = FONT_PAIRING_CSS_SCRIPT_ID
-const fontPairings = FONT_PAIRINGS
-const glassLevels = GLASS_LEVELS
 const metaForSeo: SeoMeta = { ...meta, description }
 const pairingCss = fontPairingCss()
 const pairingFontCss = fontPairingFacesCss((cssVariable) => {
@@ -72,13 +63,11 @@ const structuredData = buildGraphJsonLd(metaForSeo, {
   image: homeImageSrc ? new URL(homeImageSrc, GLOBAL_CONFIG.site.origin).href : undefined,
   jobTitle: resume.basics.label,
 })
-const themeColors = THEME_COLORS
-const themeModes = THEME_MODES
 ---
 
 <head>
   <script
-    id={fontPairingCssScriptId}
+    id={FONT_PAIRING_CSS_SCRIPT_ID}
     is:inline
     set:html={JSON.stringify(pairingFontCss)}
     type="application/json"
@@ -86,15 +75,15 @@ const themeModes = THEME_MODES
   <!-- Apply stored theme and easter egg before CSS to prevent flash. -->
   <script
     define:vars={{
-      defaultGlassLevel,
-      defaultThemeColor,
-      defaultThemeMode,
-      fontPairingCssScriptId,
-      fontPairings,
-      glassLevels,
+      defaultGlassLevel: DEFAULT_GLASS_LEVEL,
+      defaultThemeColor: DEFAULT_THEME_COLOR,
+      defaultThemeMode: DEFAULT_THEME_MODE,
+      fontPairingCssScriptId: FONT_PAIRING_CSS_SCRIPT_ID,
+      fontPairings: FONT_PAIRINGS,
+      glassLevels: GLASS_LEVELS,
       STORAGE_KEYS,
-      themeColors,
-      themeModes,
+      themeColors: THEME_COLORS,
+      themeModes: THEME_MODES,
     }}
     is:inline
   >
@@ -120,19 +109,15 @@ const themeModes = THEME_MODES
       const storedFont = localStorage.getItem(STORAGE_KEYS.font)
       if (fontPairings.includes(storedFont)) {
         html.dataset.font = storedFont
-        try {
-          const cssNode = document.querySelector(`#${fontPairingCssScriptId}`)
-          const pairingFontCss = JSON.parse(cssNode?.textContent || '{}')
-          const css = pairingFontCss[storedFont]
-          const styleId = `font-pairing-${storedFont}`
-          if (css && !document.querySelector(`#${styleId}`)) {
-            const style = document.createElement('style')
-            style.id = styleId
-            style.textContent = css
-            document.head.append(style)
-          }
-        } catch {
-          // Font pairing CSS is optional; fall back to default fonts
+        const cssNode = document.querySelector(`#${fontPairingCssScriptId}`)
+        const pairingFontCss = JSON.parse(cssNode?.textContent || '{}')
+        const css = pairingFontCss[storedFont]
+        const styleId = `font-pairing-${storedFont}`
+        if (css && !document.querySelector(`#${styleId}`)) {
+          const style = document.createElement('style')
+          style.id = styleId
+          style.textContent = css
+          document.head.append(style)
         }
       } else {
         delete html.dataset.font
@@ -180,10 +165,6 @@ const themeModes = THEME_MODES
     set:html={pairingCss}
   ></style>
   <meta
-    name="googlebot"
-    content={googlebot}
-  />
-  <meta
     name="robots"
     content={robots}
   />
@@ -230,18 +211,14 @@ const themeModes = THEME_MODES
       content={description}
     />
   )}
-  {author?.name && (
-    <meta
-      name="author"
-      content={author.name}
-    />
-  )}
-  {generator && (
-    <meta
-      name="generator"
-      content={generator}
-    />
-  )}
+  <meta
+    name="author"
+    content={GLOBAL_CONFIG.author.name}
+  />
+  <meta
+    name="generator"
+    content={Astro.generator}
+  />
 
   {pubDate && (
     <meta
