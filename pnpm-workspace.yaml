@@ -2,6 +2,8 @@ allowBuilds:
   '@parcel/watcher': true
   esbuild: true
   sharp: true
+minimumReleaseAgeExclude:
+  - '@thelukemcdonald/config@1.0.0'
 publicHoistPattern:
   - '*astro*'
   - '*typescript*'
