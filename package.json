@@ -43,7 +43,7 @@
     "@thelukemcdonald/config": "^1.0.0",
     "@types/node": "^26.6.12",
     "astro": "^7.5.2",
-    "fallow": "^3.59.1",
+    "fallow": "^4.1.0",
     "oxfmt": "^0.84.0",
     "oxlint": "^1.98.0",
     "skills-npm": "^4.2.0",
