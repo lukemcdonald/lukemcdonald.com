@@ -18,4 +18,4 @@ permissions:
 jobs:
   pr:
     name: PR
-    uses: lukemcdonald/config/.github/workflows/pr-title.yml@03459797a7c58909a7caf375cae5fd461bdcb70f
+    uses: lukemcdonald/config/.github/workflows/pr-title.yml@v1
