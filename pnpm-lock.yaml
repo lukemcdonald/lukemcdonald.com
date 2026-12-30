@@ -206,6 +206,9 @@ importers:
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+      '@thelukemcdonald/config':
+        specifier: ^1.0.0
+        version: 1.0.0(oxfmt@0.84.0(@astrojs/compiler-rs@0.6.0(@typescript-eslint/types@8.75.0)))(oxlint@1.99.0)(ultracite@8.4.1(oxfmt@0.84.0(@astrojs/compiler-rs@0.6.0(@typescript-eslint/types@8.75.0)))(oxlint@1.99.0)(prettier@3.10.2))
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -2124,6 +2127,13 @@ packages:
     resolution: {integrity: sha512-BCNiY0a1ZjdOHVqw7kyb7U72BwfMF3dfUuN+tQsLWky/J5JOI/r7abibglXfygrZhVO/3u3V+E25kkKTeMkXaQ==}
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
+
+  '@thelukemcdonald/config@1.0.0':
+    resolution: {integrity: sha512-q6fUdeRnmWkOl+szkhATOS78JTsqTxTruLSp6DujuIQbGivvhLddt9BVivovBk2zMa5hIVGgmvuqojhK/yIENQ==}
+    peerDependencies:
+      oxfmt: '>=0.71.0 <1'
+      oxlint: ^1.97.0
+      ultracite: ^8.4.0
 
   '@tybys/wasm-util@0.10.5':
     resolution: {integrity: sha512-dOGOPxlaNV+G046mZzN+9C0dAcQZeSKcXiVaM0TYy/LM4ttTmgSBDxYfovcYI8Em3+eAbiAYpvWLOv8+ZVRJKA==}
@@ -6657,6 +6667,12 @@ snapshots:
       '@tailwindcss/oxide': 4.3.5
       tailwindcss: 4.3.5
       vite: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
+
+  '@thelukemcdonald/config@1.0.0(oxfmt@0.84.0(@astrojs/compiler-rs@0.6.0(@typescript-eslint/types@8.75.0)))(oxlint@1.99.0)(ultracite@8.4.1(oxfmt@0.84.0(@astrojs/compiler-rs@0.6.0(@typescript-eslint/types@8.75.0)))(oxlint@1.99.0)(prettier@3.10.2))':
+    dependencies:
+      oxfmt: 0.84.0(@astrojs/compiler-rs@0.6.0(@typescript-eslint/types@8.75.0))
+      oxlint: 1.99.0
+      ultracite: 8.4.1(oxfmt@0.84.0(@astrojs/compiler-rs@0.6.0(@typescript-eslint/types@8.75.0)))(oxlint@1.99.0)(prettier@3.10.2)
 
   '@tybys/wasm-util@0.10.5':
     dependencies:

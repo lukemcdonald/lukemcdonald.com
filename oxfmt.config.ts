@@ -1,29 +1,11 @@
+import shared from '@thelukemcdonald/config/oxfmt'
 import { defineConfig } from 'oxfmt'
-import ultracite from 'ultracite/oxfmt'
 
 export default defineConfig({
-  ...ultracite,
-  ignorePatterns: [...ultracite.ignorePatterns, '.agents/**', '.claude/**', 'docs/**'],
-  printWidth: 100,
-  proseWrap: 'preserve',
-  semi: false,
-  singleAttributePerLine: true,
-  singleQuote: true,
-  sortImports: {
-    groups: [
-      'type-import',
-      ['value-builtin', 'value-external'],
-      'value-internal',
-      ['value-parent', 'value-sibling', 'value-index'],
-      'unknown',
-    ],
-    ignoreCase: true,
-    internalPattern: ['@/'],
-    newlinesBetween: true,
-    order: 'asc',
-  },
+  ...shared,
+  ignorePatterns: [...shared.ignorePatterns, '.agents/**', '.claude/**', 'docs/**'],
   sortTailwindcss: {
-    ...ultracite.sortTailwindcss,
+    ...shared.sortTailwindcss,
     stylesheet: './src/assets/styles/global.css',
   },
 })

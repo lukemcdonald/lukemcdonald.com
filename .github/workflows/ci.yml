@@ -10,6 +10,9 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
   group: ${{ github.workflow }}-${{ github.ref }}
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     name: Validate
